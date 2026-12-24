@@ -86,7 +86,7 @@ class AtelierSheet extends Base {
     if(npcRestricted(a))return {npc:true,isNPC:true,npcRestricted:true,owner:false,limited:true,actorKind:"PNJ"};
     const s=a.system,limited=limitedAccess(a),owner=owns(a);
     const edit=owner&&this.editing;
-    const quickScore=Boolean(owner&&game.user?.isGM&&!edit);
+    const quickScore=Boolean(isNPC&&owner&&game.user?.isGM&&!edit);
     const bio=isNPC?"":await foundry.applications.ux.TextEditor.implementation.enrichHTML(s.details?.biography?.value??"",{secrets:owner,relativeTo:a});
     const houseValue=s.House??"";
     let houseName=houseValue;
@@ -132,7 +132,7 @@ class AtelierSheet extends Base {
     // handler commits once the slider value is released (or changed by keyboard).
     root.addEventListener("input",event=>{
       const el=event.target;
-      if(!game.user?.isGM||!owns(this.actor)||el?.type!=="range"||el.dataset?.daQuickScore===undefined)return;
+      if(this.actor.type!==NPC||!game.user?.isGM||!owns(this.actor)||el?.type!=="range"||el.dataset?.daQuickScore===undefined)return;
       const output=el.closest?.(".da-quick-score-head")?.querySelector?.("[data-da-quick-value]");
       if(output)output.textContent=el.value;
       el.setAttribute?.("aria-valuetext",el.value);
@@ -143,7 +143,7 @@ class AtelierSheet extends Base {
   // overwrites. Flags specific to NPCs have their own permission check.
   async changeField(el){
     const path=el.dataset.path,quick=el.dataset.daQuickScore!==undefined;
-    if(quick&&(!game.user?.isGM||!owns(this.actor)||this.editing||el.type!=="range"))return;
+    if(quick&&(this.actor.type!==NPC||!game.user?.isGM||!owns(this.actor)||this.editing||el.type!=="range"))return;
     if(el.dataset.npcField){
       if(quick&&el.dataset.npcField!=="principle")return;
       return changeNPCField(this.actor,el.dataset.npcField,el.value);
@@ -237,7 +237,7 @@ class AtelierSheet extends Base {
   }
 }
 
-// True NPCs have one private compact screen; supporting characters retain the PJ view.
+// Registered only for native NPCs; legacy supporting actors are not treated as NPCs.
 class NPCSheet extends AtelierSheet {
   static DEFAULT_OPTIONS={...AtelierSheet.DEFAULT_OPTIONS,position:{width:760,height:690}};
   static PARTS=AtelierSheet.PARTS;

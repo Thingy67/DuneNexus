@@ -1,6 +1,6 @@
 // Composition root: Foundry registrations, event routing and backward-compatible
 // public exports. All game logic lives in named modules (see docs/ARCHITECTURE.md).
-import {ID,PC,NPC,SUPPORT,HOUSE} from "./model.mjs";
+import {ID,PC,NPC,HOUSE} from "./model.mjs";
 import {apps,run,error} from "./foundry-ui.mjs";
 import {AtelierSheet,NPCSheet} from "./character-sheet.mjs";
 import {HouseSheet} from "./house-sheet.mjs";
@@ -49,7 +49,7 @@ Hooks.once("init",()=>{
   apps.DocumentSheetConfig.registerSheet(foundry.documents.Actor,ID,AtelierSheet,
     {types:[PC],makeDefault:true,label:"Dune — Atelier de jeu"});
   apps.DocumentSheetConfig.registerSheet(foundry.documents.Actor,ID,NPCSheet,
-    {types:[NPC,SUPPORT],makeDefault:true,label:"Dune — Atelier PNJ"});
+    {types:[NPC],makeDefault:true,label:"Dune — Atelier PNJ"});
   apps.DocumentSheetConfig.registerSheet(foundry.documents.Actor,ID,HouseSheet,
     {types:[HOUSE],makeDefault:true,label:"Dune — Atelier Maison"});
   game.keybindings.register(ID,"request",{name:"Demander un jet de dés aux joueurs",restricted:true,

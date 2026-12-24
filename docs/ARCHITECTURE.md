@@ -10,7 +10,7 @@ Cette version est consacrée à la maintenance. Elle ne modifie pas volontaireme
 | `model.mjs` | Fonctions de calcul indépendantes de Foundry : résultats, motivation, difficulté, regroupement, sessions et déduplication. |
 | `foundry-ui.mjs` | Adaptation ApplicationV2 / DialogV2, permissions, curseurs, actions, contrôles et glisser-déposer communs. |
 | `actor-data.mjs` | Profil PNJ, champs et notes associés. |
-| `character-sheet.mjs` | Feuilles PJ, PNJ et personnage secondaire. |
+| `character-sheet.mjs` | Feuilles PJ et PNJ. Les personnages secondaires restent au système natif. |
 | `house-sheet.mjs` | Feuille Maison et opérations propres aux domaines, rôles et ennemis. |
 | `reserves.mjs` | Détection et projection des réserves personnelles à partir des talents et flags existants. |
 | `rolls.mjs` | Jets libres, demandes du MJ et préparation via talent : dialogue, validation, dés, ressources et publication. |
@@ -28,7 +28,7 @@ Le manifest continue à charger seulement `scripts/main.mjs`, qui importe les au
 
 - L'identifiant `dune-atelier`, les noms des classes de feuille, actions et entrées d'API sont stables.
 - Ne pas renommer ou réinterpréter les champs natifs de Dune, paramètres ou flags existants. Une modification de format nécessite une migration explicite.
-- L'accès en lecture (observer/limited) n'autorise pas de mutation. Les feuilles des PNJ restent réservées au MJ ; les personnages secondaires gardent leur fonctionnement actuel.
+- L'accès en lecture (observer/limited) n'autorise pas de mutation. Les feuilles des PNJ restent réservées au MJ ; les personnages secondaires restent sur la feuille native. Les curseurs de score sont réservés au MJ sur les PNJ uniquement.
 - Un jet conserve l'identité exacte de sa motivation et produit une seule carte avec son résultat. Revalider demande, droits et ressources après l'évaluation asynchrone des dés.
 - Les points personnels ne sont pas confondus avec l'impulsion de groupe. En cas d'échec de publication du chat, restaurer uniquement les soldes encore égaux aux valeurs écrites par notre opération.
 - Une demande est représentée par son message de chat, et les réponses sont associées à la demande, au joueur et au personnage. Ne pas déduire une réponse d'un nom affiché.

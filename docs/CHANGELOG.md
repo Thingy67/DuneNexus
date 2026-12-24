@@ -1,3 +1,10 @@
+# v0.5.6 alpha — périmètre des fiches
+
+- Curseurs de score rapides uniquement sur les vrais PNJ, pour le MJ ; aucune modification des fiches PJ en lecture ou en édition.
+- Personnages secondaires (Supporting Character) laissés au système natif : aucune inscription de feuille alternative, aucune suppression de données ou de type d’acteur.
+- Observatoire repliable et autres fonctionnalités conservés.
+- 76 tests automatisés réussis. Vérification réelle sous Foundry v14 à confirmer.
+
 # v0.5.5 alpha — raccourcis MJ et observatoire
 
 - Curseurs de modification rapide des compétences et motivations des PJ, PNJ et personnages secondaires, accessibles uniquement au MJ, dans les lignes existantes. Principe général des PNJ mineurs inclus.

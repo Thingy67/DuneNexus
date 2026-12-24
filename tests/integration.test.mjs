@@ -71,7 +71,7 @@ const click=(d,fields)=>d.options.buttons[0].callback(null,{form:{fields,reportV
 // Mirror ApplicationV2 dispatch: the callback receiver must be the clicked application.
 const action=(app,name,dataset={})=>app.constructor.DEFAULT_OPTIONS.actions[name].call(app,{type:"click"},{dataset});
 
-test("register default PJ, NPC/supporting and House sheets without overriding Asset actors",()=>{calls.init[0]();assert.equal(calls.register.length,3);assert.deepEqual(calls.register.map(r=>r[3].types),[["Player Character"],["Non-Player Character","Supporting Character"],["House"]]);assert.equal(calls.register[1][2],NPCSheet);assert.equal(calls.register[2][2],HouseSheet);});
+test("register default PJ, NPC and House sheets only; supporting and Asset sheets remain native",()=>{calls.init[0]();assert.equal(calls.register.length,3);assert.deepEqual(calls.register.map(r=>r[3].types),[["Player Character"],["Non-Player Character"],["House"]]);assert.equal(calls.register[1][2],NPCSheet);assert.equal(calls.register[2][2],HouseSheet);});
 test("all custom template actions map to namespaced handlers; no built-in Foundry tab action",()=>{
  for(const [name,Class] of [["character",AtelierSheet],["dashboard",Dashboard],["house",HouseSheet],["backup",StatsBackup]]){
    const source=readFileSync(new URL("../templates/"+name+".hbs",import.meta.url),"utf8");
@@ -1236,11 +1236,11 @@ test("hidden request receipt contains no verdict and blocks repeat submission af
   }
 });
 
-test("GM quick scores preview during input and save the native score on change, without editing mode",async()=>{
+test("GM NPC quick scores preview during input and save the native score on change, without editing mode",async()=>{
   setupRequests();game.user=gm;
   const {renderTemplate}=await import("./render-template.mjs");
   const template=readFileSync(new URL("../templates/character.hbs",import.meta.url),"utf8");
-  for(const [Sheet,type] of [[AtelierSheet,"Player Character"],[NPCSheet,"Non-Player Character"],[NPCSheet,"Supporting Character"]]){
+  for(const [Sheet,type] of [[NPCSheet,"Non-Player Character"]]){
     const a=actor();a.type=type;
     const sheet=new Sheet({document:a}),root=document.createElement("div");
     FakeApp.prototype._onRender=function(){};
@@ -1280,10 +1280,10 @@ test("GM quick scores preview during input and save the native score on change, 
 });
 
 test("quick sliders are GM-only, reject forged fields/ranges and preserve custom native values",async()=>{
-  setupRequests();const a=actor(),sheet=new AtelierSheet({document:a});
+  setupRequests();const a=actor();a.type="Non-Player Character";const sheet=new NPCSheet({document:a});
   const quick=(path,value)=>sheet.changeField({type:"range",value:String(value),dataset:{daQuickScore:"",path}});
   game.user=player;
-  assert.equal((await sheet._prepareContext({})).quickScore,false);
+  assert.notEqual((await sheet._prepareContext({})).quickScore,true);
   await quick("system.Skills.Battle.max",8);assert.equal(a.system.Skills.Battle.max,7);
   game.user=gm;
   const original=structuredClone(a.system);
@@ -1315,6 +1315,27 @@ test("quick sliders are GM-only, reject forged fields/ranges and preserve custom
   await npc.changeField({type:"range",value:"4",dataset:{daQuickScore:"",npcField:"principle"}});
   assert.equal(a.flags.npcProfile.principle,7);
   game.user=gm;
+});
+
+test("GM cannot use NPC quick score controls on PCs or legacy supporting actors",async()=>{
+  setupRequests();game.user=gm;
+  const {renderTemplate}=await import("./render-template.mjs");
+  const template=readFileSync(new URL("../templates/character.hbs",import.meta.url),"utf8");
+  for(const [Sheet,type] of [[AtelierSheet,"Player Character"],[NPCSheet,"Supporting Character"]]){
+    const a=actor();a.type=type;
+    const sheet=new Sheet({document:a});
+    const ctx=await sheet._prepareContext({});
+    assert.equal(ctx.quickScore,false);
+    assert.doesNotMatch(renderTemplate(template,ctx),/data-da-quick-score/);
+    const original=structuredClone(a.system);
+    await sheet.changeField({type:"range",value:"8",dataset:{daQuickScore:"",path:"system.Skills.Battle.max"}});
+    await sheet.changeField({type:"range",value:"5",dataset:{daQuickScore:"",path:"system.Drives.Duty.value"}});
+    assert.deepEqual(a.system,original);
+    sheet.editing=true;
+    assert.doesNotMatch(renderTemplate(template,await sheet._prepareContext({})),/data-da-quick-score/);
+    await sheet.changeField({type:"number",value:"8",dataset:{path:"system.Skills.Battle.max"}});
+    assert.equal(a.system.Skills.Battle.max,8);
+  }
 });
 
 test("recent tests section starts collapsed, retains toggle state during refresh, and preserves history",async()=>{

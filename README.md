@@ -1,4 +1,4 @@
-# DuneNexus — Atelier de jeu · v0.5.5 alpha
+# DuneNexus — Atelier de jeu · v0.5.6 alpha
 
 Module indépendant, non officiel, pour **Foundry VTT v14** et le système **Dune: Adventures in the Imperium 14.0.1**.
 Il ne remplace ni ne modifie les fichiers du système Dune et ne fournit aucun contenu de livre, aucun compendium ou visuel propriétaire.
@@ -29,7 +29,7 @@ Le manifeste pointe vers une archive ZIP versionnée et prête à installer. Pou
    `Data/modules/dune-atelier/module.json`.
    Sur une installation Windows standard, `Data` est généralement sous `%LOCALAPPDATA%/FoundryVTT/` ; utiliser le **User Data Path** configuré sur votre serveur si différent.
 4. Redémarrer Foundry, ouvrir le monde Dune, aller dans **Paramètres → Gérer les modules**, cocher **DuneNexus — Atelier de jeu**, valider et recharger.
-5. Ouvrir un PJ, un PNJ/personnage secondaire ou une Maison. Le module enregistre les trois feuilles alternatives comme feuilles par défaut de leurs types respectifs. Si un acteur avait déjà une feuille spécifique, ouvrir la configuration de feuille depuis son en-tête et sélectionner **Dune — Atelier de jeu**, **Dune — Atelier PNJ** ou **Dune — Atelier Maison**. Les acteurs **Asset** gardent leur feuille native. Pour revenir en arrière, choisir la feuille Dune d’origine ou désactiver le module.
+5. Ouvrir un PJ, un PNJ ou une Maison. Le module enregistre les trois feuilles alternatives comme feuilles par défaut de leurs types respectifs. Si un acteur avait déjà une feuille spécifique, ouvrir la configuration de feuille depuis son en-tête et sélectionner **Dune — Atelier de jeu**, **Dune — Atelier PNJ** ou **Dune — Atelier Maison**. Les acteurs **Asset** et **Supporting Character** gardent leur feuille native. Pour revenir en arrière, choisir la feuille Dune d’origine ou désactiver le module.
 6. Depuis le compte MJ, cliquer sur le ver des sables dans la colonne de contrôles gauche (**MJ Control**) : **Demande de jet** ou **Stats**. Après chaque clic sur un sous-bouton, le module revient automatiquement à la sélection des tokens, même en cas d’erreur. L’accès depuis les paramètres et les raccourcis reste disponible, mais ces derniers peuvent entrer en conflit avec le navigateur.
 
 Pour une mise à jour depuis les versions v0.1 à v0.5.1 : arrêter le serveur, remplacer le dossier dune-atelier par celui du nouveau ZIP, redémarrer. L’identifiant du module est inchangé ; les réserves, les champs RP et les statistiques existants sont conservés.
@@ -40,7 +40,7 @@ Aucun autre module n'est nécessaire au-delà des dépendances du système Dune 
 
 - **PJ — Soleil d’Arrakis** : fond anthracite, accents sable/cuivre, gravures de dunes en CSS, portrait circulaire, titres typographiques et disposition en colonnes.
 - **Maison — Archives du Landsraad** : fond parchemin, armoiries encadrées, devise centrale, doubles filets et disposition identité / rôles / domaines.
-- **PNJ — Soleil d’Arrakis (MJ)** : fond sombre terre cuite, bandeau PNJ et cadenas, fiche sans onglets, plus courte. Le personnage secondaire jouable conserve la feuille PJ.
+- **PNJ — Soleil d’Arrakis (MJ)** : fond sombre terre cuite, bandeau PNJ et cadenas, fiche sans onglets, plus courte.
 
 Les styles sont limités au contenu des feuilles ; les dialogues, l’observatoire, les cartes de chat et les commandes natives Foundry restent inchangés.
 
@@ -55,7 +55,7 @@ Les styles sont limités au contenu des feuilles ; les dialogues, l’observatoi
 - Compétences : score natif et focus seulement. Le jet utilise le score maximum comme le lanceur du système Dune. Les anciens compteurs d’état des compétences et la jauge de vie/conflit ont été retirés de la fiche, sans effacer les données déjà enregistrées.
 - Motivations : score et conviction, bouton de jet. Le nom exact de la motivation est conservé même si deux motivations ont le même score. Les motivations personnalisées déjà configurées via la feuille native apparaissent également.
 - Talents, assets (qualité, mots-clés, description), traits. Cliquer sur le titre pour ouvrir la fiche native de l'objet ; icône bulle pour partager une carte complète dans le chat : titre, effet, description et restrictions renseignées pour un talent ; qualité, mots-clés, description et utilisation pour un asset. Les notes personnelles et les sections secrètes sont exclues ; les champs absents ne sont pas inventés. Le détail est consultable sur la fiche. Ajout manuel ou glisser-déposer un Item depuis un compendium.
-- Pour le MJ, des curseurs intégrés directement dans les lignes Compétences et Motivations (ou Principe général du PNJ mineur) permettent de modifier les scores sans activer Modifier. Le score affiché varie pendant le déplacement, puis la nouvelle valeur est enregistrée à la fin de la modification. Les curseurs vont de 4 à 8, avec extension si une valeur existante sort de cet intervalle. Le mode Modifier conserve les champs numériques habituels.
+- Sur les fiches PNJ uniquement, des curseurs réservés au MJ et intégrés directement dans les lignes Compétences et Motivations (ou Principe général du PNJ mineur) permettent de modifier les scores sans activer Modifier. Le score affiché varie pendant le déplacement, puis la nouvelle valeur est enregistrée à la fin de la modification. Les curseurs vont de 4 à 8, avec extension si une valeur existante sort de cet intervalle. Le mode Modifier conserve les champs numériques habituels.
 - Le bouton Modifier active les champs de saisie ; Terminer revient en lecture. Les compteurs et les jets restent accessibles sans mode édition aux propriétaires.
 
 **Personnage & RP** :
@@ -73,18 +73,18 @@ Le module tente également de brancher le suivi sur le dialogue natif du systèm
 - **Owner / MJ** : accès aux deux onglets et aux actions selon les règles de propriété du système.
 - **Observer** : les deux onglets Jeu et Personnage & RP sont navigables en lecture seule. La navigation utilise des contrôles internes sans lien ni bouton de formulaire désactivé, activables au clic, avec Entrée ou Espace. Ils n’ouvrent pas le navigateur externe.
 - **Limited** : la fiche s’ouvre directement sur Personnage & RP, avec identité, affiliation, biographie et portrait narratif. Aucun onglet Jeu ni données mécaniques, réserves, compteurs, talents/assets ou listes d’objets liés. Les blocs secrets natifs de biographie sont enrichis avec l’option secrets désactivée pour les non-propriétaires.
-- Les personnages secondaires jouables conservent les mêmes règles que les PJ. Pour les Maisons, Observer peut consulter les deux onglets ; Limited ne voit que l’identité et Histoire & RP, sans rôles, domaines ou ennemis.
+- Pour les Maisons, Observer peut consulter les deux onglets ; Limited ne voit que l’identité et Histoire & RP, sans rôles, domaines ou ennemis.
 - La feuille Atelier des vrais PNJ est réservée au MJ : aucun contexte de jeu ou notes n’est rendu pour un joueur, même avec Observer ou Owner. Pour une confidentialité réelle, laisser les droits de document PNJ à **None** pour les joueurs dans Foundry. Le module ne modifie pas les permissions natives ni ne constitue une protection contre l’inspection de données déjà autorisées par Foundry.
 - Les données affichées en Limited sont définies comme la partie RP partageable. Ce réglage n’altère pas les permissions natives des documents Foundry.
 
-## Feuilles PNJ et personnages secondaires
+## Feuille PNJ
 
 - Le vrai PNJ (Non-Player Character) possède un seul écran privé MJ : compétences, spécialisations, motivations, talents, atouts, traits et réserves pertinentes. Le nom, le rôle et la Maison restent modifiables depuis l’en-tête. Les compteurs XP et Détermination sont masqués pour les PNJ (leurs données natives existantes ne sont pas effacées).
 - Choisir **Mineur / Notable / Majeur** dans le bandeau. Les PNJ existants commencent à **Non classé** : aucune statistique ne change sans intervention du MJ. Les catégories sont conformes au livre de base VF (p. 100 et aide de création). La catégorie est sauvegardée dans le flag d’acteur Atelier `npcProfile` ; elle n’altère pas la feuille native Dune.
 - **Mineur** : le principe général de 4 à 8 remplace les motivations dans la feuille et les jets Atelier. Si tous les scores natifs sont égaux, leur valeur initiale est reprise si elle est valide ; sinon le principe démarre à 4 et reste réglable. Les scores et convictions natifs ne sont pas écrasés et réapparaissent au retour vers Notable, Majeur ou Non classé. Les talents déjà présents restent accessibles ; le bloc Talents vide est caché en lecture pour un mineur et revient en mode Modifier. Le lanceur natif du système Dune n’est pas modifié par cette classification : utiliser les boutons Atelier pour les jets de mineurs.
 - **Notable / Majeur** : motivations et convictions individuelles, talents et atouts ; aucune répartition ou modification automatique des scores. Le MJ applique les règles de création et de conflit.
 - Le champ **Notes du MJ** est directement modifiable, enregistré à la sortie du champ dans le flag `npcNotes`. Les notes RP et la biographie déjà saisies servent de texte initial tant qu’aucune nouvelle note n’a été enregistrée ; les anciennes données restent intactes et sont accessibles via la feuille native.
-- Les personnages secondaires jouables (Supporting Character), contrôlés par leur propriétaire, gardent leurs onglets Jeu / RP et leurs ressources natives. Leurs permissions ne changent pas.
+- Les personnages secondaires jouables (Supporting Character) ne sont pas pris en charge par DuneNexus pour le moment. Le type d’acteur, ses données et sa feuille native restent disponibles.
 - Ni les PNJ ni les personnages secondaires ne sont ajoutés aux statistiques des motivations des PJ ou aux demandes de jets des joueurs.
 
 ## Feuille de Maison
@@ -152,7 +152,7 @@ La motivation choisie est soulignée en pointillé si sa conviction est renseign
 - Vérifier MJ Control dans la colonne native de gauche et ses deux sous-boutons, ainsi que son absence sur un compte joueur. Après chacun des deux sous-boutons, vérifier la sélection et le déplacement des tokens, même pendant le suivi MJ. Vérifier également l’ouverture des autres dialogues (réserves, santé, talents, assets, édition et jets).
 - Vérifier qu’aucun bouton de démarrage de session n’est présent. Après plusieurs séances espacées de plus de 48 h, vérifier « Dernière session », « 2 dernières sessions » et « Toutes les sessions ».
 - Tester Owner, Observer et Limited depuis un compte joueur : les onglets de navigation restent accessibles pour Observer, sans ouverture du navigateur externe, Limited ouvre directement le RP sans onglet Jeu. Vérifier également l’absence des actions de modification et des blocs secrets pour les lecteurs.
-- Ouvrir un PNJ existant : sélectionner Mineur, changer le principe général, faire un jet et vérifier son seuil. Passer à Notable/Majeur et vérifier la conservation des scores natifs. Saisir une note, fermer puis rouvrir ; tester depuis un compte non-MJ. Vérifier également qu’un personnage secondaire conserve ses onglets et ses ressources, et que ni PNJ ni personnages secondaires ne sont dans les statistiques PJ.
+- Ouvrir un PNJ existant : sélectionner Mineur, changer le principe général, faire un jet et vérifier son seuil. Passer à Notable/Majeur et vérifier la conservation des scores natifs. Saisir une note, fermer puis rouvrir ; tester depuis un compte non-MJ. Vérifier que les curseurs rapides n’apparaissent que sur les vrais PNJ (y compris les mineurs) et non sur les PJ. Les personnages secondaires gardent leur feuille native ; ni PNJ ni personnages secondaires ne sont dans les statistiques PJ.
 - Ouvrir une Maison existante : vérifier les armoiries, l’identité, les rôles, les domaines, les ennemis et la biographie. Ajouter un domaine principal puis le convertir en secondaire, créer/modifier un ennemi et vérifier la persistance.
 - Désactiver le module après le test : les champs natifs restent dans le système et les flags supplémentaires restent stockés dans le monde.
 
@@ -162,12 +162,12 @@ La v0.5.1 est une révision technique sans évolution fonctionnelle prévue. Con
 
 ## Validation et limites
 
-- Tests automatisés Node.js : `node --test tests/*.test.mjs` (75 tests à la livraison). Tests de logique et intégration sur API Foundry simulée.
+- Tests automatisés Node.js : `node --test tests/*.test.mjs` (76 tests à la livraison). Tests de logique et intégration sur API Foundry simulée.
 - Le module reprend le modèle de données et les signatures d’API de la v0.4.11 ; les nouveaux champs PNJ utilisent des flags Atelier indépendants. **Pas d'exécution dans un véritable monde Foundry** dans cet environnement. Compatibilité ciblée, non certifiée ; sauvegarder et tester.
 - Les fichiers HTML dans docs sont des aperçus statiques avec données fictives, non fonctionnels. Ils ne représentent pas les nouveaux popups ni la barre native de Foundry.
 - La difficulté, les verdicts et les demandes sont gérés par le lanceur Atelier ; le suivi natif reste expérimental et ne change pas l’interface de jets du système d’origine.
 - La détection automatique utilise un catalogue explicite de talents vérifiés, pas une analyse libre du texte. Les autres talents ou effets maison se gèrent avec une réserve manuelle. Le début et la fin d’un conflit restent à l’appréciation de la table.
-- Cette v0.5 est en français et cible les acteurs Player Character, Non-Player Character, Supporting Character et House. Les acteurs Asset gardent leurs fiches natives. Les statistiques continuent de cibler les PJ uniquement.
+- Cette v0.5 est en français et cible les acteurs Player Character, Non-Player Character et House. Les acteurs Asset et Supporting Character gardent leurs fiches natives. Les statistiques continuent de cibler les PJ uniquement.
 - Édition de la biographie : le dialogue présente le contenu HTML d'origine lorsqu'il existe ; il ne propose pas encore un éditeur WYSIWYG.
 - Installation manuelle ou par le manifeste GitHub. Les mises à jour sont proposées par Foundry selon sa vérification des versions.
 
