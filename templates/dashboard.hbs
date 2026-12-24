@@ -1,0 +1,30 @@
+<div class="da-dashboard">
+  {{#if denied}}<p>Réservé au MJ.</p>{{else}}
+  <div class="da-dash-title"><div><h1>Observatoire des motivations</h1><p>{{scope}}</p></div><div class="da-dash-actions"><button type="button" class="da-request-btn" data-action="daRequest"><i class="fa-solid fa-dice-d20"></i> Demander un jet</button><button type="button" data-action="daRefresh" title="Actualiser"><i class="fa-solid fa-rotate"></i></button></div></div>
+  <section class="da-panel">
+    <div class="da-section-head"><h2>Demandes de jets</h2><span>10 dernières demandes</span></div>
+    {{#each requests}}
+      <div class="da-request-summary">
+        <div class="da-request-summary-head"><strong>D{{difficulty}} · {{skill}}</strong>{{#if cancelled}}<span>Annulée</span>{{/if}}</div>
+        {{#if note}}<p>{{note}}</p>{{/if}}
+        {{#each players}}<div class="da-request-status"><span>{{actor}}</span><span class="{{#if answered}}da-answered{{/if}}">{{resultLabel}}</span></div>{{/each}}
+      </div>
+    {{else}}<p class="da-empty">Aucune demande envoyée.</p>{{/each}}
+  </section>
+  <div class="da-filters">
+    <label>Sessions<select data-filter="session">{{#each sessionOptions}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}</select></label>
+    <label>Personnage<select data-filter="character"><option value="all" {{#if allActors}}selected{{/if}}>Tous</option>{{#each characterOptions}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}</select></label>
+  </div>
+  <div class="da-dash-kpis"><section><small>Tests enregistrés</small><strong>{{total}}</strong></section><section><small>Motivation la plus utilisée</small><strong>{{top}}</strong></section></div>
+  <section class="da-panel"><div class="da-section-head"><h2>Répartition globale</h2></div>
+    {{#each charts}}<div class="da-bar-row {{#if leader}}da-leader{{/if}}"><span>{{label}}</span><div class="da-bar-track"><div style="width:{{pct}}%"></div></div><b>{{count}}</b><span>{{pct}} %</span></div>{{/each}}
+  </section>
+  <section class="da-panel"><div class="da-section-head"><h2>Par personnage</h2></div>
+    <div class="da-table-scroll"><table><thead><tr><th>Personnage</th>{{#each columns}}<th>{{this}}</th>{{/each}}<th>Total</th><th>Dominante</th></tr></thead><tbody>{{#each characters}}<tr><th>{{name}}</th>{{#each cells}}<td class="{{#if leader}}da-hot{{/if}}">{{count}}</td>{{/each}}<td><b>{{total}}</b></td><td>{{top}}</td></tr>{{else}}<tr><td>Aucune donnée.</td></tr>{{/each}}</tbody></table></div>
+  </section>
+  <section class="da-panel"><div class="da-section-head"><h2>Derniers tests</h2><span>50 maximum</span></div>
+    <div class="da-table-scroll"><table><thead><tr><th>Session</th><th>Date</th><th>Personnage</th><th>Motivation</th><th>Compétence</th><th>Difficulté</th><th>Succès</th><th>Résultat</th><th>Source</th></tr></thead><tbody>{{#each recent}}<tr><td>{{sessionLabel}}</td><td>{{date}}</td><td>{{actorName}}</td><td>{{driveLabel}}</td><td>{{skillLabel}}</td><td>{{difficultyLabel}}</td><td>{{successLabel}}</td><td>{{resultLabel}}</td><td>{{source}}</td></tr>{{else}}<tr><td>Aucun test enregistré.</td></tr>{{/each}}</tbody></table></div>
+  </section>
+  <p class="da-hint">Les tests effectués avec la fiche Atelier sont suivis automatiquement. {{#if nativeTracked}}Intégration du lanceur natif active (à valider en partie).{{else}}Lanceur natif non intégré.{{/if}} Les jets libres sans motivation identifiée ne sont pas comptés.</p>
+  {{/if}}
+</div>

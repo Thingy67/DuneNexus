@@ -1,0 +1,26 @@
+<div class="da-main da-backup">
+  {{#if denied}}
+    <p>Réservé au MJ.</p>
+  {{else}}
+    <section class="da-panel">
+      <div class="da-section-head"><h2>Historique enregistré</h2></div>
+      <p><strong>{{count}}</strong> jets · <strong>{{sessions}}</strong> sessions</p>
+    </section>
+    {{#if canWrite}}
+      <section class="da-panel">
+        <div class="da-section-head"><h2>Exporter</h2></div>
+        <p>Enregistrer tous les jets et leurs horodatages dans un fichier JSON.</p>
+        <button type="button" class="da-button da-outline" data-action="daBackupExport"><i class="fa-solid fa-download"></i> Exporter les statistiques</button>
+      </section>
+      <section class="da-panel">
+        <div class="da-section-head"><h2>Importer</h2></div>
+        <p>Restaurer une sauvegarde JSON sans supprimer ni dupliquer les jets existants.</p>
+        <input type="file" data-da-backup-file accept=".json,application/json" aria-label="Fichier de sauvegarde JSON">
+        <button type="button" class="da-button da-outline" data-action="daBackupImport"><i class="fa-solid fa-file-import"></i> Importer les statistiques</button>
+      </section>
+      {{#if status}}<p role="status">{{status}}</p>{{/if}}
+    {{else}}
+      <p>Demande au MJ actif principal de faire la sauvegarde ou la restauration.</p>
+    {{/if}}
+  {{/if}}
+</div>

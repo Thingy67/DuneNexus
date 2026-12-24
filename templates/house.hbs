@@ -1,0 +1,86 @@
+<div class="da-sheet da-house"><div class="da-house-folio">
+  <header class="da-header da-house-header">
+    {{#if edit}}<button class="da-portrait da-house-crest" type="button" data-action="daHouseCrest" title="Armoiries"><img src="{{img}}" alt="{{name}}"></button>{{else}}<div class="da-portrait da-house-crest"><img src="{{img}}" alt="{{name}}"></div>{{/if}}
+    <div class="da-identity">
+      <div class="da-identity-kicker">Maison impériale</div>
+      {{#if edit}}<input class="da-name-input" type="text" data-path="name" value="{{name}}">{{else}}<h1>{{name}}</h1>{{/if}}
+        <p>{{#if houseType}}{{houseType}}{{/if}}{{#if homeworld}} · {{homeworld}}{{/if}}</p>
+        {{#if motto}}<div class="da-house-motto">{{motto}}</div>{{/if}}
+    </div>
+    {{#if owner}}<button type="button" class="da-button da-outline" data-action="daHouseEdit"><i class="fa-solid fa-pen"></i> {{#if edit}}Terminer{{else}}Modifier{{/if}}</button>{{/if}}
+  </header>
+  <nav class="da-nav" aria-label="Onglets de la Maison">
+    {{#unless limited}}<span role="button" tabindex="0" data-action="daHouseTab" data-da-tab="main" class="da-nav-tab {{#if mainTab}}active{{/if}}" aria-pressed="{{#if mainTab}}true{{else}}false{{/if}}"><i class="fa-solid fa-house-chimney"></i> Maison</span>{{/unless}}
+    <span role="button" tabindex="0" data-action="daHouseTab" data-da-tab="rp" class="da-nav-tab {{#if rpTab}}active{{/if}}" aria-pressed="{{#if rpTab}}true{{else}}false{{/if}}"><i class="fa-solid fa-book-open"></i> Histoire & RP</span>
+  </nav>
+  {{#if mainTab}}
+  <main class="da-main da-house-main">
+    <section class="da-panel da-house-facts-panel">
+      <div class="da-section-head"><h2>Identité</h2></div>
+      <div class="da-house-identity">
+        {{#if edit}}
+          <label>Monde d’origine<input type="text" data-path="system.homeworld" value="{{homeworld}}"></label>
+          <label>Type de Maison<input type="text" data-path="system.house_type" value="{{houseType}}"></label>
+          <label class="da-house-wide">Devise<input type="text" data-path="system.motto" value="{{motto}}"></label>
+          <label class="da-house-wide">Traits<textarea rows="2" data-path="system.traits">{{traits}}</textarea></label>
+        {{else}}
+          <div><small>Monde d’origine</small><p>{{#if homeworld}}{{homeworld}}{{else}}—{{/if}}</p></div>
+          <div><small>Type de Maison</small><p>{{#if houseType}}{{houseType}}{{else}}—{{/if}}</p></div>
+          <div class="da-house-wide"><small>Traits</small><p>{{#if traits}}{{traits}}{{else}}—{{/if}}</p></div>
+        {{/if}}
+      </div>
+    </section>
+    <div class="da-columns da-house-domains">
+      <section class="da-panel">
+        <div class="da-section-head"><h2>Domaines principaux</h2>{{#if owner}}<button type="button" class="da-button da-outline" data-action="daHouseDomainAdd" data-primary="true"><i class="fa-solid fa-plus"></i> Ajouter</button>{{/if}}</div>
+        {{#each primary}}
+          <div class="da-house-domain">
+            <div class="da-house-row-head"><strong>{{title}}</strong>{{#if ../owner}}<button type="button" class="da-icon" data-action="daHouseDomainEdit" data-id="{{id}}" title="Modifier"><i class="fa-solid fa-pen"></i></button>{{#if ../edit}}<button type="button" class="da-icon da-danger" data-action="daHouseRemove" data-id="{{id}}" title="Supprimer"><i class="fa-solid fa-trash"></i></button>{{/if}}{{/if}}</div>
+            {{#if details}}<p>{{details}}</p>{{/if}}
+          </div>
+        {{else}}<p class="da-empty">Aucun domaine principal.</p>{{/each}}
+      </section>
+      <section class="da-panel">
+        <div class="da-section-head"><h2>Domaines secondaires</h2>{{#if owner}}<button type="button" class="da-button da-outline" data-action="daHouseDomainAdd" data-primary="false"><i class="fa-solid fa-plus"></i> Ajouter</button>{{/if}}</div>
+        {{#each secondary}}
+          <div class="da-house-domain">
+            <div class="da-house-row-head"><strong>{{title}}</strong>{{#if ../owner}}<button type="button" class="da-icon" data-action="daHouseDomainEdit" data-id="{{id}}" title="Modifier"><i class="fa-solid fa-pen"></i></button>{{#if ../edit}}<button type="button" class="da-icon da-danger" data-action="daHouseRemove" data-id="{{id}}" title="Supprimer"><i class="fa-solid fa-trash"></i></button>{{/if}}{{/if}}</div>
+            {{#if details}}<p>{{details}}</p>{{/if}}
+          </div>
+        {{else}}<p class="da-empty">Aucun domaine secondaire.</p>{{/each}}
+      </section>
+    </div>
+    <section class="da-panel da-house-roles-panel">
+      <div class="da-section-head"><h2>Rôles de la Maison</h2><span>{{occupiedRoles}} attribué(s)</span></div>
+      <div class="da-house-roles">
+        {{#each roles}}
+          <div class="da-house-role">
+            <label>{{label}}</label>
+            {{#if ../edit}}<input type="text" data-path="{{path}}" value="{{name}}" placeholder="Non attribué">{{else}}<strong>{{#if name}}{{name}}{{else}}<span class="da-unassigned">Non attribué</span>{{/if}}</strong>{{/if}}
+          </div>
+        {{/each}}
+      </div>
+    </section>
+    <section class="da-panel da-house-enemies-panel">
+      <div class="da-section-head"><h2>Ennemis</h2>{{#if owner}}<button type="button" class="da-button da-outline" data-action="daHouseEnemyAdd"><i class="fa-solid fa-plus"></i> Ajouter</button>{{/if}}</div>
+      {{#each enemies}}
+        <div class="da-house-enemy">
+          <div class="da-house-row-head"><strong>{{name}}</strong>{{#if type}}<span class="da-house-enemy-type">{{type}}</span>{{/if}}<span class="da-house-hatred" title="Haine">Haine {{hatred}}</span>
+            {{#if ../owner}}<button type="button" class="da-icon" data-action="daHouseEnemyEdit" data-id="{{id}}" title="Modifier"><i class="fa-solid fa-pen"></i></button>{{#if ../edit}}<button type="button" class="da-icon da-danger" data-action="daHouseRemove" data-id="{{id}}" title="Supprimer"><i class="fa-solid fa-trash"></i></button>{{/if}}{{/if}}
+          </div>
+          {{#if reason}}<p><b>Raison :</b> {{reason}}</p>{{/if}}
+          {{#if notes}}<p class="da-house-notes"><b>Notes :</b> {{notes}}</p>{{/if}}
+        </div>
+      {{else}}<p class="da-empty">Aucun ennemi renseigné.</p>{{/each}}
+    </section>
+  </main>
+  {{else}}
+  <main class="da-main">
+    <section class="da-panel">
+      <div class="da-section-head"><h2>Histoire & détails de la Maison</h2>{{#if owner}}<button type="button" class="da-button da-outline" data-action="daHouseBiography"><i class="fa-solid fa-pen"></i> Modifier</button>{{/if}}</div>
+      <div class="da-biography">{{#if bio}}{{{bio}}}{{else}}<p class="da-empty">Aucune histoire renseignée.</p>{{/if}}</div>
+    </section>
+  </main>
+  {{/if}}
+</div>
+</div>

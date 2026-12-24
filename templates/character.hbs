@@ -1,0 +1,141 @@
+<div class="da-sheet da-character {{#if isNPC}}da-npc{{else}}da-pc{{/if}}">
+  {{#if npcRestricted}}
+  <section class="da-panel da-restricted"><i class="fa-solid fa-lock" aria-hidden="true"></i> Fiche PNJ réservée au MJ.</section>
+  {{else}}
+  <header class="da-header">
+    {{#if edit}}<button class="da-portrait" type="button" data-action="daPortrait" title="Portrait"><img src="{{img}}" alt="{{name}}"></button>{{else}}<div class="da-portrait"><img src="{{img}}" alt="{{name}}"></div>{{/if}}
+    <div class="da-identity">
+      {{#if isNPC}}<div class="da-identity-kicker"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> PNJ</div>{{else}}<div class="da-identity-kicker">{{#if actorKind}}{{actorKind}}{{#if houseName}} · {{houseName}}{{/if}}{{else}}{{#if houseName}}{{houseName}}{{else}}Personnage{{/if}}{{/if}}</div>{{/if}}
+      {{#if edit}}<input class="da-name-input" type="text" data-path="name" value="{{name}}">{{else}}<h1>{{name}}</h1>{{/if}}
+      {{#if isNPC}}{{#if edit}}<div class="da-header-fields"><input type="text" data-path="system.Role" value="{{role}}" aria-label="Rôle du PNJ" placeholder="Rôle"><input type="text" data-path="system.House" value="{{house}}" aria-label="Maison du PNJ" placeholder="Maison"></div>{{else}}<p>{{role}}{{#if houseName}}{{#if role}} · {{/if}}{{houseName}}{{/if}}</p>{{/if}}{{else}}<p>{{role}}</p>{{/if}}
+    </div>
+    {{#if isNPC}}<div class="da-npc-designation"><span class="da-npc-private"><i class="fa-solid fa-lock" aria-hidden="true"></i> Réservé au MJ</span><label>Catégorie<select data-npc-field="category" aria-label="Catégorie du PNJ">{{#each npcCategoryOptions}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{text}}</option>{{/each}}</select></label></div>{{/if}}
+    {{#if canAddReserve}}<button type="button" class="da-button da-outline" data-action="daReserveNew"><i class="fa-solid fa-plus"></i> Réserve</button>{{/if}}
+    {{#if owner}}<button type="button" class="da-button da-outline" data-action="daEdit"><i class="fa-solid fa-pen"></i> {{#if edit}}Terminer{{else}}Modifier{{/if}}</button>{{/if}}
+  </header>
+  {{#unless isNPC}}<nav class="da-nav" aria-label="Onglets du personnage">
+    {{#unless limited}}<span role="button" tabindex="0" data-action="daTab" data-da-tab="game" class="da-nav-tab {{#if gameTab}}active{{/if}}" aria-pressed="{{#if gameTab}}true{{else}}false{{/if}}"><i class="fa-solid fa-dice-d20"></i> Jeu</span>{{/unless}}
+    <span role="button" tabindex="0" data-action="daTab" data-da-tab="rp" class="da-nav-tab {{#if rpTab}}active{{/if}}" aria-pressed="{{#if rpTab}}true{{else}}false{{/if}}"><i class="fa-solid fa-book-open"></i> Personnage & RP</span>
+  </nav>{{/unless}}
+  {{#if gameTab}}
+  <main class="da-main da-game-main">
+    {{#if hasNativeResources}}<div class="da-resources">
+      {{#if hasDetermination}}<section class="da-resource">
+        <h3>Détermination</h3>
+        <div class="da-counter">{{#if owner}}<button type="button" data-action="daCounter" data-kind="det" data-step="-1" title="Dépenser">−</button>{{/if}}<strong>{{resources.determination}} <small>/ {{resources.determinationMax}}</small></strong>{{#if owner}}<button type="button" data-action="daCounter" data-kind="det" data-step="1" title="Gagner">+</button>{{/if}}</div>
+      </section>{{/if}}
+      {{#if hasXP}}<section class="da-resource">
+        <h3>Expérience</h3>
+        <div class="da-counter">{{#if owner}}<button type="button" data-action="daCounter" data-kind="xp" data-step="-1" title="Diminuer">−</button>{{/if}}<strong>{{resources.xp}} <small>XP</small></strong>{{#if owner}}<button type="button" data-action="daCounter" data-kind="xp" data-step="1" title="Augmenter">+</button>{{/if}}</div>
+      </section>{{/if}}
+    </div>{{/if}}
+    {{#if hasReserves}}
+    <section class="da-panel da-reserve-panel">
+      <div class="da-section-head"><h2>Réserves personnelles</h2>{{#if edit}}<button type="button" class="da-button da-outline" data-action="daReserveNew"><i class="fa-solid fa-plus"></i> Réserve</button>{{/if}}</div>
+      {{#each reserves}}
+      <div class="da-reserve-row">
+        <div><b>{{name}}</b>{{#if note}}<p>{{note}}</p>{{/if}}</div>
+        <div class="da-counter da-small-counter">{{#if ../owner}}<button type="button" data-action="daCounter" data-kind="reserve" data-id="{{id}}" data-step="-1" title="Dépenser" {{#unless value}}disabled{{/unless}}>−</button>{{/if}}<strong>{{value}}</strong>{{#if ../owner}}<button type="button" data-action="daCounter" data-kind="reserve" data-id="{{id}}" data-step="1" title="Ajouter">+</button>{{/if}}</div>
+        {{#if ../owner}}
+          {{#if automatic}}
+            <button type="button" class="da-icon da-send" data-action="daReserveGrant" data-id="{{id}}" title="Jet de préparation (Combat D1)" aria-label="Jet de préparation (Combat D1)"><i class="fa-solid fa-dice-d20"></i></button>
+            {{#if value}}<button type="button" class="da-icon" data-action="daReserveReset" data-id="{{id}}" title="Fin du conflit : vider la réserve" aria-label="Vider la réserve"><i class="fa-solid fa-arrow-rotate-left"></i></button>{{/if}}
+          {{else}}
+            {{#if ../edit}}<button type="button" class="da-icon" data-action="daReserveEdit" data-id="{{id}}" title="Modifier"><i class="fa-solid fa-pen"></i></button><button type="button" class="da-icon da-danger" data-action="daReserveDelete" data-id="{{id}}" title="Supprimer"><i class="fa-solid fa-trash"></i></button>{{/if}}
+          {{/if}}
+        {{/if}}
+      </div>
+      {{/each}}
+    </section>
+    {{/if}}
+    <div class="da-columns">
+      <section class="da-panel da-skills-panel">
+        <div class="da-section-head"><h2>Compétences</h2></div>
+        {{#each skills}}
+        <div class="da-skill">
+          <div class="da-skill-head">
+            {{#if ../owner}}<button type="button" class="da-roll-button" data-action="daRoll" data-skill="{{key}}" title="Lancer un test"><i class="fa-solid fa-dice-d20"></i> {{label}}</button>{{else}}<b>{{label}}</b>{{/if}}
+            {{#if ../edit}}<input type="number" class="da-score-edit" min="0" max="99" data-path="{{path}}.max" value="{{max}}" title="Score de compétence">{{else}}<strong class="da-score">{{max}}</strong>{{/if}}
+          </div>
+          <div class="da-skill-body">
+            {{#if ../edit}}<textarea rows="2" data-path="{{path}}.focuses" placeholder="Spécialités">{{focuses}}</textarea>{{else}}{{#if focuses}}<span class="da-focus">{{focuses}}</span>{{/if}}{{/if}}
+          </div>
+        </div>
+        {{/each}}
+      </section>
+      <section class="da-panel da-drives-panel">
+        {{#if npcMinor}}
+        <div class="da-section-head"><h2>Principe général</h2></div>
+        <div class="da-minor-principle">
+          <span>Valeur commune à tous les tests</span>
+          <input type="number" min="4" max="8" step="1" value="{{npcPrinciple}}" data-npc-field="principle" aria-label="Valeur du principe général">
+        </div>
+        {{else}}
+        <div class="da-section-head"><h2>Motivations</h2></div>
+        {{#each drives}}
+        <div class="da-drive">
+          <div class="da-skill-head">
+            {{#if ../owner}}<button type="button" class="da-roll-button" data-action="daRoll" data-drive="{{key}}" title="Lancer un test avec cette motivation"><i class="fa-solid fa-dice-d20"></i> {{label}}</button>{{else}}<b>{{label}}</b>{{/if}}
+            {{#if ../edit}}<input class="da-score-edit" type="number" min="4" max="8" value="{{value}}" data-path="{{path}}.value">{{else}}<strong class="da-score">{{value}}</strong>{{/if}}
+          </div>
+          {{#if ../edit}}<textarea rows="2" data-path="{{path}}.statement" placeholder="Conviction">{{statement}}</textarea>{{else}}{{#if statement}}<p>{{statement}}</p>{{/if}}{{/if}}
+        </div>
+        {{/each}}
+        {{/if}}
+      </section>
+    </div>
+    {{#each gameItems}}
+    <section class="da-panel da-inventory da-inventory-{{key}}">
+      <div class="da-section-head"><h2>{{title}}</h2>{{#if ../owner}}<button type="button" class="da-button da-outline" data-action="daItemAdd" data-kind="{{key}}"><i class="fa-solid fa-plus"></i> Ajouter</button>{{/if}}</div>
+      {{#each items}}
+      <div class="da-item-row">
+        <img src="{{img}}" alt="">
+        <div class="da-item-main"><button class="da-item-name" type="button" data-action="daItemOpen" data-id="{{id}}" title="Ouvrir la fiche">{{name}}</button>{{#if keywords}}<small>{{keywords}}</small>{{/if}}{{#if rule}}<details><summary>Effet</summary><p>{{rule}}</p></details>{{/if}}{{#if description}}<details><summary>Description</summary><p>{{description}}</p></details>{{/if}}{{#if usage}}<small>{{usage}}</small>{{/if}}{{#if note}}<small>Note : {{note}}</small>{{/if}}</div>
+        {{#if asset}}<span class="da-quality" title="Qualité">Q {{quality}}</span>{{/if}}{{#if temporary}}<span class="da-temporary">Temp.</span>{{/if}}
+        {{#if ../../owner}}<button type="button" class="da-icon da-send" data-action="daItemChat" data-id="{{id}}" title="Partager les informations dans le chat" aria-label="Partager les informations dans le chat"><i class="fa-solid fa-comment-dots"></i></button>{{#if ../../edit}}<button type="button" class="da-icon da-danger" data-action="daItemDelete" data-id="{{id}}" title="Supprimer"><i class="fa-solid fa-trash"></i></button>{{/if}}{{/if}}
+      </div>
+      {{else}}<p class="da-empty">Aucun élément. Glissez un objet depuis un compendium ou utilisez Ajouter.</p>{{/each}}
+    </section>
+    {{/each}}
+    {{#if isNPC}}
+    <section class="da-panel da-npc-notes">
+      <div class="da-section-head"><h2><i class="fa-solid fa-lock" aria-hidden="true"></i> Notes du MJ</h2></div>
+      <textarea data-npc-field="notes" rows="4" aria-label="Notes du MJ" placeholder="Informations utiles, secrets, intentions…">{{npcNotes}}</textarea>
+    </section>
+    {{/if}}
+  </main>
+  {{else}}
+  <main class="da-main da-rp-main">
+    <section class="da-panel">
+      <div class="da-section-head"><h2>Identité & affiliations</h2></div>
+      <div class="da-rp-grid">
+      {{#if edit}}
+        <label>Rôle<input type="text" data-path="system.Role" value="{{role}}"></label>
+        <label>Maison<input type="text" data-path="system.House" value="{{house}}"></label>
+        <label>Faction<input type="text" data-path="system.Faction" value="{{faction}}"></label>
+        <label>Ambition<input type="text" data-path="system.Ambition" value="{{ambition}}"></label>
+      {{else}}
+        <div><span>Rôle</span><p>{{role}}</p></div><div><span>Maison</span><p>{{houseName}}</p></div>
+        <div><span>Faction</span><p>{{faction}}</p></div><div><span>Ambition</span><p>{{ambition}}</p></div>
+      {{/if}}
+      </div>
+    </section>
+    <section class="da-panel">
+      <div class="da-section-head"><h2>Biographie</h2>{{#if owner}}<button type="button" class="da-button da-outline" data-action="daBiography"><i class="fa-solid fa-pen"></i> Modifier</button>{{/if}}</div>
+      <div class="da-biography">{{#if bio}}{{{bio}}}{{else}}<p class="da-empty">Aucune biographie.</p>{{/if}}</div>
+    </section>
+    <section class="da-panel">
+      <div class="da-section-head"><h2>Portrait narratif</h2>{{#if owner}}<button type="button" class="da-button da-outline" data-action="daNarrative"><i class="fa-solid fa-pen"></i> Modifier</button>{{/if}}</div>
+      <div class="da-rp-grid da-rp-notes"><div><span>Apparence</span><p>{{rpNotes.appearance}}</p></div><div><span>Personnalité</span><p>{{rpNotes.personality}}</p></div><div><span>Origines & passé</span><p>{{rpNotes.history}}</p></div><div><span>Relations & contacts</span><p>{{rpNotes.relations}}</p></div><div><span>Notes de RP</span><p>{{rpNotes.notes}}</p></div></div>
+    </section>
+    {{#unless limited}}{{#each rpItems}}
+    <section class="da-panel da-inventory">
+      <div class="da-section-head"><h2>{{title}}</h2>{{#if ../owner}}<button type="button" class="da-button da-outline" data-action="daItemAdd" data-kind="{{key}}">Ajouter</button>{{/if}}</div>
+      {{#each items}}<div class="da-item-row"><img src="{{img}}" alt=""><button class="da-item-name" type="button" data-action="daItemOpen" data-id="{{id}}">{{name}}</button>{{#if ../../owner}}<button type="button" class="da-icon da-send" data-action="daItemChat" data-id="{{id}}" title="Partager les informations dans le chat" aria-label="Partager les informations dans le chat"><i class="fa-solid fa-comment-dots"></i></button>{{#if ../../edit}}<button type="button" class="da-icon da-danger" data-action="daItemDelete" data-id="{{id}}" title="Supprimer"><i class="fa-solid fa-trash"></i></button>{{/if}}{{/if}}</div>
+      {{else}}<p class="da-empty">Aucun élément.</p>{{/each}}
+    </section>
+    {{/each}}{{/unless}}
+  </main>
+  {{/if}}
+  {{/if}}
+</div>

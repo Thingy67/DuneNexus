@@ -1,0 +1,452 @@
+.dune-atelier.da-window {
+  --da-bg:#161c20; --da-panel:#20282d; --da-raised:#263138; --da-edge:#3c474c;
+  --da-ink:#eff0e9; --da-muted:#aab8bf; --da-gold:#dbb477; --da-teal:#83c0b9; --da-danger:#e69a91;
+  color:var(--da-ink); background:var(--da-bg); font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+  min-width:400px; 
+}
+.dune-atelier.da-window .window-content {background:var(--da-bg); padding:0; color:var(--da-ink); overflow:auto; min-height:0;}
+.dune-atelier .da-sheet,.dune-atelier .da-dashboard {padding:14px 18px 22px; min-width:0;}
+.dune-atelier :where(.window-content) h1,.dune-atelier :where(.window-content) h2,.dune-atelier :where(.window-content) h3,.dune-atelier :where(.window-content) p {margin:0; border:0; color:inherit; font-family:inherit;text-shadow:none;}
+.dune-atelier :where(.window-content) h1 {font-size:clamp(20px,3vw,28px);font-weight:650;letter-spacing:.015em;line-height:1.15;}
+.dune-atelier :where(.window-content) h2 {font-size:15px;font-weight:650;letter-spacing:.02em;}
+.dune-atelier :where(.window-content) h3 {font-size:12px;letter-spacing:.035em;text-transform:uppercase;font-weight:650;}
+.dune-atelier :where(.window-content) button {font:inherit;color:var(--da-ink);background:var(--da-raised);border:1px solid var(--da-edge);border-radius:5px;line-height:1.25;min-height:28px;max-width:100%;margin:0;box-shadow:none;padding:5px 9px;white-space:nowrap;cursor:pointer;width:auto;}
+.dune-atelier :where(.window-content) button:hover,.dune-atelier :where(.window-content) button:focus-visible {border-color:var(--da-gold);color:var(--da-gold);box-shadow:none;}
+.dune-atelier :where(.window-content) button:disabled {opacity:.5;cursor:default;}
+.dune-atelier .da-danger {color:var(--da-danger);}
+.dune-atelier .da-outline {background:transparent;}
+.dune-atelier :where(.window-content) input:not([type=checkbox]),.dune-atelier :where(.window-content) textarea,.dune-atelier :where(.window-content) select {
+ color:var(--da-ink);background:#12181b;border:1px solid var(--da-edge);box-shadow:none;border-radius:4px;
+ padding:6px 8px;line-height:1.3;font-family:inherit;width:100%;min-width:0;font-size:13px;
+}
+.dune-atelier :where(.window-content) input::placeholder,.dune-atelier :where(.window-content) textarea::placeholder {color:#9aa3a6;}
+.dune-atelier .da-header{display:flex;align-items:center;gap:14px;padding:2px 0 15px;border-bottom:1px solid var(--da-edge);}
+.dune-atelier .da-portrait{height:74px;width:74px;min-width:74px;border-radius:7px;overflow:hidden;padding:0;border:1px solid #6b6554;background:var(--da-panel);}
+.dune-atelier .da-portrait img{width:100%;height:100%;object-fit:cover;border:0;display:block;}
+.dune-atelier .da-identity{flex:1;min-width:0;overflow-wrap:anywhere;}
+.dune-atelier .da-identity p{font-size:13px;color:var(--da-muted);margin-top:5px;}
+.dune-atelier .da-name-input{font-size:24px!important;font-weight:650;}
+.dune-atelier .da-nav{display:flex;border-bottom:1px solid var(--da-edge);margin-bottom:14px;gap:6px;}
+.dune-atelier .da-nav .da-nav-tab{display:inline-flex;align-items:center;gap:5px;background:transparent;border:0;border-bottom:2px solid transparent;border-radius:0;padding:11px 15px;color:var(--da-muted);text-decoration:none;cursor:pointer;line-height:1.25;}
+.dune-atelier .da-nav .da-nav-tab:hover,.dune-atelier .da-nav .da-nav-tab:focus-visible{color:var(--da-gold);text-shadow:none;}
+.dune-atelier .da-nav .da-nav-tab:focus-visible{outline:2px solid var(--da-gold);outline-offset:-3px;}
+.dune-atelier .da-nav .da-nav-tab.active{border-bottom-color:var(--da-gold);color:var(--da-gold);font-weight:650;}
+.dune-atelier .da-main {display:flex;flex-direction:column;gap:12px;}
+.dune-atelier .da-resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:9px;}
+.dune-atelier .da-resource{background:var(--da-panel);border:1px solid var(--da-edge);padding:10px;border-radius:7px;display:flex;flex-direction:column;justify-content:space-between;gap:6px;min-width:0;}
+.dune-atelier .da-resource h3{display:flex;align-items:center;justify-content:space-between;color:var(--da-muted);gap:4px;}
+.dune-atelier .da-resource h3 .da-icon{min-height:22px;padding:2px 4px;}
+.dune-atelier .da-counter{display:flex;align-items:center;justify-content:space-between;gap:7px;font-variant-numeric:tabular-nums;}
+.dune-atelier .da-counter strong{font-size:24px;line-height:1.1;white-space:nowrap;font-weight:650;color:var(--da-gold);}
+.dune-atelier .da-counter small{font-size:12px;color:var(--da-muted);font-weight:500;white-space:nowrap;}
+.dune-atelier .da-resource>small{font-size:11px;color:var(--da-muted);}
+.dune-atelier .da-counter button{width:27px;height:27px;min-height:27px;flex-shrink:0;border-radius:5px;padding:0;font-size:19px;}
+.dune-atelier .da-small-counter strong {font-size:15px;color:var(--da-teal);}
+.dune-atelier .da-small-counter button{width:23px;height:23px;min-height:23px;font-size:16px;}
+.dune-atelier progress{width:100%;height:4px;display:block;appearance:none;border:0;border-radius:10px;overflow:hidden;background:#101719;color:var(--da-teal);}
+.dune-atelier progress::-webkit-progress-bar{background:#101719;}
+.dune-atelier progress::-webkit-progress-value{background:var(--da-teal);}
+.dune-atelier progress::-moz-progress-bar{background:var(--da-teal);}
+.dune-atelier .da-panel{background:var(--da-panel);border:1px solid var(--da-edge);border-radius:7px;min-width:0;overflow:hidden;padding:10px 12px;}
+.dune-atelier .da-section-head{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 0 9px;border-bottom:1px solid var(--da-edge);}
+.dune-atelier .da-section-head>span{font-size:11px;color:var(--da-muted);text-align:right;}
+.dune-atelier .da-empty{font-size:12px;color:var(--da-muted);padding:10px 0 3px;}
+.dune-atelier .da-columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start;}
+.dune-atelier .da-skill,.dune-atelier .da-drive{padding:9px 0;border-bottom:1px solid var(--da-edge);}
+.dune-atelier .da-skill:last-child,.dune-atelier .da-drive:last-child{border-bottom:0;padding-bottom:2px;}
+.dune-atelier .da-skill-head{display:flex;justify-content:space-between;align-items:center;gap:8px;}
+.dune-atelier .da-roll-button{background:transparent;border:0;text-align:left;padding:2px 0;white-space:normal;min-height:25px;font-weight:650;}
+.dune-atelier .da-roll-button i{font-size:13px;margin-right:5px;color:var(--da-gold);}
+.dune-atelier .da-score{font-size:22px;line-height:1;color:var(--da-gold);font-variant-numeric:tabular-nums;}
+.dune-atelier .da-score-edit{width:60px!important;text-align:center;}
+.dune-atelier .da-skill-body{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0;}
+.dune-atelier .da-focus{font-size:12px;color:var(--da-muted);overflow-wrap:anywhere;white-space:pre-wrap;}
+.dune-atelier .da-drive p{font-size:12px;line-height:1.35;color:var(--da-muted);padding:6px 0 2px;white-space:pre-wrap;overflow-wrap:anywhere;min-height:38px;}
+.dune-atelier .da-reserve-row{display:flex;align-items:center;gap:9px;padding:7px 0;border-bottom:1px solid var(--da-edge);}
+.dune-atelier .da-reserve-row:last-child{border:0;padding-bottom:0;}
+.dune-atelier .da-reserve-row>div:first-child{flex:1;min-width:0;overflow-wrap:anywhere;}
+.dune-atelier .da-reserve-row p{font-size:12px;color:var(--da-muted);white-space:pre-wrap;}
+.dune-atelier .da-icon{width:30px;flex-shrink:0;padding:4px;min-height:28px;}
+.dune-atelier .da-send{color:var(--da-teal);}
+.dune-atelier .da-item-row{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--da-edge);min-width:0;}
+.dune-atelier .da-item-row:last-child{border-bottom:0;padding-bottom:1px;}
+.dune-atelier .da-item-row img{width:32px;height:32px;object-fit:cover;border:1px solid var(--da-edge);border-radius:4px;flex-shrink:0;}
+.dune-atelier .da-item-main{flex:1;min-width:0;display:flex;flex-direction:column;}
+.dune-atelier .da-item-main small{font-size:11px;color:var(--da-muted);overflow-wrap:anywhere;}
+.dune-atelier .da-item-name{background:transparent;border:0;min-width:0;text-align:left;font-weight:600;white-space:normal;overflow-wrap:anywhere;padding:0;}
+.dune-atelier .da-item-row>.da-item-name{flex:1;}
+.dune-atelier .da-quality{padding:4px 8px;background:#111b20;border-radius:4px;color:var(--da-gold);font-weight:650;white-space:nowrap;}
+.dune-atelier .da-temporary{font-size:11px;color:var(--da-muted);}
+.dune-atelier .da-rp-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding-top:12px;}
+.dune-atelier .da-rp-grid label,.dune-atelier .da-rp-grid span{font-size:12px;color:var(--da-muted);display:block;}
+.dune-atelier .da-rp-grid p{padding:5px 0;color:var(--da-ink);font-size:14px;overflow-wrap:anywhere;}
+.dune-atelier .da-biography{padding-top:12px;font-size:14px;line-height:1.5;overflow-wrap:anywhere;white-space:pre-wrap;}
+.dune-atelier .da-biography a{color:var(--da-teal);}
+.dune-atelier .da-biography img{max-width:100%;height:auto;}
+.dune-atelier .da-dashboard{display:flex;flex-direction:column;gap:12px;}
+.dune-atelier .da-dash-title{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;}
+.dune-atelier .da-dash-title p{color:var(--da-muted);font-size:12px;margin-top:5px;}
+.dune-atelier .da-dash-actions{display:flex;gap:6px;flex-wrap:wrap;}
+.dune-atelier .da-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+.dune-atelier .da-filters label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--da-muted);}
+.dune-atelier .da-dash-kpis{display:grid;grid-template-columns:1fr 2fr;gap:10px;}
+.dune-atelier .da-dash-kpis section{padding:13px;background:var(--da-raised);border:1px solid var(--da-edge);border-radius:7px;display:flex;flex-direction:column;gap:3px;}
+.dune-atelier .da-dash-kpis strong{font-size:24px;color:var(--da-gold);font-weight:650;}
+.dune-atelier .da-dash-kpis small{color:var(--da-muted);}
+.dune-atelier .da-bar-row{display:grid;align-items:center;grid-template-columns:minmax(75px,115px) minmax(40px,1fr) 40px 65px;gap:10px;margin:10px 0;font-size:13px;font-variant-numeric:tabular-nums;}
+.dune-atelier .da-bar-row span:last-child{text-align:right;color:var(--da-muted);}
+.dune-atelier .da-bar-track{height:10px;border-radius:20px;overflow:hidden;background:#11191c;}
+.dune-atelier .da-bar-track>div{background:var(--da-teal);height:100%;border-radius:20px;}
+.dune-atelier .da-leader .da-bar-track>div{background:var(--da-gold);}
+.dune-atelier .da-leader>b,.dune-atelier .da-hot{color:var(--da-gold);font-weight:700;}
+.dune-atelier .da-table-scroll{overflow:auto;max-width:100%;}
+.dune-atelier table{border:0;background:transparent;margin:0;font-size:12px;width:100%;border-collapse:collapse;white-space:nowrap;}
+.dune-atelier table th,.dune-atelier table td{padding:8px 6px;border-bottom:1px solid var(--da-edge);text-align:center;line-height:1.25;background:transparent;}
+.dune-atelier table tr:nth-child(even){background:rgba(255,255,255,.025);}
+.dune-atelier table th{color:var(--da-muted);font-weight:600;text-shadow:none;}
+.dune-atelier table th:first-child,.dune-atelier table td:first-child{text-align:left;}
+.dune-atelier .da-hint{font-size:12px;color:var(--da-muted);line-height:1.4;}
+.da-dialog{display:flex;flex-direction:column;gap:10px;}
+.da-dialog label{display:flex;flex-direction:column;gap:5px;min-width:0;}
+.da-dialog .da-check{display:flex;flex-direction:row;align-items:center;gap:8px;}
+.da-dialog label input[type=checkbox]{width:auto;margin:0;}
+.da-dialog .da-roll-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.da-dialog textarea{width:100%;resize:vertical;min-height:75px;}
+.da-chat{padding:8px;border:1px solid #9a8b73;border-left:3px solid #a87b41;border-radius:4px;background:rgba(145,115,75,.08);line-height:1.4;}
+.da-chat-title{font-size:15px;font-weight:700;}
+.da-drive-conviction{text-decoration-line:underline;text-decoration-style:dotted;text-decoration-thickness:1px;text-underline-offset:3px;cursor:help;}
+.da-drive-conviction:focus-visible{outline:1px solid currentColor;outline-offset:3px;border-radius:2px;}
+.da-native-drive{font-size:12px;margin:0 0 4px;}
+.da-chat-muted{font-size:11px;opacity:.85;}
+.da-chat-item-meta{display:grid;gap:2px;margin-top:6px;padding:5px 0;border-top:1px solid rgba(145,115,75,.3);font-size:12px;}
+.da-chat-item-section{margin-top:7px;padding-top:6px;border-top:1px solid rgba(145,115,75,.3);}
+.da-chat-item-section>strong{display:block;font-size:12px;}
+.da-chat-item-section>p{margin:3px 0 0;white-space:pre-line;overflow-wrap:anywhere;}
+.da-chat-item-empty{margin:6px 0 0;}
+
+.da-dice{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0;}
+.da-dice span{display:inline-grid;place-items:center;min-width:30px;height:30px;border:1px solid #8e8d86;border-radius:5px;font-weight:700;}
+.da-dice .success{border-color:#418778;color:#21806e;}
+.da-dice .crit{border-color:#ad8033;color:#b88736;}
+.da-dice .comp{border-color:#c06555;color:#c06555;}
+@media (max-width:650px){.dune-atelier .da-columns{grid-template-columns:1fr;}.dune-atelier .da-filters{grid-template-columns:1fr;}}
+.dune-atelier .da-rp-notes p{white-space:pre-wrap;}
+.dune-atelier .da-item-main details{font-size:12px;color:var(--da-muted);margin-top:4px;}
+.dune-atelier .da-item-main details summary{cursor:pointer;color:var(--da-teal);}
+.dune-atelier .da-item-main details p{white-space:pre-wrap;overflow-wrap:anywhere;padding:4px 0;}
+
+/* V0.2: requested rolls and difficulty-aware chat cards */
+.dune-atelier .da-dialog{padding:14px;}
+.dune-atelier .da-dialog .da-roll-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+.da-dialog input[readonly]{opacity:.85;cursor:default;}
+.da-roll-request{border:1px solid #a68b55;border-left:3px solid #c0a36a;border-radius:6px;padding:10px 12px;background:rgba(166,139,85,.12);}
+.da-roll-request strong{font-size:16px;display:block;margin-bottom:4px;}
+.da-roll-request p{margin:6px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;}
+.da-request-roster{border:1px solid #776b53;border-radius:6px;padding:8px;max-height:300px;overflow:auto;min-width:0;}
+.da-request-roster legend{padding:0 6px;font-weight:600;}
+.da-request-person{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:8px;border-bottom:1px solid rgba(145,130,100,.25);padding:7px 0;}
+.da-request-person:last-child{border-bottom:0;}
+.da-request-person span{overflow-wrap:anywhere;}
+.da-request-person small{display:block;font-size:11px;opacity:.8;}
+.dune-atelier .da-request-btn{color:var(--da-gold);border-color:#9b8457;font-weight:650;}
+.dune-atelier .da-request-summary{padding:9px 0;border-bottom:1px solid var(--da-edge);}
+.dune-atelier .da-request-summary:last-child{border-bottom:0;padding-bottom:2px;}
+.dune-atelier .da-request-summary-head,.dune-atelier .da-request-status{display:flex;justify-content:space-between;align-items:center;gap:10px;}
+.dune-atelier .da-request-summary-head strong{color:var(--da-gold);}
+.dune-atelier .da-request-summary p{margin:5px 0;white-space:pre-wrap;overflow-wrap:anywhere;}
+.dune-atelier .da-request-status{font-size:12px;padding:4px 0;color:var(--da-muted);}
+.dune-atelier .da-request-status span{min-width:0;overflow-wrap:anywhere;}
+.dune-atelier .da-request-status span:last-child{text-align:right;white-space:normal;}
+.dune-atelier .da-answered{color:var(--da-teal);font-weight:600;}
+.da-chat-outcome{display:flex;flex-direction:column;gap:2px;border-radius:5px;margin:9px 0 2px;padding:8px;border:1px solid currentColor;}
+.da-chat-outcome strong{font-size:15px;letter-spacing:.04em;}
+.da-chat-outcome span{font-size:12px;font-weight:600;}
+.da-chat-outcome small{font-size:11px;}
+.da-chat-outcome.da-pass{background:#e2eee2;color:#245d34;}
+.da-chat-outcome.da-fail{background:#f9e5e0;color:#8f3028;}
+.da-request-card button{margin:6px 0 0;width:100%;font-size:12px;white-space:normal;}
+@media (max-width:480px){.dune-atelier .da-dialog .da-roll-grid,.da-request-person{grid-template-columns:1fr;}.dune-atelier .da-request-status{align-items:flex-start;}}
+.da-monitor-list{display:flex;flex-direction:column;gap:7px;max-height:420px;overflow:auto;}
+.da-monitor-row{display:flex;gap:12px;justify-content:space-between;align-items:center;border:1px solid #776b53;border-radius:6px;padding:9px 10px;}
+.da-monitor-row>div{min-width:0;overflow-wrap:anywhere;}
+.da-monitor-row small{display:block;font-size:11px;opacity:.85;margin-top:3px;}
+.da-monitor-verdict{text-align:right;}
+.da-monitor-verdict.da-pass{color:#8fce9d;}
+.da-monitor-verdict.da-fail{color:#f3a094;}
+.da-monitor-cancel{color:#e6ad9a!important;}
+.da-roll-request progress{margin-top:8px;}
+
+/* V0.2.1: one-click integer difficulty selection for the GM. */
+.dune-atelier .da-dialog .da-difficulty-slider{display:flex;flex-direction:column;gap:7px;background:var(--da-panel);border:1px solid var(--da-edge);border-radius:7px;padding:12px 14px;}
+.da-difficulty-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:650;}
+.da-difficulty-heading output{color:var(--da-gold);font-size:26px;font-variant-numeric:tabular-nums;line-height:1;}
+.dune-atelier .da-dialog .da-difficulty-slider input[type="range"]{display:block;width:100%;margin:2px 0 0;padding:0;border:0;background:transparent;accent-color:var(--da-gold);cursor:pointer;height:24px;}
+.da-difficulty-ticks{display:flex;justify-content:space-between;padding:0 6px;font-size:11px;color:var(--da-muted);font-variant-numeric:tabular-nums;}
+
+.da-roll-grid .da-difficulty-slider{min-width:0;}
+.da-roll-grid .da-difficulty-heading output{font-size:21px;white-space:nowrap;flex-shrink:0;}
+.da-roll-grid .da-difficulty-ticks{font-size:10px;padding:0 4px;}
+
+/* Original monochrome sandworm icon; follows native scene-control text/active color. */
+.dune-atelier-sandworm::before{
+  content:"";
+  display:inline-block;
+  vertical-align:-0.12em;
+  width:1.28em;height:1.28em;
+  background:currentColor;
+  -webkit-mask:url("../assets/sandworm.svg") center/contain no-repeat;
+  mask:url("../assets/sandworm.svg") center/contain no-repeat;
+}
+
+/* V0.4 – PNJ et Maison */
+.dune-atelier .da-npc .da-skill,.dune-atelier .da-npc .da-drive{padding:7px 0;}
+.dune-atelier .da-actor-type{display:inline-block;color:var(--da-gold);border:1px solid var(--da-edge);border-radius:4px;padding:2px 6px;font-size:11px;font-weight:650;}
+.dune-atelier .da-house-header{align-items:center;}
+.dune-atelier .da-house-crest{width:90px;height:90px;min-width:90px;}
+.dune-atelier .da-house-crest img{object-fit:contain;padding:4px;}
+.dune-atelier .da-house-motto{font-size:16px;line-height:1.35;color:var(--da-gold);font-style:italic;margin-top:8px;white-space:pre-wrap;overflow-wrap:anywhere;}
+.dune-atelier .da-house-identity{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 15px;padding-top:10px;}
+.dune-atelier .da-house-identity small,.dune-atelier .da-house-identity label,.dune-atelier .da-house-role label{display:block;color:var(--da-muted);font-size:12px;line-height:1.4;}
+.dune-atelier .da-house-identity p{font-size:14px;line-height:1.5;margin-top:3px;white-space:pre-wrap;overflow-wrap:anywhere;}
+.dune-atelier .da-house-identity input,.dune-atelier .da-house-identity textarea{margin-top:4px;resize:vertical;}
+.dune-atelier .da-house-wide{grid-column:1/-1;}
+.dune-atelier .da-house-roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding-top:10px;}
+.dune-atelier .da-house-role{padding:8px 10px;background:var(--da-raised);border:1px solid var(--da-edge);border-radius:5px;min-width:0;}
+.dune-atelier .da-house-role strong{display:block;font-size:13px;font-weight:550;margin-top:4px;overflow-wrap:anywhere;}
+.dune-atelier .da-house-role input{margin-top:4px;}
+.dune-atelier .da-unassigned{font-size:12px;color:var(--da-muted);font-weight:400;}
+.dune-atelier .da-house-domain,.dune-atelier .da-house-enemy{padding:9px 0;border-bottom:1px solid var(--da-edge);}
+.dune-atelier .da-house-domain:last-child,.dune-atelier .da-house-enemy:last-child{border-bottom:0;padding-bottom:1px;}
+.dune-atelier .da-house-row-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.dune-atelier .da-house-row-head>strong{flex:1;min-width:100px;overflow-wrap:anywhere;font-size:14px;color:var(--da-ink);}
+.dune-atelier .da-house-domain p,.dune-atelier .da-house-enemy p{white-space:pre-wrap;color:var(--da-muted);overflow-wrap:anywhere;font-size:12px;line-height:1.45;margin-top:6px;}
+.dune-atelier .da-house-enemy-type{font-size:12px;color:var(--da-muted);}
+.dune-atelier .da-house-hatred{font-size:12px;padding:4px 8px;border:1px solid #90635b;color:var(--da-danger);border-radius:5px;white-space:nowrap;font-weight:650;}
+.dune-atelier .da-house-enemy .da-house-notes{padding:6px 8px;background:var(--da-raised);border-radius:5px;}
+@media (max-width:780px){.dune-atelier .da-house-roles{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media (max-width:480px){.dune-atelier .da-house-roles,.dune-atelier .da-house-identity{grid-template-columns:1fr;}.dune-atelier .da-house-crest{width:70px;height:70px;min-width:70px;}}
+.dune-atelier .da-backup .da-panel{display:flex;flex-direction:column;gap:8px;}
+.dune-atelier .da-backup input[type="file"]{max-width:100%;min-width:0;}
+
+/* V0.5 — approved original art directions. Only the sheets inherit these
+   palettes: native window controls, rolls, dialogs, chat and observatory keep
+   their existing styles. CSS ornaments use no external fonts or images. */
+.dune-atelier .da-character {
+  --da-bg:#191b1a; --da-panel:#222622; --da-raised:#2d302a; --da-edge:#5b4b36;
+  --da-ink:#f3e8d2; --da-muted:#bfb5a2; --da-gold:#dfb06e; --da-teal:#a9c5b5;
+  --da-danger:#f1a99a; --da-input:#161a18; --da-portrait-edge:#b78a54;
+  min-height:100%; container-type:inline-size;
+  background:radial-gradient(ellipse at 86% 0%,#a663292c,transparent 58%),var(--da-bg);
+  padding:15px 18px 22px;
+}
+.dune-atelier .da-character .da-header {
+  position:relative; isolation:isolate; padding:19px 13px 22px; gap:13px;
+  background:
+    radial-gradient(circle at 88% 110%,transparent 36px,#c9975238 37px 38px,transparent 39px 57px,#c9975230 58px 59px,transparent 60px),
+    repeating-linear-gradient(165deg,transparent 0 20px,#ae7a3920 21px 22px,transparent 23px 35px);
+  border-bottom:1px solid var(--da-gold);
+}
+.dune-atelier .da-character .da-header::before,
+.dune-atelier .da-character .da-header::after {
+  content:""; position:absolute; width:15px; height:15px; pointer-events:none; z-index:-1;
+  border-color:var(--da-gold); border-style:solid;
+}
+.dune-atelier .da-character .da-header::before { top:0;left:0;border-width:1px 0 0 1px; }
+.dune-atelier .da-character .da-header::after { top:0;right:0;border-width:1px 1px 0 0; }
+.dune-atelier .da-character .da-portrait {
+  border-radius:50%; width:78px;height:78px;min-width:78px;padding:4px;
+  border:1px solid var(--da-portrait-edge); box-shadow:inset 0 0 0 2px var(--da-bg);
+}
+.dune-atelier .da-character .da-portrait img {border-radius:50%;border:1px solid var(--da-edge);}
+.dune-atelier .da-identity-kicker {
+  color:var(--da-gold); font-size:11px; font-weight:650; letter-spacing:.16em;
+  text-transform:uppercase; margin-bottom:5px; overflow-wrap:anywhere;
+}
+.dune-atelier .da-character .da-identity h1,
+.dune-atelier .da-house .da-identity h1 {
+  font:500 clamp(23px,3vw,31px)/1.13 Georgia,"Times New Roman",serif;
+  color:var(--da-ink); letter-spacing:.01em;
+}
+.dune-atelier .da-character .da-name-input,
+.dune-atelier .da-house .da-name-input {font:500 24px/1.2 Georgia,"Times New Roman",serif;}
+.dune-atelier .da-character .da-identity p:empty {display:none;}
+.dune-atelier .da-character .da-nav {gap:5px;margin-bottom:12px;}
+.dune-atelier .da-character .da-nav .da-nav-tab {letter-spacing:.035em;padding:11px 15px;}
+.dune-atelier .da-character .da-game-main {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; align-items:start;
+}
+.dune-atelier .da-game-main>.da-resources,
+.dune-atelier .da-game-main>.da-reserve-panel,
+.dune-atelier .da-game-main>.da-columns,
+.dune-atelier .da-game-main>.da-inventory-trait,
+.dune-atelier .da-game-main>.da-npc-notes {grid-column:1/-1;}
+.dune-atelier .da-character .da-panel,
+.dune-atelier .da-character .da-resource {
+  border-radius:2px; position:relative; box-shadow:none;
+}
+.dune-atelier .da-character .da-resource {padding:11px 12px;}
+.dune-atelier .da-character .da-resource::after {
+  content:""; position:absolute; width:9px; height:9px; right:4px; top:4px;
+  border-top:1px solid var(--da-gold);border-right:1px solid var(--da-gold);
+  pointer-events:none;
+}
+.dune-atelier .da-character .da-section-head h2,
+.dune-atelier .da-house .da-section-head h2 {
+  display:flex;align-items:center;gap:8px;
+  color:var(--da-gold);font-size:13px;font-weight:600;letter-spacing:.075em;text-transform:uppercase;
+  overflow-wrap:anywhere; min-width:0;
+}
+.dune-atelier .da-character .da-section-head h2::before {
+  content:"";height:6px;width:6px;flex:none;transform:rotate(45deg);background:var(--da-gold);
+}
+.dune-atelier .da-character .da-skill,.dune-atelier .da-character .da-drive {padding:7px 0;}
+.dune-atelier .da-character .da-skill-body {margin:3px 0 0;}
+.dune-atelier .da-character .da-skill-body:not(:has(*)) {display:none;}
+.dune-atelier .da-character .da-drive p {min-height:0;padding:4px 0 0;}
+.dune-atelier .da-character .da-roll-button {font-weight:550;}
+.dune-atelier .da-character .da-score {font-size:23px;font-weight:550;}
+.dune-atelier .da-character .da-send {color:var(--da-gold);}
+.dune-atelier .da-character .da-item-row .da-icon {border-color:transparent;background:transparent;}
+.dune-atelier .da-character .da-item-row .da-icon:hover {border-color:var(--da-gold);}
+.dune-atelier .da-character .da-item-main details summary {color:var(--da-teal);}
+.dune-atelier .da-character .da-item-row {align-items:flex-start;flex-wrap:wrap;}
+.dune-atelier .da-character .da-item-main {flex:1 1 105px;}
+.dune-atelier .da-character .da-quality {background:var(--da-bg);padding:3px 5px;}
+.dune-atelier .da-character .da-inventory .da-section-head {flex-wrap:wrap;}
+.dune-atelier .da-character .da-rp-main .da-panel {border-top:2px solid var(--da-edge);}
+.dune-atelier .da-character :is(input:not([type=checkbox]),textarea,select),
+.dune-atelier .da-house :is(input:not([type=checkbox]),textarea,select) {
+  color:var(--da-ink);background:var(--da-input);border-color:var(--da-edge);
+}
+.dune-atelier .da-character :is(input,textarea,select):focus-visible,
+.dune-atelier .da-house :is(input,textarea,select):focus-visible {
+  outline:1px solid var(--da-gold);outline-offset:1px;
+}
+
+/* NPC — same desert design, terracotta rather than player gold.
+   Actual NPC type only: supporting characters use the regular player layout. */
+.dune-atelier .da-character.da-npc {
+  --da-bg:#1a1b19;--da-panel:#242421;--da-raised:#302823;--da-edge:#6b4d40;
+  --da-muted:#c4ae9e;--da-ink:#f1e7d8;--da-gold:#e4a68a;--da-teal:#d7b29d;
+  --da-danger:#ffad98;--da-input:#1c1b19;--da-portrait-edge:#bb8169;
+  background:radial-gradient(ellipse at 88% 0%,#a45e3120,transparent 60%),var(--da-bg);
+  padding:13px 15px 18px;
+}
+.dune-atelier .da-npc .da-header {
+  padding:12px 10px 15px; background:
+    radial-gradient(circle at 95% 110%,#ba735226 0 35px,#c080663a 36px 37px,transparent 38px 55px,#c0806627 56px 57px,transparent 58px),
+    repeating-linear-gradient(165deg,transparent 0 25px,#b77b6016 26px 27px,transparent 28px 42px),#30231e;
+  border-bottom:2px solid #c08066;gap:10px;flex-wrap:wrap;
+}
+.dune-atelier .da-npc .da-portrait {width:57px;height:57px;min-width:57px;border-radius:4px 4px 19px 19px;}
+.dune-atelier .da-npc .da-portrait img {border-radius:2px 2px 15px 15px;}
+.dune-atelier .da-npc .da-identity {flex:1 1 190px;}
+.dune-atelier .da-npc .da-npc-designation {display:grid;gap:4px;min-width:120px;}
+.dune-atelier .da-npc .da-npc-private {
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;color:#efc0ac;
+  border:1px solid #96624e;background:#261b17;font-size:11px;padding:4px 7px;white-space:nowrap;
+}
+.dune-atelier .da-npc .da-npc-designation label {font-size:11px;color:var(--da-muted);display:grid;gap:3px;}
+.dune-atelier .da-npc .da-npc-designation select {width:100%;font-size:12px;padding:4px 6px;}
+.dune-atelier .da-npc .da-header-fields {display:grid;gap:4px;margin-top:5px;}
+.dune-atelier .da-npc .da-game-main {padding-top:12px;gap:9px;}
+.dune-atelier .da-npc .da-columns {gap:9px;}
+.dune-atelier .da-npc .da-panel {padding:9px 10px;}
+.dune-atelier .da-npc .da-skill,.dune-atelier .da-npc .da-drive {padding:5px 0;}
+.dune-atelier .da-npc .da-item-row img {width:25px;height:25px;}
+.dune-atelier .da-npc .da-minor-principle {display:grid;gap:6px;padding:9px 0 2px;font-size:12px;color:var(--da-muted);}
+.dune-atelier .da-npc .da-minor-principle input {width:72px;font-size:24px;color:var(--da-gold);text-align:center;height:36px;}
+.dune-atelier .da-npc .da-npc-notes {background:#29211e;border-color:#80513d;}
+.dune-atelier .da-npc .da-npc-notes textarea {resize:vertical;margin-top:8px;min-height:75px;}
+.dune-atelier .da-npc .da-restricted {padding:18px;text-align:center;color:var(--da-gold);}
+
+/* House — a warm paper folio, double rules and engraved heraldic framing. */
+.dune-atelier .da-house {
+  --da-bg:#e5d7b8; --da-panel:#f4e8cc; --da-raised:#eadab9; --da-edge:#b09a75;
+  --da-ink:#32281e; --da-muted:#6e5842; --da-gold:#825622; --da-teal:#46634e;
+  --da-danger:#853f35; --da-input:#f6edd8; --da-portrait-edge:#947047;
+  min-height:100%;container-type:inline-size;color:var(--da-ink);background:var(--da-bg);
+  padding:8px;
+}
+.dune-atelier .da-house .da-house-folio {
+  background:repeating-linear-gradient(0deg,#724b1608 0 1px,transparent 1px 5px);
+  border:3px double var(--da-edge);padding:13px;min-height:100%;
+}
+.dune-atelier .da-house .da-house-header {
+  position:relative;flex-direction:column;text-align:center;gap:7px;padding:7px 0 15px;
+  border-bottom:3px double var(--da-edge);
+}
+.dune-atelier .da-house .da-house-header::before,
+.dune-atelier .da-house .da-house-header::after {
+  content:"";position:absolute;top:2px;width:44px;height:44px;pointer-events:none;
+  border-color:var(--da-edge);border-style:double;opacity:.85;
+}
+.dune-atelier .da-house .da-house-header::before {left:0;border-width:3px 0 0 3px;}
+.dune-atelier .da-house .da-house-header::after {right:0;border-width:3px 3px 0 0;}
+.dune-atelier .da-house .da-house-crest {
+  width:78px;height:85px;min-width:78px;border:3px double var(--da-gold);
+  border-radius:3px 3px 25px 25px;background:var(--da-panel);
+}
+.dune-atelier .da-house .da-house-crest img {object-fit:contain;padding:5px;border:0;}
+.dune-atelier .da-house .da-identity {width:100%;flex:auto;padding:0 12px;}
+.dune-atelier .da-house .da-identity h1 {font-variant:small-caps;font-size:30px;}
+.dune-atelier .da-house .da-house-motto {font:italic 17px/1.4 Georgia,"Times New Roman",serif;margin-top:5px;}
+.dune-atelier .da-house .da-house-header .da-button {margin-top:4px;}
+.dune-atelier .da-house .da-name-input {max-width:470px;text-align:center;}
+.dune-atelier .da-house .da-nav {justify-content:center;border-bottom:1px solid var(--da-edge);margin-bottom:13px;}
+.dune-atelier .da-house .da-house-main {
+  display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.3fr) minmax(0,1.06fr);
+  grid-template-areas:"facts roles domains" "enemies enemies enemies";
+  align-items:start;gap:13px;
+}
+.dune-atelier .da-house .da-house-facts-panel {grid-area:facts;}
+.dune-atelier .da-house .da-house-roles-panel {grid-area:roles;}
+.dune-atelier .da-house .da-house-domains {grid-area:domains;display:flex;flex-direction:column;gap:17px;}
+.dune-atelier .da-house .da-house-enemies-panel {grid-area:enemies;}
+.dune-atelier .da-house .da-panel {
+  background:transparent;border:0;border-top:3px double var(--da-edge);
+  border-radius:0;padding:9px 2px;
+}
+.dune-atelier .da-house .da-section-head {padding-bottom:7px;border-color:var(--da-edge);flex-wrap:wrap;}
+.dune-atelier .da-house .da-section-head h2 {
+  font:500 15px/1.2 Georgia,"Times New Roman",serif;letter-spacing:.04em;
+  font-variant:small-caps;text-transform:none;
+}
+.dune-atelier .da-house .da-house-identity {grid-template-columns:1fr;gap:7px;}
+.dune-atelier .da-house .da-house-identity>div,.dune-atelier .da-house .da-house-identity>label {
+  background:var(--da-panel);padding:8px 7px;border:3px double var(--da-edge);
+}
+.dune-atelier .da-house .da-house-identity>div {text-align:center;}
+.dune-atelier .da-house .da-house-identity p {font:500 16px/1.35 Georgia,"Times New Roman",serif;color:var(--da-ink);}
+.dune-atelier .da-house .da-house-roles {grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding-top:7px;}
+.dune-atelier .da-house .da-house-role {border:0;border-bottom:1px solid var(--da-edge);border-radius:0;background:transparent;padding:5px 3px;}
+.dune-atelier .da-house .da-house-role strong {font-weight:550;}
+.dune-atelier .da-house .da-house-domain .da-house-row-head>strong,
+.dune-atelier .da-house .da-house-enemy .da-house-row-head>strong {font:500 16px/1.3 Georgia,"Times New Roman",serif;min-width:0;flex-basis:100%;}
+.dune-atelier .da-house .da-house-row-head {gap:5px;}
+.dune-atelier .da-house .da-house-row-head button {border-color:var(--da-edge);min-height:25px;}
+.dune-atelier .da-house .da-house-enemy-type {color:var(--da-muted);}
+.dune-atelier .da-house .da-house-hatred {border-color:#b07f69;color:var(--da-danger);}
+.dune-atelier .da-house .da-house-notes {border-radius:1px;background:var(--da-raised);}
+.dune-atelier .da-house :is(input,textarea)::placeholder {color:#806f56;}
+.dune-atelier .da-house .da-biography {color:var(--da-ink);background:var(--da-panel);padding:12px;min-height:80px;border:1px solid var(--da-edge);}
+
+/* Container width, not desktop viewport width, governs Foundry resizable
+   sheet layouts. The pre-existing dashboard/dialog responsive rules remain. */
+@container(max-width:700px) {
+  .dune-atelier .da-house .da-house-main {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    grid-template-areas:"facts domains" "roles roles" "enemies enemies";
+  }
+  .dune-atelier .da-character .da-header {flex-wrap:wrap;}
+}
+@container(max-width:560px) {
+  .dune-atelier .da-character .da-game-main {grid-template-columns:1fr;}
+  .dune-atelier .da-character .da-columns {grid-template-columns:1fr;}
+  .dune-atelier .da-character .da-portrait {width:60px;height:60px;min-width:60px;}
+  .dune-atelier .da-character .da-header {gap:9px;padding-inline:8px;}
+  .dune-atelier .da-house .da-house-folio {padding:8px;}
+  .dune-atelier .da-house .da-house-main {grid-template-columns:1fr;grid-template-areas:"facts" "domains" "roles" "enemies";}
+  .dune-atelier .da-house .da-house-identity {grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+.dune-atelier .da-npc .da-game-main:not(:has(.da-inventory-talent))>.da-inventory-asset {grid-column:1/-1;}

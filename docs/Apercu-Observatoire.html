@@ -1,0 +1,148 @@
+<!DOCTYPE html><html><meta charset="utf-8"><style>body{margin:0;background:#161c20;font:14px system-ui}*{box-sizing:border-box}.dune-atelier.da-window {
+  --da-bg:#161c20; --da-panel:#20282d; --da-raised:#263138; --da-edge:#3c474c;
+  --da-ink:#eff0e9; --da-muted:#aab8bf; --da-gold:#dbb477; --da-teal:#83c0b9; --da-danger:#e69a91;
+  color:var(--da-ink); background:var(--da-bg); font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+  min-width:400px; 
+}
+.dune-atelier.da-window .window-content {background:var(--da-bg); padding:0; color:var(--da-ink); overflow:auto; min-height:0;}
+.dune-atelier .da-sheet,.dune-atelier .da-dashboard {padding:14px 18px 22px; min-width:0;}
+.dune-atelier h1,.dune-atelier h2,.dune-atelier h3,.dune-atelier p {margin:0; border:0; color:inherit; font-family:inherit;text-shadow:none;}
+.dune-atelier h1 {font-size:clamp(20px,3vw,28px);font-weight:650;letter-spacing:.015em;line-height:1.15;}
+.dune-atelier h2 {font-size:15px;font-weight:650;letter-spacing:.02em;}
+.dune-atelier h3 {font-size:12px;letter-spacing:.035em;text-transform:uppercase;font-weight:650;}
+.dune-atelier button {font:inherit;color:var(--da-ink);background:var(--da-raised);border:1px solid var(--da-edge);border-radius:5px;line-height:1.25;min-height:28px;max-width:100%;margin:0;box-shadow:none;padding:5px 9px;white-space:nowrap;cursor:pointer;width:auto;}
+.dune-atelier button:hover,.dune-atelier button:focus-visible {border-color:var(--da-gold);color:var(--da-gold);box-shadow:none;}
+.dune-atelier button:disabled {opacity:.5;cursor:default;}
+.dune-atelier .da-danger {color:var(--da-danger);}
+.dune-atelier .da-outline {background:transparent;}
+.dune-atelier input:not([type=checkbox]),.dune-atelier textarea,.dune-atelier select {
+ color:var(--da-ink);background:#12181b;border:1px solid var(--da-edge);box-shadow:none;border-radius:4px;
+ padding:6px 8px;line-height:1.3;font-family:inherit;width:100%;min-width:0;font-size:13px;
+}
+.dune-atelier input::placeholder,.dune-atelier textarea::placeholder {color:#9aa3a6;}
+.dune-atelier .da-header{display:flex;align-items:center;gap:14px;padding:2px 0 15px;border-bottom:1px solid var(--da-edge);}
+.dune-atelier .da-portrait{height:74px;width:74px;min-width:74px;border-radius:7px;overflow:hidden;padding:0;border:1px solid #6b6554;background:var(--da-panel);}
+.dune-atelier .da-portrait img{width:100%;height:100%;object-fit:cover;border:0;display:block;}
+.dune-atelier .da-identity{flex:1;min-width:0;overflow-wrap:anywhere;}
+.dune-atelier .da-identity p{font-size:13px;color:var(--da-muted);margin-top:5px;}
+.dune-atelier .da-name-input{font-size:24px!important;font-weight:650;}
+.dune-atelier .da-nav{display:flex;border-bottom:1px solid var(--da-edge);margin-bottom:14px;gap:6px;}
+.dune-atelier .da-nav button{background:transparent;border:0;border-bottom:2px solid transparent;border-radius:0;padding:11px 15px;color:var(--da-muted);}
+.dune-atelier .da-nav button.active{border-bottom-color:var(--da-gold);color:var(--da-gold);font-weight:650;}
+.dune-atelier .da-main {display:flex;flex-direction:column;gap:12px;}
+.dune-atelier .da-resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:9px;}
+.dune-atelier .da-resource{background:var(--da-panel);border:1px solid var(--da-edge);padding:10px;border-radius:7px;display:flex;flex-direction:column;justify-content:space-between;gap:6px;min-width:0;}
+.dune-atelier .da-resource h3{display:flex;align-items:center;justify-content:space-between;color:var(--da-muted);gap:4px;}
+.dune-atelier .da-resource h3 .da-icon{min-height:22px;padding:2px 4px;}
+.dune-atelier .da-counter{display:flex;align-items:center;justify-content:space-between;gap:7px;font-variant-numeric:tabular-nums;}
+.dune-atelier .da-counter strong{font-size:24px;line-height:1.1;white-space:nowrap;font-weight:650;color:var(--da-gold);}
+.dune-atelier .da-counter small{font-size:12px;color:var(--da-muted);font-weight:500;white-space:nowrap;}
+.dune-atelier .da-resource>small{font-size:11px;color:var(--da-muted);}
+.dune-atelier .da-counter button{width:27px;height:27px;min-height:27px;flex-shrink:0;border-radius:5px;padding:0;font-size:19px;}
+.dune-atelier .da-small-counter strong {font-size:15px;color:var(--da-teal);}
+.dune-atelier .da-small-counter button{width:23px;height:23px;min-height:23px;font-size:16px;}
+.dune-atelier progress{width:100%;height:4px;display:block;appearance:none;border:0;border-radius:10px;overflow:hidden;background:#101719;color:var(--da-teal);}
+.dune-atelier progress::-webkit-progress-bar{background:#101719;}
+.dune-atelier progress::-webkit-progress-value{background:var(--da-teal);}
+.dune-atelier progress::-moz-progress-bar{background:var(--da-teal);}
+.dune-atelier .da-panel{background:var(--da-panel);border:1px solid var(--da-edge);border-radius:7px;min-width:0;overflow:hidden;padding:10px 12px;}
+.dune-atelier .da-section-head{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 0 9px;border-bottom:1px solid var(--da-edge);}
+.dune-atelier .da-section-head>span{font-size:11px;color:var(--da-muted);text-align:right;}
+.dune-atelier .da-empty{font-size:12px;color:var(--da-muted);padding:10px 0 3px;}
+.dune-atelier .da-columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start;}
+.dune-atelier .da-skill,.dune-atelier .da-drive{padding:9px 0;border-bottom:1px solid var(--da-edge);}
+.dune-atelier .da-skill:last-child,.dune-atelier .da-drive:last-child{border-bottom:0;padding-bottom:2px;}
+.dune-atelier .da-skill-head{display:flex;justify-content:space-between;align-items:center;gap:8px;}
+.dune-atelier .da-roll-button{background:transparent;border:0;text-align:left;padding:2px 0;white-space:normal;min-height:25px;font-weight:650;}
+.dune-atelier .da-roll-button i{font-size:13px;margin-right:5px;color:var(--da-gold);}
+.dune-atelier .da-score{font-size:22px;line-height:1;color:var(--da-gold);font-variant-numeric:tabular-nums;}
+.dune-atelier .da-score-edit{width:60px!important;text-align:center;}
+.dune-atelier .da-skill-body{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0;}
+.dune-atelier .da-focus{font-size:12px;color:var(--da-muted);overflow-wrap:anywhere;white-space:pre-wrap;}
+.dune-atelier .da-drive p{font-size:12px;line-height:1.35;color:var(--da-muted);padding:6px 0 2px;white-space:pre-wrap;overflow-wrap:anywhere;min-height:38px;}
+.dune-atelier .da-reserve-row{display:flex;align-items:center;gap:9px;padding:7px 0;border-bottom:1px solid var(--da-edge);}
+.dune-atelier .da-reserve-row:last-child{border:0;padding-bottom:0;}
+.dune-atelier .da-reserve-row>div:first-child{flex:1;min-width:0;overflow-wrap:anywhere;}
+.dune-atelier .da-reserve-row p{font-size:12px;color:var(--da-muted);white-space:pre-wrap;}
+.dune-atelier .da-icon{width:30px;flex-shrink:0;padding:4px;min-height:28px;}
+.dune-atelier .da-send{color:var(--da-teal);}
+.dune-atelier .da-item-row{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--da-edge);min-width:0;}
+.dune-atelier .da-item-row:last-child{border-bottom:0;padding-bottom:1px;}
+.dune-atelier .da-item-row img{width:32px;height:32px;object-fit:cover;border:1px solid var(--da-edge);border-radius:4px;flex-shrink:0;}
+.dune-atelier .da-item-main{flex:1;min-width:0;display:flex;flex-direction:column;}
+.dune-atelier .da-item-main small{font-size:11px;color:var(--da-muted);overflow-wrap:anywhere;}
+.dune-atelier .da-item-name{background:transparent;border:0;min-width:0;text-align:left;font-weight:600;white-space:normal;overflow-wrap:anywhere;padding:0;}
+.dune-atelier .da-item-row>.da-item-name{flex:1;}
+.dune-atelier .da-quality{padding:4px 8px;background:#111b20;border-radius:4px;color:var(--da-gold);font-weight:650;white-space:nowrap;}
+.dune-atelier .da-temporary{font-size:11px;color:var(--da-muted);}
+.dune-atelier .da-rp-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding-top:12px;}
+.dune-atelier .da-rp-grid label,.dune-atelier .da-rp-grid span{font-size:12px;color:var(--da-muted);display:block;}
+.dune-atelier .da-rp-grid p{padding:5px 0;color:var(--da-ink);font-size:14px;overflow-wrap:anywhere;}
+.dune-atelier .da-biography{padding-top:12px;font-size:14px;line-height:1.5;overflow-wrap:anywhere;white-space:pre-wrap;}
+.dune-atelier .da-biography a{color:var(--da-teal);}
+.dune-atelier .da-biography img{max-width:100%;height:auto;}
+.dune-atelier .da-dashboard{display:flex;flex-direction:column;gap:12px;}
+.dune-atelier .da-dash-title{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;}
+.dune-atelier .da-dash-title p{color:var(--da-muted);font-size:12px;margin-top:5px;}
+.dune-atelier .da-dash-actions{display:flex;gap:6px;flex-wrap:wrap;}
+.dune-atelier .da-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+.dune-atelier .da-filters label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--da-muted);}
+.dune-atelier .da-dash-kpis{display:grid;grid-template-columns:1fr 2fr;gap:10px;}
+.dune-atelier .da-dash-kpis section{padding:13px;background:var(--da-raised);border:1px solid var(--da-edge);border-radius:7px;display:flex;flex-direction:column;gap:3px;}
+.dune-atelier .da-dash-kpis strong{font-size:24px;color:var(--da-gold);font-weight:650;}
+.dune-atelier .da-dash-kpis small{color:var(--da-muted);}
+.dune-atelier .da-bar-row{display:grid;align-items:center;grid-template-columns:minmax(75px,115px) minmax(40px,1fr) 40px 65px;gap:10px;margin:10px 0;font-size:13px;font-variant-numeric:tabular-nums;}
+.dune-atelier .da-bar-row span:last-child{text-align:right;color:var(--da-muted);}
+.dune-atelier .da-bar-track{height:10px;border-radius:20px;overflow:hidden;background:#11191c;}
+.dune-atelier .da-bar-track>div{background:var(--da-teal);height:100%;border-radius:20px;}
+.dune-atelier .da-leader .da-bar-track>div{background:var(--da-gold);}
+.dune-atelier .da-leader>b,.dune-atelier .da-hot{color:var(--da-gold);font-weight:700;}
+.dune-atelier .da-table-scroll{overflow:auto;max-width:100%;}
+.dune-atelier table{border:0;background:transparent;margin:0;font-size:12px;width:100%;border-collapse:collapse;white-space:nowrap;}
+.dune-atelier table th,.dune-atelier table td{padding:8px 6px;border-bottom:1px solid var(--da-edge);text-align:center;line-height:1.25;background:transparent;}
+.dune-atelier table tr:nth-child(even){background:rgba(255,255,255,.025);}
+.dune-atelier table th{color:var(--da-muted);font-weight:600;text-shadow:none;}
+.dune-atelier table th:first-child,.dune-atelier table td:first-child{text-align:left;}
+.dune-atelier .da-hint{font-size:12px;color:var(--da-muted);line-height:1.4;}
+.da-dialog{display:flex;flex-direction:column;gap:10px;}
+.da-dialog label{display:flex;flex-direction:column;gap:5px;min-width:0;}
+.da-dialog .da-check{display:flex;flex-direction:row;align-items:center;gap:8px;}
+.da-dialog label input[type=checkbox]{width:auto;margin:0;}
+.da-dialog .da-roll-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.da-dialog textarea{width:100%;resize:vertical;min-height:75px;}
+.da-chat{padding:8px;border:1px solid #9a8b73;border-left:3px solid #a87b41;border-radius:4px;background:rgba(145,115,75,.08);line-height:1.4;}
+.da-chat-title{font-size:15px;font-weight:700;}
+.da-chat-muted{font-size:11px;opacity:.85;}
+.da-dice{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0;}
+.da-dice span{display:inline-grid;place-items:center;min-width:30px;height:30px;border:1px solid #8e8d86;border-radius:5px;font-weight:700;}
+.da-dice .success{border-color:#418778;color:#21806e;}
+.da-dice .crit{border-color:#ad8033;color:#b88736;}
+.da-dice .comp{border-color:#c06555;color:#c06555;}
+@media (max-width:650px){.dune-atelier .da-columns{grid-template-columns:1fr;}.dune-atelier .da-filters{grid-template-columns:1fr;}}
+.dune-atelier .da-rp-notes p{white-space:pre-wrap;}
+.dune-atelier .da-item-main details{font-size:12px;color:var(--da-muted);margin-top:4px;}
+.dune-atelier .da-item-main details summary{cursor:pointer;color:var(--da-teal);}
+.dune-atelier .da-item-main details p{white-space:pre-wrap;overflow-wrap:anywhere;padding:4px 0;}
+</style><body><div style="background:#d9b47a;color:#161c20;font:600 13px system-ui;padding:9px 18px">APERÇU STATIQUE — données fictives, boutons non interactifs</div><div class="dune-atelier da-window"><div class="window-content"><div class="da-dashboard">
+  
+  <div class="da-dash-title"><div><h1>Observatoire des motivations</h1><p>Dernière session détectée : 3 · 3 sessions enregistrées</p></div><div class="da-dash-actions"><button type="button" data-action="refresh" title="Actualiser"><i class="fa-solid fa-rotate"></i></button></div></div>
+  <section class="da-panel"><div class="da-section-head"><h2>Demandes de jets</h2><span>10 dernières demandes</span></div>
+  <div class="da-request-summary"><strong>D2 · Au choix</strong><div style="display:flex;justify-content:space-between;margin-top:8px;gap:12px"><span>Personnage A</span><strong style="color:#8fce9d">Combat — Devoir — Réussite</strong></div><div style="display:flex;justify-content:space-between;margin-top:8px;gap:12px"><span>Personnage B</span><strong style="color:#f3a094">Compréhension — Vérité — Échec</strong></div></div></section>
+  <div class="da-filters">
+    <label>Sessions<select><option selected>Toutes les sessions</option><option>Dernière session</option><option>2 dernières sessions</option><option>3 dernières sessions</option></select></label>
+    <label>Personnage<select data-filter="character"><option value="all" selected>Tous</option></select></label>
+  </div>
+  <div class="da-dash-kpis"><section><small>Tests enregistrés</small><strong>30</strong></section><section><small>Motivation la plus utilisée</small><strong>Devoir</strong></section></div>
+  <section class="da-panel"><div class="da-section-head"><h2>Répartition globale</h2></div>
+    <div class="da-bar-row da-leader"><span>Devoir</span><div class="da-bar-track"><div style="width:40.0%"></div></div><b>12</b><span>40.0 %</span></div><div class="da-bar-row "><span>Foi</span><div class="da-bar-track"><div style="width:10.0%"></div></div><b>3</b><span>10.0 %</span></div><div class="da-bar-row "><span>Justice</span><div class="da-bar-track"><div style="width:16.7%"></div></div><b>5</b><span>16.7 %</span></div><div class="da-bar-row "><span>Pouvoir</span><div class="da-bar-track"><div style="width:26.7%"></div></div><b>8</b><span>26.7 %</span></div><div class="da-bar-row "><span>Vérité</span><div class="da-bar-track"><div style="width:6.7%"></div></div><b>2</b><span>6.7 %</span></div>
+  </section>
+  <section class="da-panel"><div class="da-section-head"><h2>Par personnage</h2></div>
+    <div class="da-table-scroll"><table><thead><tr><th>Personnage</th><th>Devoir</th><th>Foi</th><th>Justice</th><th>Pouvoir</th><th>Vérité</th><th>Total</th><th>Dominante</th></tr></thead><tbody><tr><th>Personnage A</th><td class="da-hot">7</td><td class="">0</td><td class="">1</td><td class="">2</td><td class="">0</td><td><b>10</b></td><td>Devoir</td></tr><tr><th>Personnage B</th><td class="da-hot">4</td><td class="">2</td><td class="">3</td><td class="">1</td><td class="">1</td><td><b>11</b></td><td>Devoir</td></tr><tr><th>Personnage C</th><td class="">1</td><td class="">1</td><td class="">1</td><td class="da-hot">5</td><td class="">1</td><td><b>9</b></td><td>Pouvoir</td></tr></tbody></table></div>
+  </section>
+  <section class="da-panel"><div class="da-section-head"><h2>Derniers tests</h2><span>50 maximum</span></div>
+    <div class="da-table-scroll"><table><thead><tr><th>Date</th><th>Personnage</th><th>Motivation</th><th>Compétence</th><th>Source</th></tr></thead><tbody><tr><td>Aucun test enregistré.</td></tr></tbody></table></div>
+  </section>
+  <p class="da-hint">Les tests effectués avec la fiche Atelier sont suivis automatiquement. Intégration du lanceur natif active (à valider en partie). Les jets libres sans motivation identifiée ne sont pas comptés.</p>
+  
+</div>
+</div></div></body></html>
