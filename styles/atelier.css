@@ -363,17 +363,24 @@
 .dune-atelier .da-npc .da-npc-notes textarea {resize:vertical;margin-top:8px;min-height:75px;}
 .dune-atelier .da-npc .da-restricted {padding:18px;text-align:center;color:var(--da-gold);}
 
-/* House — a warm paper folio, double rules and engraved heraldic framing. */
+/* House — a warm paper folio, double rules and engraved heraldic framing.
+   Paint the scrolling window as well as the sheet; flex children must grow
+   with their content instead of leaving enemies/RP below the paper. */
+.dune-atelier.da-house-window .window-content,
 .dune-atelier .da-house {
   --da-bg:#e5d7b8; --da-panel:#f4e8cc; --da-raised:#eadab9; --da-edge:#b09a75;
   --da-ink:#32281e; --da-muted:#6e5842; --da-gold:#825622; --da-teal:#46634e;
   --da-danger:#853f35; --da-input:#f6edd8; --da-portrait-edge:#947047;
-  min-height:100%;container-type:inline-size;color:var(--da-ink);background:var(--da-bg);
-  padding:8px;
+  color:var(--da-ink);background:var(--da-bg);
+}
+.dune-atelier .da-house {
+  box-sizing:border-box;display:flex;flex-direction:column;flex:1 0 auto;
+  height:auto;min-height:100%;container-type:inline-size;padding:8px;
 }
 .dune-atelier .da-house .da-house-folio {
   background:repeating-linear-gradient(0deg,#724b1608 0 1px,transparent 1px 5px);
-  border:3px double var(--da-edge);padding:13px;min-height:100%;
+  box-sizing:border-box;flex:1 0 auto;min-height:0;
+  border:3px double var(--da-edge);padding:13px;
 }
 .dune-atelier .da-house .da-house-header {
   position:relative;flex-direction:column;text-align:center;gap:7px;padding:7px 0 15px;

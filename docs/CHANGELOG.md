@@ -1,3 +1,9 @@
+# v0.5.7 alpha — fond de la fiche Maison
+
+- Le fond parchemin couvre aussi la zone de défilement de la fenêtre Maison ; le folio s’étend avec le contenu, même à l’ouverture et lorsque les champs d’édition débordent de la hauteur visible.
+- Correction limitée au style de la Maison, dans les deux onglets. Aucune modification des données, des actions ou des autres fiches.
+- 78 tests automatisés réussis. Vérification visuelle dans Foundry v14 à confirmer.
+
 # v0.5.6 alpha — périmètre des fiches
 
 - Curseurs de score rapides uniquement sur les vrais PNJ, pour le MJ ; aucune modification des fiches PJ en lecture ou en édition.

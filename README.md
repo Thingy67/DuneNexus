@@ -1,4 +1,4 @@
-# DuneNexus — Atelier de jeu · v0.5.6 alpha
+# DuneNexus — Atelier de jeu · v0.5.7 alpha
 
 Module indépendant, non officiel, pour **Foundry VTT v14** et le système **Dune: Adventures in the Imperium 14.0.1**.
 Il ne remplace ni ne modifie les fichiers du système Dune et ne fournit aucun contenu de livre, aucun compendium ou visuel propriétaire.
@@ -153,7 +153,7 @@ La motivation choisie est soulignée en pointillé si sa conviction est renseign
 - Vérifier qu’aucun bouton de démarrage de session n’est présent. Après plusieurs séances espacées de plus de 48 h, vérifier « Dernière session », « 2 dernières sessions » et « Toutes les sessions ».
 - Tester Owner, Observer et Limited depuis un compte joueur : les onglets de navigation restent accessibles pour Observer, sans ouverture du navigateur externe, Limited ouvre directement le RP sans onglet Jeu. Vérifier également l’absence des actions de modification et des blocs secrets pour les lecteurs.
 - Ouvrir un PNJ existant : sélectionner Mineur, changer le principe général, faire un jet et vérifier son seuil. Passer à Notable/Majeur et vérifier la conservation des scores natifs. Saisir une note, fermer puis rouvrir ; tester depuis un compte non-MJ. Vérifier que les curseurs rapides n’apparaissent que sur les vrais PNJ (y compris les mineurs) et non sur les PJ. Les personnages secondaires gardent leur feuille native ; ni PNJ ni personnages secondaires ne sont dans les statistiques PJ.
-- Ouvrir une Maison existante : vérifier les armoiries, l’identité, les rôles, les domaines, les ennemis et la biographie. Ajouter un domaine principal puis le convertir en secondaire, créer/modifier un ennemi et vérifier la persistance.
+- Ouvrir une Maison existante : vérifier les armoiries, l’identité, les rôles, les domaines, les ennemis et la biographie. Vérifier le fond parchemin jusqu’au bas de la fiche dès l’ouverture, en lecture, en édition et après défilement, sans redimensionnement préalable. Ajouter un domaine principal puis le convertir en secondaire, créer/modifier un ennemi et vérifier la persistance.
 - Désactiver le module après le test : les champs natifs restent dans le système et les flags supplémentaires restent stockés dans le monde.
 
 ## Maintenance du code
@@ -162,7 +162,7 @@ La v0.5.1 est une révision technique sans évolution fonctionnelle prévue. Con
 
 ## Validation et limites
 
-- Tests automatisés Node.js : `node --test tests/*.test.mjs` (76 tests à la livraison). Tests de logique et intégration sur API Foundry simulée.
+- Tests automatisés Node.js : `node --test tests/*.test.mjs` (78 tests à la livraison). Tests de logique et intégration sur API Foundry simulée.
 - Le module reprend le modèle de données et les signatures d’API de la v0.4.11 ; les nouveaux champs PNJ utilisent des flags Atelier indépendants. **Pas d'exécution dans un véritable monde Foundry** dans cet environnement. Compatibilité ciblée, non certifiée ; sauvegarder et tester.
 - Les fichiers HTML dans docs sont des aperçus statiques avec données fictives, non fonctionnels. Ils ne représentent pas les nouveaux popups ni la barre native de Foundry.
 - La difficulté, les verdicts et les demandes sont gérés par le lanceur Atelier ; le suivi natif reste expérimental et ne change pas l’interface de jets du système d’origine.

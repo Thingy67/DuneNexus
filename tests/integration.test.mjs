@@ -72,6 +72,10 @@ const click=(d,fields)=>d.options.buttons[0].callback(null,{form:{fields,reportV
 const action=(app,name,dataset={})=>app.constructor.DEFAULT_OPTIONS.actions[name].call(app,{type:"click"},{dataset});
 
 test("register default PJ, NPC and House sheets only; supporting and Asset sheets remain native",()=>{calls.init[0]();assert.equal(calls.register.length,3);assert.deepEqual(calls.register.map(r=>r[3].types),[["Player Character"],["Non-Player Character"],["House"]]);assert.equal(calls.register[1][2],NPCSheet);assert.equal(calls.register[2][2],HouseSheet);});
+test("House alone receives the parchment scroll-window class",()=>{
+ assert.ok(HouseSheet.DEFAULT_OPTIONS.classes.includes("da-house-window"));
+ for(const Sheet of [AtelierSheet,NPCSheet,Dashboard,StatsBackup])assert.ok(!Sheet.DEFAULT_OPTIONS.classes.includes("da-house-window"));
+});
 test("all custom template actions map to namespaced handlers; no built-in Foundry tab action",()=>{
  for(const [name,Class] of [["character",AtelierSheet],["dashboard",Dashboard],["house",HouseSheet],["backup",StatsBackup]]){
    const source=readFileSync(new URL("../templates/"+name+".hbs",import.meta.url),"utf8");

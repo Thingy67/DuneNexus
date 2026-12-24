@@ -53,3 +53,9 @@ test("sheet palettes and responsive layouts are scoped to sheet types, not globa
   assert.match(css,/grid-template-areas:"facts roles domains" "enemies enemies enemies"/);
   assert.match(css,/@container\(max-width:560px\)/);
 });
+
+test("House parchment covers both the scroll viewport and full intrinsic folio height",()=>{
+  assert.match(css,/\.da-house-window \.window-content,\s*\.dune-atelier \.da-house\s*\{[^}]*--da-bg:#e5d7b8[^}]*background:var\(--da-bg\)/);
+  assert.match(css,/\.da-house\s*\{[^}]*display:flex;flex-direction:column;flex:1 0 auto;[^}]*height:auto;min-height:100%/);
+  assert.match(css,/\.da-house \.da-house-folio\s*\{[^}]*flex:1 0 auto;min-height:0/);
+});

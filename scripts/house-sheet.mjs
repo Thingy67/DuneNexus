@@ -8,7 +8,7 @@ const houseRoles=a=>[...new Set([...Object.keys(HOUSE_ROLES),...Object.keys(a.sy
   .filter(roleSafe).map(key=>({key,label:HOUSE_ROLES[key]??key,name:a.system.Roles?.[key]?.name??"",path:"system.Roles."+key+".name"}));
 class HouseSheet extends Base {
   static DEFAULT_OPTIONS={
-    classes:["dune-atelier","da-window"],position:{width:900,height:760},window:{resizable:true},
+    classes:["dune-atelier","da-window","da-house-window"],position:{width:900,height:760},window:{resizable:true},
     tag:"form",form:{closeOnSubmit:false,submitOnChange:false,handler:async()=>{}},
     actions:{
       daHouseTab:run(function(e,t){e?.preventDefault?.();const tab=t.dataset.daTab;if(tab!=="main"&&tab!=="rp"||tab==="main"&&limitedAccess(this.actor))return;this.activeTab=tab;return this.render();}),
