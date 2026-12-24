@@ -3,6 +3,12 @@
 Module indépendant, non officiel, pour **Foundry VTT v14** et le système **Dune: Adventures in the Imperium 14.0.1**.
 Il ne remplace ni ne modifie les fichiers du système Dune et ne fournit aucun contenu de livre, aucun compendium ou visuel propriétaire.
 
+## Projet personnel et maintenance
+
+**Ce module a été créé pour mon usage personnel**, dans le cadre de mes propres parties de jeu de rôle. Il ne s'agit pas d'un projet communautaire ni d'un module bénéficiant d'un support officiel.
+
+Son développement et ses mises à jour seront exclusivement guidés par mes besoins personnels et ceux de ma table de jeu. Aucun calendrier de développement, support technique ou engagement de compatibilité future n'est prévu. Les évolutions et corrections ne seront réalisées que lorsque j'en aurai personnellement besoin.
+
 ## Installation par URL (Foundry VTT)
 
 Dans l’écran de configuration Foundry : **Modules complémentaires → Installer un module**. Coller cette URL dans le champ URL du manifeste :
