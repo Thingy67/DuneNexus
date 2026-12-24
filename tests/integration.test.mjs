@@ -1235,3 +1235,107 @@ test("hidden request receipt contains no verdict and blocks repeat submission af
     game.user=gm;await d.close();
   }
 });
+
+test("GM quick scores preview during input and save the native score on change, without editing mode",async()=>{
+  setupRequests();game.user=gm;
+  const {renderTemplate}=await import("./render-template.mjs");
+  const template=readFileSync(new URL("../templates/character.hbs",import.meta.url),"utf8");
+  for(const [Sheet,type] of [[AtelierSheet,"Player Character"],[NPCSheet,"Non-Player Character"],[NPCSheet,"Supporting Character"]]){
+    const a=actor();a.type=type;
+    const sheet=new Sheet({document:a}),root=document.createElement("div");
+    FakeApp.prototype._onRender=function(){};
+    sheet.element={querySelector:q=>q===".da-sheet"?root:null};
+    sheet._onRender({},{});
+    const ctx=await sheet._prepareContext({});
+    assert.equal(ctx.quickScore,true);
+    const markup=renderTemplate(template,ctx);
+    assert.match(markup,/type="range" min="4" max="8" step="1" value="7" data-da-quick-score data-path="system.Skills.Battle.max"/);
+    assert.match(markup,/type="range"[^>]+data-path="system.Drives.Duty.value"/);
+    assert.match(markup,/data-action="daRoll"/);
+    const output={textContent:"7"},attrs={};
+    const slider={
+      type:"range",value:"8",dataset:{daQuickScore:"",path:"system.Skills.Battle.max"},
+      closest:q=>q===".da-quick-score-head"?{querySelector:()=>output}:null,
+      setAttribute:(key,value)=>attrs[key]=value
+    };
+    let writes=0;const update=a.update.bind(a);a.update=async values=>{writes++;await update(values);};
+    root.events.input({target:slider});
+    assert.equal(output.textContent,"8");assert.equal(attrs["aria-valuetext"],"8");
+    assert.equal(a.system.Skills.Battle.max,7);assert.equal(writes,0);
+    await root.events.change({target:slider});
+    assert.equal(a.system.Skills.Battle.max,8);assert.equal(a.system.Skills.Battle.value,4);
+    assert.equal(writes,1);
+    await root.events.change({target:{type:"range",value:"5",dataset:{daQuickScore:"",path:"system.Drives.Duty.value"}}});
+    assert.equal(a.system.Drives.Duty.value,5);assert.equal(writes,2);
+    const reopened=new Sheet({document:a});
+    const reopenedCtx=await reopened._prepareContext({});
+    assert.equal(reopenedCtx.skills[0].max,8);assert.equal(reopenedCtx.drives[0].value,5);
+    // The full edit mode retains its number inputs; no second quick control.
+    sheet.editing=true;
+    const editCtx=await sheet._prepareContext({});
+    assert.equal(editCtx.quickScore,false);
+    assert.match(renderTemplate(template,editCtx),/type="number" class="da-score-edit"/);
+    assert.doesNotMatch(renderTemplate(template,editCtx),/data-da-quick-score/);
+  }
+});
+
+test("quick sliders are GM-only, reject forged fields/ranges and preserve custom native values",async()=>{
+  setupRequests();const a=actor(),sheet=new AtelierSheet({document:a});
+  const quick=(path,value)=>sheet.changeField({type:"range",value:String(value),dataset:{daQuickScore:"",path}});
+  game.user=player;
+  assert.equal((await sheet._prepareContext({})).quickScore,false);
+  await quick("system.Skills.Battle.max",8);assert.equal(a.system.Skills.Battle.max,7);
+  game.user=gm;
+  const original=structuredClone(a.system);
+  for(const [path,value] of [
+    ["name",8],["system.Skills.MadeUp.max",8],["system.Skills.Battle.focuses",4],
+    ["system.Drives.Duty.statement",4],["system.Drives.Duty.value",2],
+    ["system.Skills.Battle.max",99],["system.Skills.Battle.max",6.5]
+  ])await quick(path,value);
+  assert.deepEqual(a.system,original);
+  // A pre-existing custom score is shown intact, never silently clamped.
+  a.system.Skills.Battle.max=10;
+  a.system.Drives.Duty.value=3;
+  const context=await sheet._prepareContext({});
+  assert.equal(context.skills[0].rangeMax,10);assert.equal(context.skills[0].max,10);
+  assert.equal(context.drives[0].rangeMin,3);assert.equal(context.drives[0].value,3);
+  assert.equal(a.system.Skills.Battle.max,10);
+  a.system.Skills.Battle.value=9;
+  await quick("system.Skills.Battle.max",7);
+  assert.equal(a.system.Skills.Battle.max,7);assert.equal(a.system.Skills.Battle.value,7);
+  // Minor NPCs use their existing dedicated principle flag, not native drives.
+  a.type="Non-Player Character";a.flags.npcProfile={category:"minor",principle:4};
+  const npc=new NPCSheet({document:a});
+  await npc.changeField({type:"range",value:"7",dataset:{daQuickScore:"",npcField:"principle"}});
+  assert.equal(a.flags.npcProfile.principle,7);assert.equal(a.system.Drives.Duty.value,3);
+  await npc.changeField({type:"range",value:"8",dataset:{daQuickScore:"",path:"system.Drives.Duty.value"}});
+  assert.equal(a.system.Drives.Duty.value,3);
+  game.user=player;
+  assert.equal((await npc._prepareContext({})).npcRestricted,true);
+  await npc.changeField({type:"range",value:"4",dataset:{daQuickScore:"",npcField:"principle"}});
+  assert.equal(a.flags.npcProfile.principle,7);
+  game.user=gm;
+});
+
+test("recent tests section starts collapsed, retains toggle state during refresh, and preserves history",async()=>{
+  setupRequests();game.user=gm;
+  const {renderTemplate}=await import("./render-template.mjs");
+  const template=readFileSync(new URL("../templates/dashboard.hbs",import.meta.url),"utf8");
+  history={since:0,events:[{id:"sample",time:Date.now(),actorId:"alpha",actorName:"Finn",userId:"p",userName:"Alice",drive:"Duty",skill:"Battle",source:"atelier"}]};
+  const dashboard=new Dashboard();
+  let ctx=await dashboard._prepareContext({});
+  assert.equal(ctx.recentExpanded,false);assert.equal(ctx.recent.length,1);
+  assert.doesNotMatch(renderTemplate(template,ctx),/<details class="da-panel da-recent-tests"\s+open/);
+  assert.match(renderTemplate(template,ctx),/<details class="da-panel da-recent-tests"/);
+  let onToggle;
+  const details={open:false,addEventListener:(event,fn)=>{if(event==="toggle")onToggle=fn;}};
+  FakeApp.prototype._onRender=function(){};
+  dashboard.element={querySelector:q=>q===".da-recent-tests"?details:null,querySelectorAll:()=>[]};
+  dashboard._onRender(ctx,{});
+  details.open=true;onToggle();
+  ctx=await dashboard._prepareContext({});
+  assert.equal(ctx.recentExpanded,true);assert.match(renderTemplate(template,ctx),/<details class="da-panel da-recent-tests"\s+open/);
+  assert.equal(ctx.recent.length,1);assert.equal(ctx.total,1);
+  details.open=false;onToggle();
+  assert.equal((await dashboard._prepareContext({})).recentExpanded,false);
+});

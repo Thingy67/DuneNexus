@@ -2,7 +2,7 @@
   "id": "dune-atelier",
   "title": "DuneNexus — Atelier de jeu",
   "description": "Feuilles alternatives PJ, PNJ et Maison, observatoire des motivations, demandes de jets et résultats par difficulté pour Dune 2d20.",
-  "version": "0.5.4",
+  "version": "0.5.5",
   "authors": [
     {
       "name": "Atelier de jeu"
@@ -31,5 +31,5 @@
   ],
   "url": "https://github.com/Thingy67/DuneNexus",
   "manifest": "https://raw.githubusercontent.com/Thingy67/DuneNexus/main/module.json",
-  "download": "https://raw.githubusercontent.com/Thingy67/DuneNexus/main/dist/DuneNexus-0.5.4.zip"
+  "download": "https://raw.githubusercontent.com/Thingy67/DuneNexus/main/dist/DuneNexus-0.5.5.zip"
 }

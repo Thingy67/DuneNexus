@@ -53,9 +53,12 @@
         <div class="da-section-head"><h2>Compétences</h2></div>
         {{#each skills}}
         <div class="da-skill">
-          <div class="da-skill-head">
+          <div class="da-skill-head {{#if ../quickScore}}da-quick-score-head{{/if}}">
             {{#if ../owner}}<button type="button" class="da-roll-button" data-action="daRoll" data-skill="{{key}}" title="Lancer un test"><i class="fa-solid fa-dice-d20"></i> {{label}}</button>{{else}}<b>{{label}}</b>{{/if}}
-            {{#if ../edit}}<input type="number" class="da-score-edit" min="0" max="99" data-path="{{path}}.max" value="{{max}}" title="Score de compétence">{{else}}<strong class="da-score">{{max}}</strong>{{/if}}
+            {{#if ../edit}}<input type="number" class="da-score-edit" min="0" max="99" data-path="{{path}}.max" value="{{max}}" title="Score de compétence">{{else}}
+              {{#if ../quickScore}}<input class="da-quick-score" type="range" min="{{rangeMin}}" max="{{rangeMax}}" step="1" value="{{max}}" data-da-quick-score data-path="{{path}}.max" aria-label="Score de compétence : {{label}}" aria-valuetext="{{max}}" title="Modifier le score">{{/if}}
+              <strong class="da-score" {{#if ../quickScore}}data-da-quick-value{{/if}}>{{max}}</strong>
+            {{/if}}
           </div>
           <div class="da-skill-body">
             {{#if ../edit}}<textarea rows="2" data-path="{{path}}.focuses" placeholder="Spécialités">{{focuses}}</textarea>{{else}}{{#if focuses}}<span class="da-focus">{{focuses}}</span>{{/if}}{{/if}}
@@ -67,16 +70,18 @@
         {{#if npcMinor}}
         <div class="da-section-head"><h2>Principe général</h2></div>
         <div class="da-minor-principle">
-          <span>Valeur commune à tous les tests</span>
-          <input type="number" min="4" max="8" step="1" value="{{npcPrinciple}}" data-npc-field="principle" aria-label="Valeur du principe général">
+          {{#if quickScore}}<div class="da-quick-score-head da-principle-score"><span>Valeur commune à tous les tests</span><input class="da-quick-score" type="range" min="4" max="8" step="1" value="{{npcPrinciple}}" data-da-quick-score data-npc-field="principle" aria-label="Valeur du principe général" aria-valuetext="{{npcPrinciple}}"><strong class="da-score" data-da-quick-value>{{npcPrinciple}}</strong></div>{{else}}<span>Valeur commune à tous les tests</span><input type="number" min="4" max="8" step="1" value="{{npcPrinciple}}" data-npc-field="principle" aria-label="Valeur du principe général">{{/if}}
         </div>
         {{else}}
         <div class="da-section-head"><h2>Motivations</h2></div>
         {{#each drives}}
         <div class="da-drive">
-          <div class="da-skill-head">
+          <div class="da-skill-head {{#if ../quickScore}}da-quick-score-head{{/if}}">
             {{#if ../owner}}<button type="button" class="da-roll-button" data-action="daRoll" data-drive="{{key}}" title="Lancer un test avec cette motivation"><i class="fa-solid fa-dice-d20"></i> {{label}}</button>{{else}}<b>{{label}}</b>{{/if}}
-            {{#if ../edit}}<input class="da-score-edit" type="number" min="4" max="8" value="{{value}}" data-path="{{path}}.value">{{else}}<strong class="da-score">{{value}}</strong>{{/if}}
+            {{#if ../edit}}<input class="da-score-edit" type="number" min="4" max="8" value="{{value}}" data-path="{{path}}.value">{{else}}
+              {{#if ../quickScore}}<input class="da-quick-score" type="range" min="{{rangeMin}}" max="{{rangeMax}}" step="1" value="{{value}}" data-da-quick-score data-path="{{path}}.value" aria-label="Score de motivation : {{label}}" aria-valuetext="{{value}}" title="Modifier le score">{{/if}}
+              <strong class="da-score" {{#if ../quickScore}}data-da-quick-value{{/if}}>{{value}}</strong>
+            {{/if}}
           </div>
           {{#if ../edit}}<textarea rows="2" data-path="{{path}}.statement" placeholder="Conviction">{{statement}}</textarea>{{else}}{{#if statement}}<p>{{statement}}</p>{{/if}}{{/if}}
         </div>

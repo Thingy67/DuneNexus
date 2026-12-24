@@ -13,7 +13,7 @@ class Dashboard extends api.HandlebarsApplicationMixin(api.ApplicationV2){
       daRefresh:run(async function(){await syncHistory();this.render();}),
     }};
   static PARTS={body:{template:PATH+"/templates/dashboard.hbs"}};
-  character="all";session="all";
+  character="all";session="all";recentExpanded=false;
   filtered(history=null,starts=null){
     if(!game.user.isGM)return [];
     let events=sessionEvents(history??state(),this.session,starts);
@@ -44,12 +44,14 @@ class Dashboard extends api.HandlebarsApplicationMixin(api.ApplicationV2){
       characters:characterRows(this.character==="all"?actors:actors.filter(x=>x.id===this.character)),
       characterOptions:choices(actors,this.character),
       sessionOptions:[["all","Toutes les sessions"],["1","Dernière session"],...Array.from({length:Math.max(0,starts.length-1)},(_,i)=>[String(i+2),(i+2)+" dernières sessions"])].map(([id,name])=>({id,name,selected:this.session===id})),
-      allActors:this.character==="all",
+      allActors:this.character==="all",recentExpanded:this.recentExpanded,
       recent:events.slice(-50).reverse().map(({userId,userName,...e})=>({...e,sessionLabel:"Session "+sessionNumber(history,e.time,starts),date:new Date(e.time).toLocaleDateString("fr-FR",{day:"2-digit",month:"2-digit",year:"numeric"}),driveLabel:label(e.drive),skillLabel:label(e.skill),difficultyLabel:e.difficulty==null?"—":"D"+e.difficulty,successLabel:e.successes==null?"—":e.successes,resultLabel:e.outcome||"—"}))};
   }
   _onRender(context,options){
     super._onRender(context,options);
     if(game.user.isGM)statsApp=this;
+    const recentPanel=this.element.querySelector?.(".da-recent-tests");
+    recentPanel?.addEventListener("toggle",()=>{this.recentExpanded=recentPanel.open;});
     this.element.querySelectorAll("[data-filter]").forEach(el=>el.addEventListener("change",()=>{
       this[el.dataset.filter]=el.value;this.render();
     }));
@@ -57,7 +59,9 @@ class Dashboard extends api.HandlebarsApplicationMixin(api.ApplicationV2){
 }
 function openStats(){
   if(!game.user.isGM)return ui.notifications.warn("Réservé au MJ.");
-  syncHistory().catch(error);statsApp??=new Dashboard();return statsApp.render(true);
+  syncHistory().catch(error);statsApp??=new Dashboard();
+  if(!statsApp.rendered)statsApp.recentExpanded=false;
+  return statsApp.render(true);
 }
 
 export function refreshDashboard(){if(statsApp?.rendered)statsApp.render();}

@@ -453,3 +453,27 @@
   .dune-atelier .da-house .da-house-identity {grid-template-columns:repeat(2,minmax(0,1fr));}
 }
 .dune-atelier .da-npc .da-game-main:not(:has(.da-inventory-talent))>.da-inventory-asset {grid-column:1/-1;}
+
+
+/* GM-only quick score: use the space already available within the existing row. */
+.dune-atelier .da-character .da-quick-score-head {
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(42px,1.35fr) minmax(2ch,auto);
+  align-items:center;gap:8px;
+}
+.dune-atelier .da-character .da-quick-score-head .da-roll-button {
+  min-width:0;overflow-wrap:anywhere;justify-self:start;
+}
+.dune-atelier .da-character .da-quick-score-head input.da-quick-score[type="range"] {
+  width:100%;min-width:0;height:18px;margin:0;padding:0;border:0;
+  background:transparent;box-shadow:none;accent-color:var(--da-gold);cursor:pointer;
+}
+.dune-atelier .da-character .da-quick-score-head .da-score {text-align:right;white-space:nowrap;}
+
+/* Native details/summary is keyboard accessible; preserve the panel's styling. */
+.dune-atelier .da-recent-tests>summary {cursor:pointer;list-style:none;padding-bottom:0;border-bottom:0;}
+.dune-atelier .da-recent-tests>summary::-webkit-details-marker {display:none;}
+.dune-atelier .da-recent-tests[open]>summary {padding-bottom:9px;border-bottom:1px solid var(--da-edge);}
+.dune-atelier .da-recent-tests>summary .da-recent-heading {display:flex;align-items:center;gap:8px;}
+.dune-atelier .da-recent-tests>summary .da-recent-chevron {font-size:12px;color:var(--da-muted);}
+.dune-atelier .da-recent-tests[open]>summary .da-recent-chevron {transform:rotate(90deg);}
+.dune-atelier .da-recent-tests>summary:focus-visible {outline:2px solid var(--da-gold);outline-offset:3px;}

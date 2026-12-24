@@ -1,3 +1,10 @@
+# v0.5.5 alpha — raccourcis MJ et observatoire
+
+- Curseurs de modification rapide des compétences et motivations des PJ, PNJ et personnages secondaires, accessibles uniquement au MJ, dans les lignes existantes. Principe général des PNJ mineurs inclus.
+- Intervalle de 4 à 8 étendu si le score existant est atypique. Actualisation immédiate du chiffre, écriture sur changement validé ; le mode Modifier et le fonctionnement natif des valeurs sont conservés.
+- Section « Derniers tests » repliable, fermée par défaut à l'ouverture, état conservé pendant les actualisations.
+- 75 tests automatisés réussis. Vérification visuelle et interaction dans un vrai monde Foundry v14 à confirmer.
+
 # v0.5.4 alpha — jets cachés du MJ
 
 - Trois modes de visibilité : Public (groupe), Privé (auteur et MJ), Caché (MJ uniquement).

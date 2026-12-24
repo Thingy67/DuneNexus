@@ -23,9 +23,9 @@
   <section class="da-panel"><div class="da-section-head"><h2>Par personnage</h2></div>
     <div class="da-table-scroll"><table><thead><tr><th>Personnage</th>{{#each columns}}<th>{{this}}</th>{{/each}}<th>Total</th><th>Dominante</th></tr></thead><tbody>{{#each characters}}<tr><th>{{name}}</th>{{#each cells}}<td class="{{#if leader}}da-hot{{/if}}">{{count}}</td>{{/each}}<td><b>{{total}}</b></td><td>{{top}}</td></tr>{{else}}<tr><td>Aucune donnée.</td></tr>{{/each}}</tbody></table></div>
   </section>
-  <section class="da-panel"><div class="da-section-head"><h2>Derniers tests</h2><span>50 maximum</span></div>
+  <details class="da-panel da-recent-tests" {{#if recentExpanded}}open{{/if}}><summary class="da-section-head"><div class="da-recent-heading"><i class="fa-solid fa-chevron-right da-recent-chevron" aria-hidden="true"></i><h2>Derniers tests</h2></div><span>50 maximum</span></summary>
     <div class="da-table-scroll"><table><thead><tr><th>Session</th><th>Date</th><th>Personnage</th><th>Motivation</th><th>Compétence</th><th>Difficulté</th><th>Succès</th><th>Résultat</th><th>Source</th></tr></thead><tbody>{{#each recent}}<tr><td>{{sessionLabel}}</td><td>{{date}}</td><td>{{actorName}}</td><td>{{driveLabel}}</td><td>{{skillLabel}}</td><td>{{difficultyLabel}}</td><td>{{successLabel}}</td><td>{{resultLabel}}</td><td>{{source}}</td></tr>{{else}}<tr><td>Aucun test enregistré.</td></tr>{{/each}}</tbody></table></div>
-  </section>
+  </details>
   <p class="da-hint">Les tests effectués avec la fiche Atelier sont suivis automatiquement. {{#if nativeTracked}}Intégration du lanceur natif active (à valider en partie).{{else}}Lanceur natif non intégré.{{/if}} Les commandes /roll et autres jets sans motivation identifiée ne sont pas comptés.</p>
   {{/if}}
 </div>

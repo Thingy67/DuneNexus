@@ -14,6 +14,11 @@ const ITEM_GROUPS=[
 ];
 const ITEM_TYPES=ITEM_GROUPS.map(([key])=>key);
 
+// Fast editing uses the usual 4–8 interval without silently clamping
+// existing custom scores. The ordinary edit mode still supports its full range.
+const scoreRange=score=>({rangeMin:Math.min(4,score),rangeMax:Math.max(8,score)});
+
+
 // Project embedded items in collection order during one traversal. The
 // underlying Foundry documents are never mutated just to build a view.
 function characterItems(actor){
@@ -81,19 +86,26 @@ class AtelierSheet extends Base {
     if(npcRestricted(a))return {npc:true,isNPC:true,npcRestricted:true,owner:false,limited:true,actorKind:"PNJ"};
     const s=a.system,limited=limitedAccess(a),owner=owns(a);
     const edit=owner&&this.editing;
+    const quickScore=Boolean(owner&&game.user?.isGM&&!edit);
     const bio=isNPC?"":await foundry.applications.ux.TextEditor.implementation.enrichHTML(s.details?.biography?.value??"",{secrets:owner,relativeTo:a});
     const houseValue=s.House??"";
     let houseName=houseValue;
     if(typeof houseValue==="string"&&houseValue.startsWith("Actor.")){try{houseName=(await fromUuid(houseValue))?.name??houseValue;}catch{}}
     const storedNotes=isNPC?{}:flag(a,"rpNotes",{});
     const rpNotes=Object.fromEntries(["appearance","personality","history","relations","notes"].map(key=>[key,storedNotes?.[key]??""]));
-    const narrative={name:a.name,img:a.img,limited,owner,edit,npc:isNPC||a.type===SUPPORT,isNPC,actorKind:isNPC?"PNJ":a.type===SUPPORT?"Personnage secondaire":"",
+    const narrative={name:a.name,img:a.img,limited,owner,edit,quickScore,npc:isNPC||a.type===SUPPORT,isNPC,actorKind:isNPC?"PNJ":a.type===SUPPORT?"Personnage secondaire":"",
       gameTab:isNPC||(!limited&&this.activeTab==="game"),rpTab:!isNPC&&(limited||this.activeTab==="rp"),
       role:s.Role??"",house:houseValue,houseName,faction:s.Faction??"",ambition:s.Ambition??"",bio,rpNotes};
     // Limited readers receive only the narrative view; no computed mechanics or item lists.
     if(limited)return narrative;
-    const skills=actorSkills(a).map(([k,v])=>({key:k,label:label(k),max:maxSkill(v),focuses:v.focuses??"",path:"system.Skills."+k}));
-    const drives=actorDrives(a).map(([k,v])=>({key:k,label:label(k),value:integer(v.value,4,0,99),statement:v.statement??"",path:"system.Drives."+k}));
+    const skills=actorSkills(a).map(([k,v])=>{
+      const max=maxSkill(v);
+      return {key:k,label:label(k),max,...scoreRange(max),focuses:v.focuses??"",path:"system.Skills."+k};
+    });
+    const drives=actorDrives(a).map(([k,v])=>{
+      const value=integer(v.value,4,0,99);
+      return {key:k,label:label(k),value,...scoreRange(value),statement:v.statement??"",path:"system.Drives."+k};
+    });
     const items=characterItems(a);
     const resources=s.resources??{},profile=npcProfile(a);
     const hasDetermination=!isNPC&&resources.determination!=null,hasXP=!isNPC&&resources.xp!=null;
@@ -116,18 +128,45 @@ class AtelierSheet extends Base {
       stripMetadata:true,
       renderAfterDrop:true
     });
+    // While dragging, update only the visible score. The existing change
+    // handler commits once the slider value is released (or changed by keyboard).
+    root.addEventListener("input",event=>{
+      const el=event.target;
+      if(!game.user?.isGM||!owns(this.actor)||el?.type!=="range"||el.dataset?.daQuickScore===undefined)return;
+      const output=el.closest?.(".da-quick-score-head")?.querySelector?.("[data-da-quick-value]");
+      if(output)output.textContent=el.value;
+      el.setAttribute?.("aria-valuetext",el.value);
+    });
   }
 
   // Explicit per-field writes; no whole-sheet submissions or accidental
   // overwrites. Flags specific to NPCs have their own permission check.
   async changeField(el){
-    const path=el.dataset.path;
-    if(el.dataset.npcField)return changeNPCField(this.actor,el.dataset.npcField,el.value);
-    if(!path||!owns(this.actor)||!this.editing)return;
+    const path=el.dataset.path,quick=el.dataset.daQuickScore!==undefined;
+    if(quick&&(!game.user?.isGM||!owns(this.actor)||this.editing||el.type!=="range"))return;
+    if(el.dataset.npcField){
+      if(quick&&el.dataset.npcField!=="principle")return;
+      return changeNPCField(this.actor,el.dataset.npcField,el.value);
+    }
+    if(!path||!owns(this.actor)||(!this.editing&&!quick))return;
     const actor=this.actor;
     const allowed=/^(name|system\.(House|Role|Faction|Ambition|Skills\.[^.]+\.(max|focuses)|Drives\.[^.]+\.(value|statement)))$/;
     if(!allowed.test(path))return;
-    const value=el.type==="number"?integer(el.value,0,Number(el.min||0),Number(el.max||99)):el.value;
+    let value;
+    if(quick){
+      // Do not trust a modified input's min/max or path. Only an existing
+      // native skill score or drive score is writable through the quick edit.
+      const match=/^system\.(Skills|Drives)\.([^.]+)\.(max|value)$/.exec(path);
+      if(!match)return;
+      const [,kind,key,field]=match;
+      if(kind==="Skills"&&field!=="max"||kind==="Drives"&&(field!=="value"||npcProfile(actor).minor))return;
+      const collection=actor.system[kind]??{};
+      if(!Object.hasOwn(collection,key))return;
+      const current=kind==="Skills"?maxSkill(collection[key]):integer(collection[key].value,4,0,99);
+      const {rangeMin,rangeMax}=scoreRange(current);
+      value=Number(el.value);
+      if(!String(el.value).trim()||!Number.isInteger(value)||value<rangeMin||value>rangeMax||value===current)return;
+    }else value=el.type==="number"?integer(el.value,0,Number(el.min||0),Number(el.max||99)):el.value;
     const change={[path]:value};
     if(/^system\.Skills\.[^.]+\.max$/.test(path)){
       const key=path.split(".")[2],old=actor.system.Skills[key];

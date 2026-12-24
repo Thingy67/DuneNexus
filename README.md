@@ -1,4 +1,4 @@
-# DuneNexus — Atelier de jeu · v0.5.4 alpha
+# DuneNexus — Atelier de jeu · v0.5.5 alpha
 
 Module indépendant, non officiel, pour **Foundry VTT v14** et le système **Dune: Adventures in the Imperium 14.0.1**.
 Il ne remplace ni ne modifie les fichiers du système Dune et ne fournit aucun contenu de livre, aucun compendium ou visuel propriétaire.
@@ -55,6 +55,7 @@ Les styles sont limités au contenu des feuilles ; les dialogues, l’observatoi
 - Compétences : score natif et focus seulement. Le jet utilise le score maximum comme le lanceur du système Dune. Les anciens compteurs d’état des compétences et la jauge de vie/conflit ont été retirés de la fiche, sans effacer les données déjà enregistrées.
 - Motivations : score et conviction, bouton de jet. Le nom exact de la motivation est conservé même si deux motivations ont le même score. Les motivations personnalisées déjà configurées via la feuille native apparaissent également.
 - Talents, assets (qualité, mots-clés, description), traits. Cliquer sur le titre pour ouvrir la fiche native de l'objet ; icône bulle pour partager une carte complète dans le chat : titre, effet, description et restrictions renseignées pour un talent ; qualité, mots-clés, description et utilisation pour un asset. Les notes personnelles et les sections secrètes sont exclues ; les champs absents ne sont pas inventés. Le détail est consultable sur la fiche. Ajout manuel ou glisser-déposer un Item depuis un compendium.
+- Pour le MJ, des curseurs intégrés directement dans les lignes Compétences et Motivations (ou Principe général du PNJ mineur) permettent de modifier les scores sans activer Modifier. Le score affiché varie pendant le déplacement, puis la nouvelle valeur est enregistrée à la fin de la modification. Les curseurs vont de 4 à 8, avec extension si une valeur existante sort de cet intervalle. Le mode Modifier conserve les champs numériques habituels.
 - Le bouton Modifier active les champs de saisie ; Terminer revient en lecture. Les compteurs et les jets restent accessibles sans mode édition aux propriétaires.
 
 **Personnage & RP** :
@@ -109,7 +110,7 @@ Un joueur peut fermer le popup sans répondre, puis reprendre la demande via son
 
 Depuis la v0.4.5, chaque demande affiche la motivation choisie et, si la compétence était libre, celle effectivement utilisée, avec le résultat. Les filtres sont limités à Sessions et Personnage. Depuis la v0.4.6, seul le nom du personnage figure dans la sélection des destinataires, le suivi des demandes et les statistiques.
 
-Le tableau affiche le volume et les pourcentages des motivations, les dominantes (ex æquo compris), une ventilation par personnage, les 50 derniers jets (date au format JJ/MM/AAAA, avec difficulté, succès et verdict lorsqu’ils sont disponibles), le suivi des dernières demandes. Filtrage par personnage et dernière session, les X dernières sessions (nombre sélectionnable selon les sessions enregistrées), ou toutes les sessions. Aucun export CSV. Seuls les PJ sont suivis ; le compte auteur est conservé en interne pour le routage et la validation des jets, sans affichage supplémentaire.
+Le tableau affiche le volume et les pourcentages des motivations, les dominantes (ex æquo compris), une ventilation par personnage, les 50 derniers jets (date au format JJ/MM/AAAA, avec difficulté, succès et verdict lorsqu’ils sont disponibles) dans une section repliable, fermée par défaut à l’ouverture et conservant son état lors des actualisations, le suivi des dernières demandes. Filtrage par personnage et dernière session, les X dernières sessions (nombre sélectionnable selon les sessions enregistrées), ou toutes les sessions. Aucun export CSV. Seuls les PJ sont suivis ; le compte auteur est conservé en interne pour le routage et la validation des jets, sans affichage supplémentaire.
 
 Les messages de jets sont marqués par des flags et le MJ actif principal maintient un journal persistant dans le paramètre de monde du module. Les messages réconciliés ne sont pas comptés deux fois et les enregistrements déjà collectés survivent à la suppression du chat. Depuis la v0.4.11, le MJ principal capture aussi les jets à la création ou lors de leur suppression, même si une écriture est déjà en attente. Un échec transitoire de sauvegarde est retenté à la synchronisation suivante. Si aucun MJ n'est connecté, les messages peuvent être réconciliés à son retour à condition que l'historique du chat n'ait pas été effacé. Le menu est réservé au MJ ; ce n'est pas un dispositif de confidentialité contre un joueur qui inspecterait directement les données du monde. Aucun service externe.
 
@@ -161,7 +162,7 @@ La v0.5.1 est une révision technique sans évolution fonctionnelle prévue. Con
 
 ## Validation et limites
 
-- Tests automatisés Node.js : `node --test tests/*.test.mjs` (72 tests à la livraison). Tests de logique et intégration sur API Foundry simulée.
+- Tests automatisés Node.js : `node --test tests/*.test.mjs` (75 tests à la livraison). Tests de logique et intégration sur API Foundry simulée.
 - Le module reprend le modèle de données et les signatures d’API de la v0.4.11 ; les nouveaux champs PNJ utilisent des flags Atelier indépendants. **Pas d'exécution dans un véritable monde Foundry** dans cet environnement. Compatibilité ciblée, non certifiée ; sauvegarder et tester.
 - Les fichiers HTML dans docs sont des aperçus statiques avec données fictives, non fonctionnels. Ils ne représentent pas les nouveaux popups ni la barre native de Foundry.
 - La difficulté, les verdicts et les demandes sont gérés par le lanceur Atelier ; le suivi natif reste expérimental et ne change pas l’interface de jets du système d’origine.
