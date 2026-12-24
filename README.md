@@ -1,4 +1,4 @@
-# DuneNexus — Atelier de jeu · v0.5.3 alpha
+# DuneNexus — Atelier de jeu · v0.5.4 alpha
 
 Module indépendant, non officiel, pour **Foundry VTT v14** et le système **Dune: Adventures in the Imperium 14.0.1**.
 Il ne remplace ni ne modifie les fichiers du système Dune et ne fournit aucun contenu de livre, aucun compendium ou visuel propriétaire.
@@ -101,9 +101,9 @@ Le module tente également de brancher le suivi sur le dialogue natif du systèm
 2. Choisir la difficulté D0 à D10 avec le curseur gradué (D1 par défaut, valeur affichée immédiatement), et une compétence imposée ou laissée au choix. Aucun texte à saisir. Choisir les personnages destinataires (tous les PJ éligibles cochés initialement). Le personnage attribué au joueur dans Foundry est choisi automatiquement ; si aucun PJ n’est attribué, son unique PJ propriétaire est utilisé. Les comptes sans PJ éligible ou possédant plusieurs PJ sans attribution valide figurent en tant que « Personnage non disponible » et sont grisés, pour éviter d’envoyer un jet au mauvais personnage. Aucune liste déroulante de personnage.
 3. **Envoyer la demande** : la même fenêtre affiche le suivi par personnage en temps réel (en attente, réussite/échec, succès, complications, progression globale). Le suivi est non modal : le MJ peut continuer à sélectionner et manipuler les tokens sur la carte. Le MJ peut annuler les réponses restantes, ou fermer la fenêtre sans annuler la demande. Le bouton **Rouvrir le suivi**, dans la carte de demande du chat, ouvre de nouveau le suivi en temps réel, même après la fin ou l’annulation de la demande. Si la fenêtre est déjà ouverte, elle passe au premier plan. Les 10 dernières demandes restent consultables dans l’observatoire.
 4. Chaque joueur sélectionné reçoit un message de demande et un popup non modal. Choisir la motivation, le nombre de d20 et le seuil de complication avec leurs curseurs, et les autres options habituelles, puis cliquer sur Lancer le jet. La difficulté est verrouillée ; la compétence l’est également si le MJ l’a imposée. Le MJ ne choisit pas la motivation à la place du joueur.
-5. Le résultat apparaît dans une seule carte de jet et s’affiche dans le suivi MJ. Public par défaut ; le MJ peut choisir un résultat privé (joueur auteur + MJ). La demande elle-même est réservée aux destinataires et aux MJ.
+5. Le résultat apparaît dans une seule carte de jet et s’affiche dans le suivi MJ. Le MJ choisit la visibilité : **Public** (tout le groupe, valeur par défaut), **Privé** (joueur auteur et MJ) ou **Caché** (MJ uniquement). En mode Caché, le joueur reçoit uniquement une confirmation d’envoi, sans valeurs de dés ni verdict. Le MJ retrouve le résultat complet dans son chat, son suivi et l’observatoire. La demande elle-même reste réservée aux destinataires et aux MJ. Le mode Caché utilise la visibilité native Foundry ; ce n’est pas un mécanisme anti-triche contre l’inspection du client.
 
-Un joueur peut fermer le popup sans répondre, puis reprendre la demande via son bouton dans le chat. Les joueurs hors ligne peuvent répondre à leur retour ; le popup de la dernière demande en attente se rouvre à la connexion, les autres restent accessibles dans le chat. Les demandes et leurs résultats sont persistés dans les messages Foundry. Le module bloque les doubles clics et les nouvelles réponses à une demande déjà résolue pour ce joueur. La simultanéité sur deux navigateurs connectés au même compte n’est pas garantie par un verrou serveur ; ne pas effacer les messages de demande/résultat avant d’avoir terminé le suivi.
+Un joueur peut fermer le popup sans répondre, puis reprendre la demande via son bouton dans le chat. Les joueurs hors ligne peuvent répondre à leur retour ; le popup de la dernière demande en attente se rouvre à la connexion, les autres restent accessibles dans le chat. Les demandes et leurs résultats sont persistés dans les messages Foundry. Un reçu sans résultat est également conservé sur le compte du joueur pour un jet caché, afin de bloquer une nouvelle réponse après reconnexion même si le message du résultat n’est pas disponible côté joueur. Le module bloque les doubles clics et les nouvelles réponses à une demande déjà résolue pour ce joueur. La simultanéité sur deux navigateurs connectés au même compte n’est pas garantie par un verrou serveur ; ne pas effacer les messages de demande/résultat avant d’avoir terminé le suivi.
 
 ## Observatoire MJ
 
@@ -143,7 +143,7 @@ La motivation choisie est soulignée en pointillé si sa conviction est renseign
 - Fermer le suivi avant les réponses, le rouvrir dans la carte de demande du chat, puis vérifier sa mise à jour et sa réouverture après la dernière réponse. Vérifier qu’un second clic ne crée pas de doublon.
 - Vérifier les destinataires automatiquement associés à leur personnage et l’absence de liste de personnages. Contrôler que la date des derniers tests ne contient aucune heure.
 - Envoyer une demande à un sous-groupe : vérifier que les autres joueurs ne reçoivent pas le popup. Tester la difficulté verrouillée et la compétence libre/imposée.
-- Tester D0 et une difficulté élevée dans les jets libres, puis les résultats publics et privés. Vérifier qu’il n’y a qu’une carte de résultat par jet, y compris les complications.
+- Tester D0 et une difficulté élevée dans les jets libres, puis les résultats publics, privés et cachés (vérifier le chat de l’auteur, d’un autre joueur et du MJ). Vérifier qu’il n’y a qu’une carte de résultat par jet, y compris les complications.
 - Fermer puis reprendre le popup d’un joueur depuis la carte de demande, puis tester le double clic et une demande annulée. Tester également une reconnexion.
 - Tester un jet natif pour vérifier si l'instrumentation native est disponible sur votre installation.
 - Tester un jet privé, rafraîchir l'observatoire, supprimer un message déjà collecté et vérifier que le journal reste présent.
@@ -161,7 +161,7 @@ La v0.5.1 est une révision technique sans évolution fonctionnelle prévue. Con
 
 ## Validation et limites
 
-- Tests automatisés Node.js : `node --test tests/*.test.mjs` (69 tests à la livraison). Tests de logique et intégration sur API Foundry simulée.
+- Tests automatisés Node.js : `node --test tests/*.test.mjs` (72 tests à la livraison). Tests de logique et intégration sur API Foundry simulée.
 - Le module reprend le modèle de données et les signatures d’API de la v0.4.11 ; les nouveaux champs PNJ utilisent des flags Atelier indépendants. **Pas d'exécution dans un véritable monde Foundry** dans cet environnement. Compatibilité ciblée, non certifiée ; sauvegarder et tester.
 - Les fichiers HTML dans docs sont des aperçus statiques avec données fictives, non fonctionnels. Ils ne représentent pas les nouveaux popups ni la barre native de Foundry.
 - La difficulté, les verdicts et les demandes sont gérés par le lanceur Atelier ; le suivi natif reste expérimental et ne change pas l’interface de jets du système d’origine.

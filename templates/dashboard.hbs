@@ -6,6 +6,7 @@
     {{#each requests}}
       <div class="da-request-summary">
         <div class="da-request-summary-head"><strong>D{{difficulty}} · {{skill}}</strong>{{#if cancelled}}<span>Annulée</span>{{/if}}</div>
+        {{#if visibilityLabel}}<p class="da-hint">{{visibilityLabel}}</p>{{/if}}
         {{#if note}}<p>{{note}}</p>{{/if}}
         {{#each players}}<div class="da-request-status"><span>{{actor}}</span><span class="{{#if answered}}da-answered{{/if}}">{{resultLabel}}</span></div>{{/each}}
       </div>
@@ -25,6 +26,6 @@
   <section class="da-panel"><div class="da-section-head"><h2>Derniers tests</h2><span>50 maximum</span></div>
     <div class="da-table-scroll"><table><thead><tr><th>Session</th><th>Date</th><th>Personnage</th><th>Motivation</th><th>Compétence</th><th>Difficulté</th><th>Succès</th><th>Résultat</th><th>Source</th></tr></thead><tbody>{{#each recent}}<tr><td>{{sessionLabel}}</td><td>{{date}}</td><td>{{actorName}}</td><td>{{driveLabel}}</td><td>{{skillLabel}}</td><td>{{difficultyLabel}}</td><td>{{successLabel}}</td><td>{{resultLabel}}</td><td>{{source}}</td></tr>{{else}}<tr><td>Aucun test enregistré.</td></tr>{{/each}}</tbody></table></div>
   </section>
-  <p class="da-hint">Les tests effectués avec la fiche Atelier sont suivis automatiquement. {{#if nativeTracked}}Intégration du lanceur natif active (à valider en partie).{{else}}Lanceur natif non intégré.{{/if}} Les jets libres sans motivation identifiée ne sont pas comptés.</p>
+  <p class="da-hint">Les tests effectués avec la fiche Atelier sont suivis automatiquement. {{#if nativeTracked}}Intégration du lanceur natif active (à valider en partie).{{else}}Lanceur natif non intégré.{{/if}} Les commandes /roll et autres jets sans motivation identifiée ne sont pas comptés.</p>
   {{/if}}
 </div>

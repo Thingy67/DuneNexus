@@ -1,3 +1,10 @@
+# v0.5.4 alpha — jets cachés du MJ
+
+- Trois modes de visibilité : Public (groupe), Privé (auteur et MJ), Caché (MJ uniquement).
+- Les jets cachés utilisent les messages aveugles natifs de Foundry, avec masquage supplémentaire de la carte de résultat côté joueurs et confirmation sans verdict.
+- Le suivi, les statistiques et les réserves conservent leur fonctionnement. Un reçu sans résultat protège contre une nouvelle réponse après reconnexion.
+- 72 tests automatisés réussis, dont 3 nouveaux tests pour les modes, l'affichage et la reconnexion. À confirmer dans une véritable session multijoueur Foundry v14.
+
 # v0.5.3 alpha — lisibilité de MJ Control
 
 - Pictogramme du ver des sables agrandi de 35 % (uniquement le dessin, sans modifier la taille du bouton ni les commandes natives).

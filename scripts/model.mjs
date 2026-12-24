@@ -113,3 +113,13 @@ export function resolveTest(successes,difficulty) {
   if(d===null)throw new Error("Difficulté invalide.");
   return {difficulty:d,success:successes>=d,surplus:Math.max(0,successes-d),missing:Math.max(0,d-successes)};
 }
+
+
+// Keep the original internal values ("public" / "gm") for old requests.
+// "blind" is the Foundry-style result visible only to GM users.
+export function normalizeRequestVisibility(value) {
+  return value==="gm"||value==="blind"?value:"public";
+}
+export function requestVisibilityLabel(value) {
+  return {public:"Public — tout le groupe",gm:"Privé — joueur et MJ",blind:"Caché — MJ uniquement"}[normalizeRequestVisibility(value)];
+}

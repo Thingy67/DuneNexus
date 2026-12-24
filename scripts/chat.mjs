@@ -51,13 +51,27 @@ async function createRollMessage(actor,rolls,content,flavor,meta,request=null) {
   let data={speaker:ChatMessage.getSpeaker({actor}),content,flavor,rolls,sound:"sounds/dice.wav",
     flags:{[ID]:{driveUse:meta}}};
   if(request){
-    data.blind=false;
-    data.whisper=request.visibility==="gm"?[...new Set([game.user.id,request.gmId,...game.users.contents.filter(u=>u.isGM).map(u=>u.id)])]:[];
+    // Native Foundry v14 blind visibility also applies to a message with
+    // custom result HTML (including a determination-only roll).
+    data.blind=request.visibility==="blind";
+    const gms=[...new Set([request.gmId,...game.users.contents.filter(u=>u.isGM).map(u=>u.id)])];
+    data.whisper=data.blind?gms:request.visibility==="gm"?[...new Set([game.user.id,...gms])]:[];
+    if(data.blind)data.flags[ID].driveUse={...meta,requestVisibility:"blind"};
   }else{
     const mode=game.settings.get("core","messageMode");
     if(mode && mode!=="public")data=ChatMessage.applyMode(data,mode)??data;
   }
   return ChatMessage.create(data);
+}
+// Defense in depth: never display the custom result card to a non-GM,
+// even if a chat renderer does not automatically redact our HTML. This does
+// not change the stored message or the GM's result.
+function redactHiddenRequestResult(message,html){
+  const meta=message.getFlag?.(ID,"driveUse");
+  if(game.user.isGM||!meta?.requestId||!(meta.requestVisibility==="blind"||message.blind===true))return false;
+  const body=html.querySelector?.(".message-content")??html;
+  body.textContent="Jet caché transmis au MJ.";
+  return true;
 }
 // A separate native receiver is used for each roll, so concurrent dice do not share metadata.
 function integrateNativeRoller(Roller) {
@@ -108,4 +122,4 @@ export async function initializeNativeTracking(){
   }catch(e){console.warn(ID,"Intégration du lanceur natif indisponible ; les jets Atelier restent suivis.",e);}
 }
 
-export {driveChatLabel,itemChatCard,rollMeta,createRollMessage,integrateNativeRoller,getMessage,messageAuthor};
+export {driveChatLabel,itemChatCard,rollMeta,createRollMessage,redactHiddenRequestResult,integrateNativeRoller,getMessage,messageAuthor};

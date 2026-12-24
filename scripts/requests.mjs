@@ -1,9 +1,9 @@
 // Request composer, live GM monitor, player popup and chat controls.
 // The state/validation layer does not depend on these UI functions.
-import {ID,label,esc,parseDifficulty} from "./model.mjs";
+import {ID,label,esc,parseDifficulty,normalizeRequestVisibility,requestVisibilityLabel} from "./model.mjs";
 import {run,warn,dialog,option,rangeSlider,bindRangeSliders,actorSkills} from "./foundry-ui.mjs";
 import {getMessage} from "./chat.mjs";
-import {requestKey,requestRoster,requestFromMessage,requestResult,requestResultLookup,requestTarget,validResponse,completedRequests} from "./request-state.mjs";
+import {requestKey,requestRoster,requestFromMessage,requestResult,requestResultLookup,requestTarget,validResponse,hasResponded} from "./request-state.mjs";
 import {openRoll} from "./rolls.mjs";
 const shownRequests=new Set(), requestDialogs=new Map(), requestMonitors=new Map(), monitorOpenings=new Map();
 function openRequestDialog(){
@@ -14,7 +14,7 @@ function openRequestDialog(){
   const html=`${rangeSlider("difficulty")}
     <div class="da-roll-grid">
       <label>Compétence<select name="skill"><option value="">Au choix du joueur</option>${skills.map(k=>option(k,label(k))).join("")}</select></label>
-      <label>Visibilité des résultats<select name="visibility"><option value="public">Public — tout le groupe</option><option value="gm">Privé — joueur et MJ</option></select></label>
+      <label>Visibilité des résultats<select name="visibility"><option value="public">Public — tout le groupe</option><option value="gm">Privé — joueur et MJ</option><option value="blind">Caché — MJ uniquement</option></select></label>
     </div>
     <fieldset class="da-request-roster"><legend>Personnages destinataires</legend>
       ${roster.map(({user,actor,reason})=>`<div class="da-request-person">
@@ -38,9 +38,10 @@ function openRequestDialog(){
       if(skill&&!actor.system.Skills?.[skill]){warn(actor.name+" n’a pas cette compétence.");return false;}
       targets.push({userId,actorId:actor.id});
     }
-    const visibility=fd.get("visibility")==="gm"?"gm":"public";
+    const visibility=normalizeRequestVisibility(fd.get("visibility"));
     const content=`<div class="da-chat da-request-card"><div class="da-chat-title">Demande de jet · D${difficulty}</div>
       <div>${skill?esc(label(skill)):"Compétence au choix"} · ${targets.length} personnage(s)</div>
+      <div class="da-chat-muted">${requestVisibilityLabel(visibility)}</div>
       <p class="da-chat-muted">Les destinataires peuvent répondre à cette demande depuis leur popup ou le bouton ci-dessous.</p></div>`;
     sending=true;
     try{
@@ -76,7 +77,7 @@ async function openRequestedRoll(message,{auto=false}={}){
 }
 function summarizeRequest(r,lookup=requestResult){
   return {
-    id:r.id,difficulty:r.difficulty,skill:r.skill?label(r.skill):"Au choix",note:r.note,cancelled:r.cancelled,
+    id:r.id,difficulty:r.difficulty,skill:r.skill?label(r.skill):"Au choix",note:r.note,cancelled:r.cancelled,visibilityLabel:requestVisibilityLabel(r.visibility),
     players:r.targets.map(t=>{
       const result=lookup(r.id,t.userId,t.actorId),meta=result?.getFlag(ID,"driveUse");
       const status=result?(meta?.outcome==="success"?"Réussite":meta?.outcome==="failure"?"Échec":"Répondu"):(r.cancelled?"Annulée":"En attente");
@@ -89,6 +90,7 @@ function summarizeRequest(r,lookup=requestResult){
   };
 }
 function activeRequests(){
+  if(!game.user.isGM)return [];
   const messages=game.messages.contents;
   const requests=messages.map(message=>({request:requestFromMessage(message),time:Number(message.timestamp??0)}))
     .filter(row=>row.request)
@@ -136,6 +138,7 @@ function refreshRequestMonitors(){
     const r=summarizeRequest(req,lookup),answered=r.players.filter(p=>p.answered).length;
     const finished=answered===r.players.length;
     root.innerHTML=`<div class="da-roll-request"><strong>Suivi du jet · D${r.difficulty} · ${esc(r.skill)}</strong>
+      <div>${esc(r.visibilityLabel)}</div>
       ${r.note?`<p>${esc(r.note)}</p>`:""}<p>${answered} / ${r.players.length} réponse(s) · ${req.cancelled?"Demande annulée":finished?"Terminé":"En cours"}</p>
       <progress value="${answered}" max="${r.players.length}"></progress></div>
       <div class="da-monitor-list">${r.players.map(p=>`<div class="da-monitor-row"><div><strong>${esc(p.actor)}</strong></div>
@@ -173,7 +176,7 @@ function renderRequestCard(message,html){
     }));card.append(button);
   }else{
     const match=requestTarget(message);if(!match)return;
-    const done=completedRequests.has(requestKey(req.id))||requestResult(req.id,game.user.id,match.target.actorId);
+    const done=hasResponded(req.id,game.user.id,match.target.actorId);
     const button=document.createElement("button");button.type="button";button.textContent=done?"Jet déjà effectué":"Répondre au jet";button.disabled=!!done;
     button.addEventListener("click",run(()=>openRequestedRoll(message)));card.append(button);
   }

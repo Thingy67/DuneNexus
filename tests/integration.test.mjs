@@ -1139,3 +1139,99 @@ test("history replay skips previously archived messages and captures a new roll"
   await syncHistory();
   assert.equal(history.events.length,2);
 });
+
+test("GM request offers three visibility modes and routes results without changing public or private recipients",async()=>{
+  for(const [visibility,expectedBlind,expectedRecipients] of [
+    ["public",false,[]],["gm",false,["p","gm","gm2"]],["blind",true,["gm","gm2"]]
+  ]){
+    setupRequests();
+    game.users.contents.push({id:"gm2",name:"Second MJ",isGM:true,active:true});
+    const d=openRequestDialog();
+    assert.match(dialogBody(d).innerHTML,/<option value="public">Public — tout le groupe<\/option>/);
+    assert.match(dialogBody(d).innerHTML,/<option value="gm">Privé — joueur et MJ<\/option>/);
+    assert.match(dialogBody(d).innerHTML,/<option value="blind">Caché — MJ uniquement<\/option>/);
+    await click(d,{difficulty:"3",skill:"Battle",players:["p","q"],visibility});
+    const req=messages[0];
+    assert.equal(requestFromMessage(req).visibility,visibility);
+    assert.deepEqual(req.whisper,["gm","gm2","p","q"]);
+    game.user=player;
+    const popup=await openRequestedRoll(req);
+    if(expectedBlind)assert.match(dialogBody(popup).innerHTML,/Caché — MJ uniquement/);
+    await click(popup,fields({drive:"Duty"}));
+    assert.equal(messages.length,2);
+    const result=messages[1];
+    assert.equal(result.blind,expectedBlind);
+    assert.deepEqual(result.whisper,expectedRecipients);
+    assert.equal(result.getFlag(ID,"driveUse").outcome,"failure");
+    assert.equal(result.getFlag(ID,"driveUse").requestId,req.id);
+    game.user=gm;
+    assert.equal(activeRequests()[0].players[0].status,"Échec");
+    await d.close();
+  }
+});
+
+test("hidden request redacts custom chat output for every player but preserves complete GM results even without physical dice",async()=>{
+  setupRequests();
+  const d=openRequestDialog();
+  await click(d,{difficulty:"3",skill:"Battle",players:["p"],visibility:"blind"});
+  const req=messages[0];
+  game.user=player;
+  const popup=await openRequestedRoll(req);
+  // One determination die is fixed to 1, so Foundry has no Roll instance to
+  // use for its normal blind-roll rendering. Our result must still be hidden.
+  await click(popup,fields({dice:"1",det:"on"}));
+  const result=messages[1];
+  assert.deepEqual(result.rolls,[]);
+  assert.equal(result.blind,true);
+  assert.deepEqual(result.whisper,["gm"]);
+  assert.match(result.content,/ÉCHEC/);
+  const hook=calls.on.find(([name])=>name==="renderChatMessageHTML")[1];
+  for(const user of [player,second,third,gm]){
+    game.user=user;
+    const body={textContent:result.content};
+    hook(result,{querySelector:q=>q===".message-content"?body:null});
+    if(user.isGM)assert.match(body.textContent,/ÉCHEC/);
+    else {
+      assert.equal(body.textContent,"Jet caché transmis au MJ.");
+      assert.deepEqual(activeRequests(),[]);
+    }
+  }
+  game.user=player;
+  const body={textContent:result.content};
+  hook(result,body); // fail-safe for a renderer with another DOM structure
+  assert.equal(body.textContent,"Jet caché transmis au MJ.");
+  game.user=gm;
+  await syncHistory();assert.equal(history.events.length,1);
+  assert.equal(history.events[0].outcome,"Échec");
+  assert.equal(activeRequests()[0].players[0].status,"Échec");
+  await d.close();
+});
+
+test("hidden request receipt contains no verdict and blocks repeat submission after reconnect without result document",async()=>{
+  const {a}=setupRequests();
+  const d=openRequestDialog();
+  await click(d,{difficulty:"2",skill:"Battle",players:["p"],visibility:"blind"});
+  const req=messages[0],receipts={};
+  player.getFlag=(scope,key)=>key==="hiddenRequestReceipts"?receipts:undefined;
+  player.update=async changes=>{
+    assert.deepEqual(Object.keys(changes),["flags."+ID+".hiddenRequestReceipts."+req.id]);
+    receipts[req.id]=changes["flags."+ID+".hiddenRequestReceipts."+req.id];
+  };
+  try{
+    game.user=player;
+    const popup=await openRequestedRoll(req);
+    await click(popup,fields());
+    assert.deepEqual(receipts,{[req.id]:a.id});
+    const {completedRequests,requestKey}=await import("../scripts/request-state.mjs");
+    completedRequests.delete(requestKey(req.id,player.id));
+    messages=[req]; // simulate client reconnected with no hidden result document
+    assert.equal(await openRequestedRoll(req),undefined);
+    const card=document.createElement("div");
+    calls.on.find(([name])=>name==="renderChatMessageHTML")[1](req,{querySelector:q=>q===".da-request-card"?card:null});
+    assert.equal(card.children[0].textContent,"Jet déjà effectué");
+    assert.equal(card.children[0].disabled,true);
+  }finally{
+    delete player.getFlag;delete player.update;
+    game.user=gm;await d.close();
+  }
+});

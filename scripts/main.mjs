@@ -7,9 +7,9 @@ import {HouseSheet} from "./house-sheet.mjs";
 import {StatsBackup} from "./backup-window.mjs";
 import {Dashboard,openStats,refreshDashboard} from "./dashboard.mjs";
 import {openRoll} from "./rolls.mjs";
-import {nativeTracked,initializeNativeTracking,integrateNativeRoller} from "./chat.mjs";
+import {nativeTracked,initializeNativeTracking,integrateNativeRoller,redactHiddenRequestResult} from "./chat.mjs";
 import {defaultState,isLeader,syncHistory,eventFromMessage,exportStatsBackup,importStatsBackup} from "./history.mjs";
-import {requestTarget,requestResult,requestFromMessage,requestRoster} from "./request-state.mjs";
+import {requestTarget,requestResult,requestFromMessage,requestRoster,hasResponded} from "./request-state.mjs";
 import {openRequestDialog,openRequestedRoll,openRequestMonitor,activeRequests,refreshRequestMonitors,renderRequestCard} from "./requests.mjs";
 
 const GM_CONTROL="duneAtelierGM";
@@ -66,7 +66,7 @@ Hooks.once("ready",async()=>{
     // At reconnect, recover the newest unanswered request. Older requests remain clickable in chat.
     const pending=[...game.messages.contents].reverse().find(m=>{
       const match=requestTarget(m);
-      return match&&!requestResult(match.request.id,game.user.id,match.target.actorId);
+      return match&&!hasResponded(match.request.id,game.user.id,match.target.actorId);
     });
     if(pending)openRequestedRoll(pending,{auto:true}).catch(error);
   }
@@ -77,7 +77,10 @@ Hooks.on("createChatMessage",m=>{
   if(isLeader()&&m.getFlag(ID,"driveUse"))syncHistory(m).catch(error);
   if(game.user.isGM&&(m.getFlag(ID,"rollRequest")||m.getFlag(ID,"driveUse"))){refreshRequestMonitors();refreshDashboard();}
 });
-Hooks.on("renderChatMessageHTML",(m,html)=>{if(game.system.id==="dune")renderRequestCard(m,html);});
+Hooks.on("renderChatMessageHTML",(m,html)=>{
+  if(game.system.id!=="dune")return;
+  if(!redactHiddenRequestResult(m,html))renderRequestCard(m,html);
+});
 Hooks.on("updateChatMessage",m=>{if(game.system.id==="dune"&&game.user.isGM&&(m.getFlag(ID,"rollRequest")||m.getFlag(ID,"driveUse"))){refreshRequestMonitors();refreshDashboard();}});
 Hooks.on("deleteChatMessage",m=>{
   if(game.system.id!=="dune"||!game.user.isGM)return;

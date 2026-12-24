@@ -1,6 +1,6 @@
 // Persistent requests are ChatMessages; these helpers validate their author,
 // recipient and response. Only transient in-flight/answered guards live here.
-import {ID,PC,parseDifficulty} from "./model.mjs";
+import {ID,PC,parseDifficulty,normalizeRequestVisibility} from "./model.mjs";
 import {actorSkills,actorDrives,owns,warn} from "./foundry-ui.mjs";
 import {getMessage,messageAuthor} from "./chat.mjs";
 const requestBusy=new Set(), completedRequests=new Set();
@@ -29,7 +29,7 @@ function requestFromMessage(message){
   const targets=raw.targets.filter(t=>typeof t?.userId==="string"&&typeof t?.actorId==="string");
   if(!targets.length)return null;
   return {id:message.id,gmId:author.id,difficulty,targets,skill:typeof raw.skill==="string"?raw.skill:"",
-    note:String(raw.note??"").slice(0,300),visibility:raw.visibility==="gm"?"gm":"public",cancelled:raw.cancelled===true};
+    note:String(raw.note??"").slice(0,300),visibility:normalizeRequestVisibility(raw.visibility),cancelled:raw.cancelled===true};
 }
 // A single direct lookup remains ideal for individual submissions. Bulk
 // summaries build a short-lived index instead of scanning the chat for each
@@ -62,15 +62,27 @@ function requestTarget(message,userId=game.user.id){
   const target=req.targets.find(t=>t.userId===userId);
   return target?{request:req,target}:null;
 }
+function hasResponded(requestId,userId,actorId){
+  if(completedRequests.has(requestKey(requestId,userId))||requestResult(requestId,userId,actorId))return true;
+  return userId===game.user.id&&game.user.getFlag?.(ID,"hiddenRequestReceipts")?.[requestId]===actorId;
+}
+async function rememberHiddenResponse(requestId,actorId){
+  // The actual result remains a blind ChatMessage. Store only a receipt on
+  // the responding User, never dice, successes or a verdict.
+  if(typeof game.user.update==="function"){
+    try{await game.user.update({["flags."+ID+".hiddenRequestReceipts."+requestId]:actorId});}
+    catch(e){console.warn(ID,"Impossible de mémoriser le reçu du jet caché",e);}
+  }
+}
 function validResponse(requestId,actor,{notify=true}={}){
   const match=requestTarget(getMessage(requestId));
   if(!match||match.target.actorId!==actor.id||!owns(actor)||actor.type!==PC){
     if(notify)warn("Cette demande n’est plus disponible pour ce personnage.");return null;
   }
-  if(completedRequests.has(requestKey(requestId))||requestResult(requestId,game.user.id,actor.id)){
+  if(hasResponded(requestId,game.user.id,actor.id)){
     if(notify)warn("Tu as déjà répondu à cette demande.");return null;
   }
   return match.request;
 }
 
-export {requestBusy,completedRequests,requestKey,requestRoster,requestFromMessage,requestResult,requestResultLookup,requestTarget,validResponse};
+export {requestBusy,completedRequests,requestKey,requestRoster,requestFromMessage,requestResult,requestResultLookup,requestTarget,validResponse,hasResponded,rememberHiddenResponse};

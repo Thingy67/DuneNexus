@@ -1,10 +1,10 @@
 // Free rolls, requested rolls and explicit talent preparation share this path.
-import {ID,NPC,label,integer,esc,results,parseDifficulty,resolveTest} from "./model.mjs";
+import {ID,NPC,label,integer,esc,results,parseDifficulty,resolveTest,requestVisibilityLabel} from "./model.mjs";
 import {getReserves,reserveData} from "./reserves.mjs";
 import {owns,actorSkills,actorDrives,maxSkill,warn,dialog,option,HTMLinput,rangeSlider,bindRangeSliders} from "./foundry-ui.mjs";
 import {npcProfile,MINOR_DRIVE} from "./actor-data.mjs";
 import {driveChatLabel,rollMeta,createRollMessage} from "./chat.mjs";
-import {requestKey,requestBusy,completedRequests,validResponse} from "./request-state.mjs";
+import {requestKey,requestBusy,completedRequests,validResponse,rememberHiddenResponse} from "./request-state.mjs";
 // Evaluate without writing actor data. The caller checks permission, request
 // validity and resource availability again after the asynchronous dice roll.
 async function evaluateDice({count,useDet,target,focus,comp,diff}){
@@ -61,7 +61,7 @@ function openRoll(actor,initialSkill,initialDrive,{requestId=null,reserveGrant=n
   const initial=request?.skill||grant?.grantSkill||initialSkill||skills[0][0];
   const hasDet=actor.type!==NPC&&actor.system.resources?.determination!=null,det=integer(actor.system.resources?.determination?.value);
   const header=request?`<div class="da-roll-request"><strong>Demande du MJ · D${request.difficulty}</strong>
-      <div>${esc(actor.name)} · ${request.visibility==="gm"?"Résultat privé":"Résultat public"}</div>${request.note?`<p>${esc(request.note)}</p>`:""}</div>`:grant?
+      <div>${esc(actor.name)} · ${requestVisibilityLabel(request.visibility)}</div>${request.note?`<p>${esc(request.note)}</p>`:""}</div>`:grant?
       `<div class="da-roll-request"><strong>${esc(grant.name)} · Combat D1</strong><p>Jet de préparation au début du conflit : le surplus alimente cette réserve personnelle. Le solde précédent sera remplacé.</p></div>`:"";
   const html=header+`<div class="da-roll-grid">
     <label>Compétence<select name="skill" ${request?.skill||grant?"disabled":""}>${skills.map(([k,v])=>option(k,label(k)+" ("+maxSkill(v)+")",k===initial)).join("")}</select></label>
@@ -128,6 +128,10 @@ function openRoll(actor,initialSkill,initialDrive,{requestId=null,reserveGrant=n
         // Avoid silently consuming counters on a failed message submission.
         await rollbackResourceUpdate(actor,{useDet,actualDet,mutations});
         throw e;
+      }
+      if(latest?.visibility==="blind"){
+        await rememberHiddenResponse(requestId,actor.id);
+        ui.notifications.info("Jet caché transmis au MJ.");
       }
     }finally{busy=false;if(key)requestBusy.delete(key);}
   },590,{submitLabel:"Lancer le jet",classes:["dune-atelier","da-window"],modal:!request,setup:root=>bindRangeSliders(root,"dice","comp")});
