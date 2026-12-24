@@ -1,3 +1,8 @@
+# v0.5.3 alpha — lisibilité de MJ Control
+
+- Pictogramme du ver des sables agrandi de 35 % (uniquement le dessin, sans modifier la taille du bouton ni les commandes natives).
+- Aucun changement des fonctionnalités ni des données.
+
 # v0.5.2 alpha — distribution GitHub
 
 - Nom affiché DuneNexus ; identifiant interne dune-atelier conservé.

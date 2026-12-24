@@ -1,4 +1,4 @@
-# DuneNexus — Atelier de jeu · v0.5.2 alpha
+# DuneNexus — Atelier de jeu · v0.5.3 alpha
 
 Module indépendant, non officiel, pour **Foundry VTT v14** et le système **Dune: Adventures in the Imperium 14.0.1**.
 Il ne remplace ni ne modifie les fichiers du système Dune et ne fournit aucun contenu de livre, aucun compendium ou visuel propriétaire.

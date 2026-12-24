@@ -193,6 +193,9 @@
   display:inline-block;
   vertical-align:-0.12em;
   width:1.28em;height:1.28em;
+  /* Scale only the painted icon; keep its layout box and native button size. */
+  transform:scale(1.35);
+  transform-origin:center;
   background:currentColor;
   -webkit-mask:url("../assets/sandworm.svg") center/contain no-repeat;
   mask:url("../assets/sandworm.svg") center/contain no-repeat;
