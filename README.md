@@ -7,6 +7,8 @@ Il ne remplace ni ne modifie les fichiers du système Dune et ne fournit aucun c
 
 **Ce module a été créé pour mon usage personnel**, dans le cadre de mes propres parties de jeu de rôle. Il ne s'agit pas d'un projet communautaire ni d'un module bénéficiant d'un support officiel.
 
+**Ce module a été réalisé à l’aide de l’intelligence artificielle (ChatGPT)**, à partir de mes demandes et de mes retours. Il peut donc comporter des erreurs ou des limitations, malgré les vérifications effectuées.
+
 Son développement et ses mises à jour seront exclusivement guidés par mes besoins personnels et ceux de ma table de jeu. Aucun calendrier de développement, support technique ou engagement de compatibilité future n'est prévu. Les évolutions et corrections ne seront réalisées que lorsque j'en aurai personnellement besoin.
 
 ## Installation par URL (Foundry VTT)
