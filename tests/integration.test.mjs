@@ -1364,3 +1364,198 @@ test("recent tests section starts collapsed, retains toggle state during refresh
   details.open=false;onToggle();
   assert.equal((await dashboard._prepareContext({})).recentExpanded,false);
 });
+
+// Native world settings and authenticated document updates, simulated
+// separately from the original history-only Foundry mock.
+const Pools=await import("../scripts/pools.mjs");
+function enablePools(initial={momentum:5,threat:4}){
+  const settings=game.settings,create=ChatMessage.create,balances={...initial},writes=[];
+  let ledger={};
+  const users=game.users.contents;
+  const previous=users.map(u=>({u,getFlag:u.getFlag,update:u.update}));
+  for(const u of users){
+    const ops={};
+    u.getFlag=(scope,key)=>scope===ID&&key==="poolOperations"?ops:undefined;
+    u.update=async changes=>{
+      for(const [path,value] of Object.entries(changes)){
+        if(!path.startsWith("flags."+ID+".poolOperations."))continue;
+        ops[path.split(".").at(-1)]=structuredClone(value);
+        if(value.status==="requested"&&!game.user.isGM){
+          const caller=game.user;
+          game.user=gm;
+          try{await Pools.processPoolOperations(u,caller.id);}finally{game.user=caller;}
+        }
+      }
+    };
+  }
+  game.settings={...settings,settings:new Map([["dune.momentum",{}],["dune.threat",{}]]),
+    get:(s,k)=>s==="dune"?balances[k]:s===ID&&k==="poolLedger"?ledger:settings.get(s,k),
+    set:async(s,k,v)=>{
+      if(s==="dune"){balances[k]=v;writes.push([k,v]);}
+      else if(s===ID&&k==="poolLedger")ledger=structuredClone(v);
+      else return settings.set(s,k,v);
+    }};
+  ChatMessage.create=async data=>{const author=game.user,m=await create(data);m.author=author;return m;};
+  return {balances,writes,ledger:()=>ledger,restore(){
+    game.settings=settings;ChatMessage.create=create;game.user=gm;
+    for(const {u,getFlag,update} of previous){if(getFlag)u.getFlag=getFlag;else delete u.getFlag;if(update)u.update=update;else delete u.update;}
+  }};
+}
+test("native pool plans use cumulative costs, reserve splits, cap, NPC threat and explicit exceptions",()=>{
+  assert.deepEqual([1,2,3,4,5].map(n=>Pools.diceCost(n)),[0,0,1,3,6]);
+  assert.equal(Pools.diceCost(5,1,1),2);
+  assert.throws(()=>Pools.diceCost(2,1),/gratuits/);
+  const balances={momentum:5,threat:4};
+  assert.deepEqual(Pools.purchasePlan({count:4,personal:1,shared:1},"Player Character",balances,1),
+    {total:3,personal:1,shared:1,threat:1,delta:{momentum:-1,threat:1}});
+  assert.throws(()=>Pools.purchasePlan({count:4,personal:2,shared:1},"Player Character",balances,1),/insuffisante/);
+  assert.throws(()=>Pools.purchasePlan({count:5},"Non-Player Character",balances),/Menace insuffisante/);
+  assert.deepEqual(Pools.settlementPlan(4,1,"Player Character",balances),{spent:1,banked:1,lost:2,delta:{momentum:1,threat:0}});
+  assert.deepEqual(Pools.settlementPlan(4,1,"Non-Player Character",balances),{spent:1,banked:3,lost:0,delta:{momentum:0,threat:3}});
+  assert.deepEqual(Pools.complicationPlan("Player Character",balances),{momentum:0,threat:2});
+  assert.deepEqual(Pools.complicationPlan("Non-Player Character",balances),{momentum:0,threat:-2});
+});
+test("PJ purchases with personal + common + threat, then banks only unspent surplus in the original message",async()=>{
+  const {a}=setupRequests(),env=enablePools();
+  a.flags.reserves=[{id:"personal",name:"Impulsion personnelle",value:1,max:4}];
+  try{
+    game.user=player;
+    const d=openRoll(a,"Battle","Faith");
+    assert.match(dialogBody(d).innerHTML,/Achat de dés/);
+    await click(d,fields({dice:"4",difficulty:"0",reserve:"personal",cost:"1",sharedCost:"1"}));
+    assert.deepEqual(env.balances,{momentum:4,threat:5});
+    assert.equal(a.flags.reserves[0].value,0);
+    assert.equal(messages.length,1);
+    const m=messages[0];
+    assert.equal(m.getFlag(ID,"poolRoll").bank,true);
+    assert.match(m.content,/da-pool-settlement/);
+    const root={innerHTML:"",querySelector:()=>null},html={querySelector:q=>q===".da-pool-settlement"?root:null};
+    Pools.renderPoolCard(m,html);assert.match(root.innerHTML,/data-da-settle/);
+    game.user=third;Pools.renderPoolCard(m,html);assert.doesNotMatch(root.innerHTML,/data-da-settle/);
+    await assert.rejects(Pools.submitPoolOperation({kind:"settle",messageId:m.id,spent:0}),/réservée/);
+    game.user=player;
+    await Pools.submitPoolOperation({kind:"settle",messageId:m.id,spent:1});
+    assert.deepEqual(env.balances,{momentum:5,threat:5});
+    assert.deepEqual(m.getFlag(ID,"poolSettlement"),{status:"done",spent:1,banked:1,lost:0});
+    assert.equal(messages.length,1);
+    Pools.renderPoolCard(m,html);assert.match(root.innerHTML,/Surplus traité/);assert.doesNotMatch(root.innerHTML,/data-da-settle/);
+    await assert.rejects(Pools.submitPoolOperation({kind:"settle",messageId:m.id,spent:0}),/déjà/);
+    assert.equal(env.balances.momentum,5);
+  }finally{env.restore();}
+});
+test("two simultaneous purchases serialize, and invalid refunds or actor permissions cannot change pools",async()=>{
+  const {a,b}=setupRequests(),env=enablePools({momentum:1,threat:4});
+  try{
+    const req=(actor)=>({kind:"purchase",actorId:actor.id,count:3,shared:1});
+    await player.update({["flags."+ID+".poolOperations.reqA"]:{status:"requested",expires:Date.now()+25000,request:req(a)}});
+    await second.update({["flags."+ID+".poolOperations.reqB"]:{status:"requested",expires:Date.now()+25000,request:req(b)}});
+    await Promise.all([Pools.processPoolOperations(player),Pools.processPoolOperations(second)]);
+    assert.equal(player.getFlag(ID,"poolOperations").reqA.status,"done");
+    assert.equal(second.getFlag(ID,"poolOperations").reqB.status,"rejected");
+    assert.equal(env.balances.momentum,0);
+    game.user=second;
+    await assert.rejects(Pools.submitPoolOperation({...req(a),shared:0}),/non autorisée/);
+    await assert.rejects(Pools.submitPoolOperation({kind:"refund",purchaseId:"reqA"}),/absent/);
+    assert.deepEqual(env.balances,{momentum:0,threat:4});
+  }finally{env.restore();}
+});
+test("NPC spends threat and banks to threat; GM alone converts each complication at most once",async()=>{
+  const {a}=setupRequests(),env=enablePools();
+  a.type="Non-Player Character";
+  try{
+    const d=openRoll(a,"Battle","Faith");
+    await click(d,fields({dice:"4",difficulty:"0"}));
+    assert.deepEqual(env.balances,{momentum:5,threat:1});
+    const m=messages[0];m.getFlag(ID,"driveUse").complications=1;
+    await Pools.submitPoolOperation({kind:"settle",messageId:m.id,spent:0});
+    assert.equal(env.balances.threat,3);
+    await Pools.submitPoolOperation({kind:"complication",messageId:m.id});
+    assert.equal(env.balances.threat,1);
+    await assert.rejects(Pools.submitPoolOperation({kind:"complication",messageId:m.id}),/Aucune complication/);
+    a.type="Player Character";game.user=player;
+    await click(openRoll(a,"Battle","Faith"),fields());
+    const m2=messages[1];m2.getFlag(ID,"driveUse").complications=1;
+    await assert.rejects(Pools.submitPoolOperation({kind:"complication",messageId:m2.id}),/réservée/);
+    game.user=gm;await Pools.submitPoolOperation({kind:"complication",messageId:m2.id});
+    assert.equal(env.balances.threat,3);
+    assert.equal(messages.length,2);
+  }finally{env.restore();}
+});
+test("blind surplus remains GM-only including persistent settlement, and common pool caps at six",async()=>{
+  const {a}=setupRequests(),env=enablePools();
+  try{
+    game.user=player;
+    const m=await ChatMessage.create({blind:true,whisper:["gm"],speaker:{actor:a.id},flags:{[ID]:{
+      poolRoll:Pools.poolRollData(),driveUse:{source:"atelier",actorId:a.id,actorType:a.type,successes:4,difficulty:1,complications:0}
+    }}});
+    const root={innerHTML:"",querySelector:()=>null},html={querySelector:()=>root};
+    Pools.renderPoolCard(m,html);assert.equal(root.innerHTML,"");
+    await assert.rejects(Pools.submitPoolOperation({kind:"settle",messageId:m.id,spent:0}),/inaccessible/);
+    game.user=gm;
+    Pools.renderPoolCard(m,html);assert.match(root.innerHTML,/Hors plafond : 2/);
+    await Pools.submitPoolOperation({kind:"settle",messageId:m.id,spent:0});
+    assert.equal(env.balances.momentum,6);
+    assert.equal(m.getFlag(ID,"poolSettlement").lost,2);
+    assert.equal(env.ledger()["settle-"+m.id],undefined);
+    assert.equal(Object.keys(gm.getFlag(ID,"poolOperations")).length,0);
+    assert.equal(messages.length,1);
+  }finally{env.restore();}
+});
+test("failed chat publication refunds the native purchase and special tests do not bank ordinary surplus",async()=>{
+  const {a}=setupRequests(),env=enablePools(),create=ChatMessage.create;
+  try{
+    game.user=player;
+    ChatMessage.create=async()=>{throw Error("chat unavailable");};
+    await assert.rejects(click(openRoll(a,"Battle","Faith"),fields({dice:"4",sharedCost:"2"})),/chat unavailable/);
+    assert.deepEqual(env.balances,{momentum:5,threat:4});
+    assert.equal(Object.values(env.ledger()).find(r=>r.kind==="purchase")?.status,"refunded");
+    ChatMessage.create=create;
+    for(const opts of [{dice:"1"},{manualSurplus:"on"},{dice:"4",manualFunding:"on",manualSurplus:"on"}]){
+      await click(openRoll(a,"Battle","Faith"),fields({difficulty:"0",...opts}));
+      assert.equal(messages.at(-1).getFlag(ID,"poolRoll").bank,false);
+      await assert.rejects(Pools.submitPoolOperation({kind:"settle",messageId:messages.at(-1).id,spent:0}),/pas à mettre/);
+    }
+    assert.deepEqual(env.balances,{momentum:5,threat:4});
+  }finally{env.restore();}
+});
+test("funding preview follows dice sliders, talent adjustments and explicit shared funding",()=>{
+  const {a}=setupRequests(),env=enablePools({momentum:2,threat:4});
+  try{
+    const names=["dice","freeDice","discount","cost","reserve","sharedCost","manualFunding"];
+    const inputs=Object.fromEntries(names.map(n=>[n,{value:"0",checked:false}]));
+    inputs.dice.value="2";inputs.reserve.value="personal";
+    const total={},panel={dataset:{},querySelector:()=>total},listeners={};
+    const root={querySelector:q=>q==="[data-da-funding]"?panel:inputs[q.match(/name="(.*)"/)?.[1]],addEventListener:(e,fn)=>listeners[e]=fn};
+    Pools.bindFunding(root,a,[{id:"personal",value:1}],env.balances);
+    const change=(name,value)=>{inputs[name].value=value;listeners.input({target:inputs[name]});};
+    change("dice","4");assert.match(total.textContent,/Coût : 3.*Menace générée : \+1/);
+    change("cost","1");assert.match(total.textContent,/Menace générée : \+0/);
+    change("sharedCost","1");assert.match(total.textContent,/Menace générée : \+1/);
+    change("freeDice","1");assert.match(total.textContent,/Coût : 1/);
+    inputs.manualFunding.checked=true;listeners.change({target:inputs.manualFunding});
+    assert.match(total.textContent,/Compteurs manuels/);assert.equal(inputs.sharedCost.disabled,true);
+  }finally{env.restore();}
+});
+test("talent preparation keeps its surplus personal, and GM-requested rolls use the same native funding workflow",async()=>{
+  const {a}=setupRequests(),env=enablePools();
+  a.items=[{id:"battle",type:"talent",name:"Maître de bataille",system:{}}];
+  try{
+    game.user=player;
+    const sheet=new AtelierSheet({document:a}),id=(await sheet._prepareContext({})).reserves[0].id;
+    const prep=await action(sheet,"daReserveGrant",{id});
+    await click(prep,fields());
+    assert.equal(a.flags.reserves[0].value,1);
+    assert.equal(messages[0].getFlag(ID,"poolRoll").bank,false);
+    assert.deepEqual(env.balances,{momentum:5,threat:4});
+    game.user=gm;
+    await click(await openRequestDialog(),{difficulty:"1",skill:"Battle",players:["p"]});
+    game.user=player;
+    await click(await openRequestedRoll(messages[1]),fields({dice:"3",sharedCost:"1"}));
+    assert.deepEqual(env.balances,{momentum:4,threat:4});
+    assert.equal(messages[2].getFlag(ID,"driveUse").source,"demande");
+    await Pools.submitPoolOperation({kind:"settle",messageId:messages[2].id,spent:0});
+    assert.equal(env.balances.momentum,5);
+    assert.equal(a.flags.reserves[0].value,1);
+    assert.equal(messages.length,3);
+  }finally{env.restore();}
+});

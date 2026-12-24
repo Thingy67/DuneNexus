@@ -1,3 +1,11 @@
+# v0.6.0 alpha — Impulsion et Menace natives
+
+- Financement des dés supplémentaires dans le dialogue de jet : coût cumulé, réserve personnelle, Impulsion commune, différence en Menace ou achat PNJ en Menace. Options de talents et dérogations manuelles.
+- Surplus dans la même carte : dépenses immédiates, validation du reste avec plafond de 6 pour l'Impulsion commune, Menace pour les PNJ. Pas de versement automatique pour une assistance à 1d20, une préparation personnelle ou un jet marqué spécial.
+- Conversion explicite des complications par le MJ, protection contre la double validation et traitement des opérations par le MJ actif principal.
+- Aucun changement des fiches, compendiums, règles d'initiative ou exports des statistiques. Le lanceur natif conserve sa gestion manuelle.
+- 86 tests automatisés réussis. L'intégration native et multijoueur doit encore être validée en session réelle.
+
 # v0.5.7 alpha — fond de la fiche Maison
 
 - Le fond parchemin couvre aussi la zone de défilement de la fenêtre Maison ; le folio s’étend avec le contenu, même à l’ouverture et lorsque les champs d’édition débordent de la hauteur visible.

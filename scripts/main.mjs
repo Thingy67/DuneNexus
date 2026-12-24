@@ -7,6 +7,7 @@ import {HouseSheet} from "./house-sheet.mjs";
 import {StatsBackup} from "./backup-window.mjs";
 import {Dashboard,openStats,refreshDashboard} from "./dashboard.mjs";
 import {openRoll} from "./rolls.mjs";
+import {processPoolOperations,resumePoolOperations,renderPoolCard} from "./pools.mjs";
 import {nativeTracked,initializeNativeTracking,integrateNativeRoller,redactHiddenRequestResult} from "./chat.mjs";
 import {defaultState,isLeader,syncHistory,eventFromMessage,exportStatsBackup,importStatsBackup} from "./history.mjs";
 import {requestTarget,requestResult,requestFromMessage,requestRoster,hasResponded} from "./request-state.mjs";
@@ -42,6 +43,7 @@ function addGMControls(controls){
 Hooks.on("getSceneControlButtons",addGMControls);
 Hooks.once("init",()=>{
   if(game.system.id!=="dune")return;
+  game.settings.register(ID,"poolLedger",{scope:"world",config:false,type:Object,default:{}});
   game.settings.register(ID,"history",{scope:"world",config:false,type:Object,default:defaultState(),
     onChange:refreshDashboard});
   game.settings.registerMenu(ID,"backup",{name:"Sauvegarde des statistiques",label:"Exporter / importer",hint:"Copie JSON complète de l’historique des motivations, pour restauration sans doublons.",icon:"fa-solid fa-file-arrow-down",type:StatsBackup,restricted:true});
@@ -60,6 +62,7 @@ Hooks.once("init",()=>{
 Hooks.once("ready",async()=>{
   if(game.system.id!=="dune")return;
   game.modules.get(ID).api={openStats,openRoll,openRequestDialog,refresh:syncHistory,get nativeTracked(){return nativeTracked;}};
+  resumePoolOperations();
   await initializeNativeTracking();
   if(game.user.isGM)syncHistory().catch(error);
   else {
@@ -79,7 +82,7 @@ Hooks.on("createChatMessage",m=>{
 });
 Hooks.on("renderChatMessageHTML",(m,html)=>{
   if(game.system.id!=="dune")return;
-  if(!redactHiddenRequestResult(m,html))renderRequestCard(m,html);
+  if(!redactHiddenRequestResult(m,html)){renderRequestCard(m,html);renderPoolCard(m,html);}
 });
 Hooks.on("updateChatMessage",m=>{if(game.system.id==="dune"&&game.user.isGM&&(m.getFlag(ID,"rollRequest")||m.getFlag(ID,"driveUse"))){refreshRequestMonitors();refreshDashboard();}});
 Hooks.on("deleteChatMessage",m=>{
@@ -87,6 +90,11 @@ Hooks.on("deleteChatMessage",m=>{
   if(isLeader()&&m.getFlag(ID,"driveUse"))syncHistory(m).catch(error);
   refreshRequestMonitors();refreshDashboard();
 });
-Hooks.on("updateUser",()=>{if(game.system.id==="dune"&&isLeader())syncHistory().catch(error);});
+Hooks.on("updateUser",(user,changes,options,userId)=>{
+  if(game.system.id!=="dune"||!isLeader())return;
+  if(user?.getFlag)processPoolOperations(user,userId).catch(error);
+  if(changes?.active!==undefined)resumePoolOperations();
+  syncHistory().catch(error);
+});
 
 export {AtelierSheet,NPCSheet,HouseSheet,Dashboard,StatsBackup,exportStatsBackup,importStatsBackup,integrateNativeRoller,openRoll,eventFromMessage,syncHistory,openRequestDialog,openRequestedRoll,openRequestMonitor,requestFromMessage,requestRoster,requestResult,activeRequests};

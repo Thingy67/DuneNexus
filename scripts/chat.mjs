@@ -47,9 +47,9 @@ function itemChatCard(item){
 function rollMeta(actor,skill,drive,source) {
   return {actorId:actor.id,actorName:actor.name,actorType:actor.type,skill,drive,source};
 }
-async function createRollMessage(actor,rolls,content,flavor,meta,request=null) {
+async function createRollMessage(actor,rolls,content,flavor,meta,request=null,poolRoll=null) {
   let data={speaker:ChatMessage.getSpeaker({actor}),content,flavor,rolls,sound:"sounds/dice.wav",
-    flags:{[ID]:{driveUse:meta}}};
+    flags:{[ID]:{driveUse:meta,...(poolRoll?{poolRoll}:{})}}};
   if(request){
     // Native Foundry v14 blind visibility also applies to a message with
     // custom result HTML (including a determination-only roll).
@@ -68,7 +68,7 @@ async function createRollMessage(actor,rolls,content,flavor,meta,request=null) {
 // not change the stored message or the GM's result.
 function redactHiddenRequestResult(message,html){
   const meta=message.getFlag?.(ID,"driveUse");
-  if(game.user.isGM||!meta?.requestId||!(meta.requestVisibility==="blind"||message.blind===true))return false;
+  if(game.user.isGM||(!meta?.requestId&&!message.getFlag?.(ID,"poolRoll"))||!(meta?.requestVisibility==="blind"||message.blind===true))return false;
   const body=html.querySelector?.(".message-content")??html;
   body.textContent="Jet caché transmis au MJ.";
   return true;

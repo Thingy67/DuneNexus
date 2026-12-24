@@ -1,6 +1,6 @@
-# Architecture — Dune Atelier v0.5.1
+# Architecture — DuneNexus v0.6.0
 
-Cette version est consacrée à la maintenance. Elle ne modifie pas volontairement les comportements de la v0.5.0. Le système Dune natif, le compendium et les autres modules restent indépendants.
+Le système Dune natif, le compendium et les autres modules restent indépendants ; l’adaptateur de réserves utilise uniquement les paramètres de monde natifs.
 
 ## Organisation
 
@@ -14,6 +14,7 @@ Cette version est consacrée à la maintenance. Elle ne modifie pas volontaireme
 | `house-sheet.mjs` | Feuille Maison et opérations propres aux domaines, rôles et ennemis. |
 | `reserves.mjs` | Détection et projection des réserves personnelles à partir des talents et flags existants. |
 | `rolls.mjs` | Jets libres, demandes du MJ et préparation via talent : dialogue, validation, dés, ressources et publication. |
+| `pools.mjs` | Calcul des coûts, financement, file d’opérations MJ, validation persistante et contrôles des cartes de chat. |
 | `chat.mjs` | Cartes de chat, texte public nettoyé, métadonnées et adaptation optionnelle du lanceur natif. |
 | `request-state.mjs` | Destinataires, validation de la demande, réponses et protections contre les doublons en cours. |
 | `requests.mjs` | Dialogues MJ/joueur, suivi des demandes et actions des cartes de chat. |
@@ -22,7 +23,7 @@ Cette version est consacrée à la maintenance. Elle ne modifie pas volontaireme
 | `backup-window.mjs` | Fenêtre d'export et d'import des sauvegardes. |
 | `dashboard.mjs` | Projection en lecture seule de l'observatoire et des demandes. |
 
-Le manifest continue à charger seulement `scripts/main.mjs`, qui importe les autres modules locaux. Aucun paquet npm, aucun cycle de dépendances, aucun service externe ajouté. Les templates, styles et illustrations existants sont conservés à l'identique.
+Le manifest continue à charger seulement `scripts/main.mjs`, qui importe les autres modules locaux. Aucun paquet npm, aucun cycle de dépendances, aucun service externe ajouté. Les templates et illustrations des fiches restent inchangés.
 
 ## Invariants à préserver lors de futures contributions
 
@@ -35,6 +36,13 @@ Le manifest continue à charger seulement `scripts/main.mjs`, qui importe les au
 - Seul le MJ actif principal écrit l'historique mondial. Conserver les événements capturés avant suppression du chat et les réessayer après une erreur transitoire. Les identifiants des messages garantissent la déduplication.
 - Les sessions restent calculées à partir de l'écart de plus de 48 heures entre deux jets successifs. Aucun bouton de début/fin de session n'est nécessaire.
 - Les sauvegardes JSON couvrent l'historique complet ; l'import fusionne sans doublons. Les réserves restent dans les données des acteurs et sont couvertes par la sauvegarde du monde Foundry.
+
+## Intégration des réserves natives
+
+- Les seuls soldes communs sont `dune.momentum` et `dune.threat`. Le MJ principal sérialise les demandes envoyées par les documents User (flags persistants) et vérifie à nouveau les permissions et les soldes. Les mises à jour natives rafraîchissent le tracker via leurs propres callbacks.
+- Les achats et remboursements disposent d'un journal d'opérations GM dans le paramètre de monde `dune-atelier.poolLedger`. Les décisions sur un résultat caché sont traitées directement sur le MJ principal, sans enregistrer son surplus dans un reçu utilisateur.
+- Le surplus et les conversions sont validés sur le message original via des flags persistants. Le verrou précède le mouvement de réserve ; une opération interrompue en cours n'est pas rejouée automatiquement, pour éviter un double crédit. Ce ne sont pas des transactions atomiques entre plusieurs documents : en cas de panne à mi-écriture, vérifier manuellement les compteurs. Les contrôles natifs manuels sont extérieurs à la file.
+- La sauvegarde JSON des statistiques reste inchangée. Les réserves natives, les flags et le journal d'opérations sont couverts par la sauvegarde du monde Foundry, pas par l'export des motivations.
 
 ## Optimisations
 

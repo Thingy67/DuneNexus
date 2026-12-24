@@ -1,4 +1,4 @@
-# DuneNexus — Atelier de jeu · v0.5.7 alpha
+# DuneNexus — Atelier de jeu · v0.6.0 alpha
 
 Module indépendant, non officiel, pour **Foundry VTT v14** et le système **Dune: Adventures in the Imperium 14.0.1**.
 Il ne remplace ni ne modifie les fichiers du système Dune et ne fournit aucun contenu de livre, aucun compendium ou visuel propriétaire.
@@ -64,7 +64,19 @@ Les styles sont limités au contenu des feuilles ; les dialogues, l’observatoi
 
 ### Jets
 
-Cliquer sur une compétence ou une motivation pour lancer le dialogue Atelier. Choisir compétence, motivation, dés, focus, détermination, plage de complication et difficulté annoncée par le MJ (D0–D10, D1 par défaut). Le nombre de dés (1 à 5 d20, 2 par défaut) et le seuil de complication (12 à 20, 20 par défaut) sont réglés par des curseurs gradués à valeur visible immédiatement. Le système déduit un point de détermination si utilisé ; la dépense de réserve personnelle est explicitement saisie. Il est possible de ne pas dépenser de point. Le compteur commun d'impulsion n'est **jamais** touché automatiquement ; dépenser les points communs comme d'habitude. Aucune automatisation des talents, des coûts cumulés de dés supplémentaires, des relances ou de l'impulsion générée ; le MJ applique les règles et effets de la situation. Le dialogue Atelier calcule les succès et complications. Le même message de chat contient le résultat du dé, le seuil, la difficulté, le nombre de succès, la réussite ou l’échec, les succès excédentaires ou manquants et les complications. Une égalité entre succès et difficulté est une réussite ; D0 est valide. Les jets libres respectent le mode de message Foundry. Le jet enregistré est un événement, indépendamment du nombre de dés ou de son résultat.
+Cliquer sur une compétence ou une motivation pour lancer le dialogue Atelier. Choisir compétence, motivation, dés, focus, détermination, plage de complication et difficulté annoncée par le MJ (D0–D10, D1 par défaut). Le nombre de dés (1 à 5 d20, 2 par défaut) et le seuil de complication (12 à 20, 20 par défaut) sont réglés par des curseurs gradués à valeur visible immédiatement. Le système déduit un point de détermination si utilisé ; la dépense de réserve personnelle est explicitement saisie. Il est possible de ne pas dépenser de point. Le dialogue Atelier calcule les succès et complications. Le même message de chat contient le résultat du dé, le seuil, la difficulté, le nombre de succès, la réussite ou l’échec, les succès excédentaires ou manquants et les complications. Une égalité entre succès et difficulté est une réussite ; D0 est valide. Les jets libres respectent le mode de message Foundry. Le jet enregistré est un événement, indépendamment du nombre de dés ou de son résultat.
+
+### Impulsion et Menace : financement et surplus
+
+- Les deux réserves communes sont les **compteurs natifs du système Dune**, pas des compteurs supplémentaires. Un MJ actif est nécessaire pour les mouvements automatiques.
+- Le curseur de dés calcule le prix cumulé : 2d20 gratuits, 3d20 = 1 point, 4d20 = 3 points, 5d20 = 6 points. Pour un PJ, choisir une éventuelle réserve personnelle et la part d'Impulsion commune (préremplie à hauteur des points disponibles) ; le reste ajoute de la Menace. Pour un PNJ, le coût est déduit de la Menace. Le solde est vérifié à nouveau avant le lancer.
+- Les options de talent permettent de déclarer des dés gratuits ou une réduction de coût. Pour un financement particulier, cocher « Financement géré manuellement ». Les relances et autres effets de talents ne sont pas automatisés.
+- Un surplus ordinaire reste en attente dans **la même carte de chat**. Indiquer les points utilisés immédiatement (par exemple pour les effets d'une attaque), puis « Valider le surplus ». Seul le reste est ajouté à l'Impulsion commune (plafond de 6) ou à la Menace pour un PNJ. Une validation est définitive ; le résultat reste visible après reconnexion.
+- Un jet à un seul d20 ou une préparation de Maître de bataille n'alimente pas la réserve commune. Pour une opposition, une assistance, un talent ou un contexte où le surplus se résout autrement, choisir « Surplus géré manuellement » avant le jet. Le module ne tente pas de déduire le type de conflit, ses effets ou les dépenses tactiques.
+- Le MJ peut convertir une complication PJ en +2 Menace ou annuler une complication PNJ pour −2 Menace. Aucun mouvement de complication sans clic. Les jets cachés et leur validation restent réservés au MJ.
+- Les demandes du MJ et les jets depuis la feuille Atelier utilisent le même dialogue. Le lanceur natif reste suivi pour les statistiques uniquement ; ses dépenses et surplus restent manuels. Les jets libres /roll ne sont pas modifiés.
+- En l'absence de MJ actif ou si les paramètres natifs ne sont pas disponibles, les compteurs restent manuels. En cas d'opération non confirmée (coupure ou erreur serveur), vérifier les réserves avec le MJ avant de réessayer ; ne pas créditer à nouveau une opération potentiellement effectuée. Les modifications manuelles du tracker natif ne passent pas par la file DuneNexus : éviter de les effectuer pendant un achat ou une validation en cours.
+
 
 Le module tente également de brancher le suivi sur le dialogue natif du système Dune 14.0.1. Cette instrumentation est expérimentale et peut ne plus fonctionner si le système change. Les jets libres `/dr`, macros numériques ou jets sans motivation explicite sont volontairement exclus : il est impossible de déduire une motivation à partir du seuil de réussite, surtout en cas de scores identiques. Utiliser de préférence les boutons de la nouvelle feuille.
 
@@ -134,7 +146,7 @@ La motivation choisie est soulignée en pointillé si sa conviction est renseign
 - Après mise à jour, vider le cache de la page (Ctrl+F5 dans un navigateur), rouvrir le PJ, basculer Jeu → Personnage & RP → Jeu. Ajouter un talent puis un asset via Ajouter, ouvrir leur fiche native et envoyer leur titre au chat.
 - Ouvrir un PJ existant, vérifier ses cinq compétences, ses drives/convictions, ses focus, ses talents et ses assets.
 - Modifier un focus puis rouvrir ; tester les compteurs de détermination.
-- Vérifier que le bloc Réserves personnelles est absent sans talent éligible. Ajouter Maître de bataille, vérifier la réserve à zéro, lancer son test de préparation Combat D1, dépenser un point, puis vider la réserve en fin de conflit. Vérifier qu’aucun jet ordinaire ne crédite la réserve, que la suppression du talent la masque et que l’Impulsion commune ne change pas. Tester également une réserve manuelle en mode Modifier.
+- Vérifier que le bloc Réserves personnelles est absent sans talent éligible. Ajouter Maître de bataille, vérifier la réserve à zéro, lancer son test de préparation Combat D1, dépenser un point, puis vider la réserve en fin de conflit. Vérifier qu’aucun jet ordinaire ne crédite la réserve, que la suppression du talent la masque et que le surplus du test de préparation ne crédite pas l’Impulsion commune. Tester également une réserve manuelle en mode Modifier.
 - Vérifier l’absence des jauges de compétences et de vie/conflit sur les feuilles PJ et PNJ.
 - Exporter les statistiques en JSON, archiver le fichier, faire un nouveau jet puis réimporter le premier fichier : le nouveau jet doit rester et les doublons être ignorés. Sur un monde de test vide, restaurer le fichier et vérifier les sessions et totaux.
 - Effectuer deux jets avec des motivations différentes de valeur égale. Vérifier deux colonnes distinctes dans l'observatoire. Vérifier le pointillé et le texte au survol uniquement sur la motivation avec conviction non vide.
@@ -146,6 +158,7 @@ La motivation choisie est soulignée en pointillé si sa conviction est renseign
 - Envoyer une demande à un sous-groupe : vérifier que les autres joueurs ne reçoivent pas le popup. Tester la difficulté verrouillée et la compétence libre/imposée.
 - Tester D0 et une difficulté élevée dans les jets libres, puis les résultats publics, privés et cachés (vérifier le chat de l’auteur, d’un autre joueur et du MJ). Vérifier qu’il n’y a qu’une carte de résultat par jet, y compris les complications.
 - Fermer puis reprendre le popup d’un joueur depuis la carte de demande, puis tester le double clic et une demande annulée. Tester également une reconnexion.
+- Avec deux joueurs, tester l'achat simultané de dés avec un seul point commun disponible : une seule dépense doit être acceptée. Vérifier le financement mixte, les jets PNJ, le remboursement en cas de publication échouée, le plafond de 6, les dépenses immédiates et la validation unique du surplus ; fermer puis rouvrir le monde. Tester aussi le mode manuel, la préparation de Maître de bataille et les jets cachés.
 - Tester un jet natif pour vérifier si l'instrumentation native est disponible sur votre installation.
 - Tester un jet privé, rafraîchir l'observatoire, supprimer un message déjà collecté et vérifier que le journal reste présent.
 - Vérifier les icônes de la fenêtre de personnage (fermeture, réduction et menu de configuration) après ouverture.
@@ -162,7 +175,7 @@ La v0.5.1 est une révision technique sans évolution fonctionnelle prévue. Con
 
 ## Validation et limites
 
-- Tests automatisés Node.js : `node --test tests/*.test.mjs` (78 tests à la livraison). Tests de logique et intégration sur API Foundry simulée.
+- Tests automatisés Node.js : `node --test tests/*.test.mjs` (86 tests à la livraison). Tests de logique et intégration sur API Foundry simulée.
 - Le module reprend le modèle de données et les signatures d’API de la v0.4.11 ; les nouveaux champs PNJ utilisent des flags Atelier indépendants. **Pas d'exécution dans un véritable monde Foundry** dans cet environnement. Compatibilité ciblée, non certifiée ; sauvegarder et tester.
 - Les fichiers HTML dans docs sont des aperçus statiques avec données fictives, non fonctionnels. Ils ne représentent pas les nouveaux popups ni la barre native de Foundry.
 - La difficulté, les verdicts et les demandes sont gérés par le lanceur Atelier ; le suivi natif reste expérimental et ne change pas l’interface de jets du système d’origine.
@@ -173,7 +186,7 @@ La v0.5.1 est une révision technique sans évolution fonctionnelle prévue. Con
 
 Sources techniques :
 - https://foundryvtt.com/packages/dune
-- https://gitlab.com/fvtt-modiphius/foundryvtt-dune-system (template.json, modules/actor/sheets/character.js, modules/dice/roll.js, templates/apps/roll2.html).
+- https://gitlab.com/fvtt-modiphius/foundryvtt-dune-system (template.json, modules/actor/sheets/character.js, modules/dice/roll.js, modules/apps/pools.js, templates/apps/roll2.html).
 - https://foundryvtt.com/api/v14/modules/foundry.applications.sheets.html
 - https://foundryvtt.com/api/v14/functions/hookEvents.getSceneControlButtons.html
 - https://foundryvtt.com/api/v14/interfaces/foundry.SceneControl.html

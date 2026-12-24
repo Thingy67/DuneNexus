@@ -484,3 +484,18 @@
 .dune-atelier .da-recent-tests>summary .da-recent-chevron {font-size:12px;color:var(--da-muted);}
 .dune-atelier .da-recent-tests[open]>summary .da-recent-chevron {transform:rotate(90deg);}
 .dune-atelier .da-recent-tests>summary:focus-visible {outline:2px solid var(--da-gold);outline-offset:3px;}
+
+/* Live calculations in the existing roll dialog and its single chat card. */
+.da-dialog .da-pool-funding{display:grid;gap:8px;margin:0;padding:10px 12px;border:1px solid var(--da-edge,#65513a);border-radius:5px;}
+.da-pool-funding legend,.da-pool-total{font-weight:600;color:var(--da-gold,#d9ba84);}
+.da-pool-total{font-size:12px;line-height:1.45;}
+.da-pool-funding label:not(.da-check){flex-direction:row;align-items:center;justify-content:space-between;}
+.da-pool-funding input[type=number]{width:64px;flex:none;}
+.da-pool-funding details[open]>*:not(summary){margin-top:7px;}
+.da-pool-funding summary{cursor:pointer;font-size:12px;}
+.da-chat .da-pool-settlement:not(:empty){display:flex;flex-direction:column;gap:5px;margin-top:8px;padding-top:7px;border-top:1px solid rgba(145,115,75,.45);font-size:12px;}
+.da-pool-title{font-weight:700;}
+.da-pool-spend{display:flex;align-items:center;justify-content:space-between;gap:6px;}
+.da-pool-spend input{width:48px;min-width:0;color:inherit;background:rgba(145,115,75,.12);border:1px solid #9a8b73;border-radius:3px;text-align:center;}
+.da-pool-settlement button{width:100%;margin:1px 0;color:inherit;background:rgba(145,115,75,.13);border:1px solid #9a8b73;}
+.da-pool-comp{border-top:1px solid rgba(145,115,75,.3);padding-top:5px;}
