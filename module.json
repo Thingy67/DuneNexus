@@ -30,6 +30,11 @@
       {
         "id": "dd-import",
         "type": "module"
+      },
+      {
+        "id": "dune-atelier-compendium-fr",
+        "type": "module",
+        "manifest": "https://raw.githubusercontent.com/Thingy67/DuneArchives/main/module.json"
       }
     ]
   },
