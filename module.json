@@ -2,7 +2,7 @@
   "id": "dune-atelier",
   "title": "DuneNexus — Atelier de jeu",
   "description": "Feuilles alternatives PJ, PNJ et Maison, observatoire des motivations, demandes de jets et gestion native de l’Impulsion et de la Menace pour Dune 2d20.",
-  "version": "0.7.1",
+  "version": "0.7.2",
   "authors": [
     {
       "name": "Atelier de jeu"
