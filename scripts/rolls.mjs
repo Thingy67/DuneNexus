@@ -1,4 +1,5 @@
 // Free rolls, requested rolls and explicit talent preparation share this path.
+import {rollConditions} from "./conditions.mjs";
 import {ID,PC,NPC,label,integer,esc,results,parseDifficulty,resolveTest,requestVisibilityLabel} from "./model.mjs";
 import {getReserves,reserveData} from "./reserves.mjs";
 import {owns,actorSkills,actorDrives,maxSkill,warn,dialog,option,HTMLinput,rangeSlider,bindRangeSliders} from "./foundry-ui.mjs";
@@ -117,6 +118,7 @@ function openRoll(actor,initialSkill,initialDrive,{requestId=null,reserveGrant=n
           }
         }catch(e){if(e instanceof PoolUncertainError)uncertain=true;warn(e.message);return false;}
       }
+      const states=rollConditions(actor,{difficulty:diff},Boolean(grant));
       const {roll,parsed,successes,complications,outcome,stateLabel}=await evaluateDice({count,useDet,target,focus,comp,diff});
       // Recheck the request after evaluation, before spending any resources.
       if(requestId&&!validResponse(requestId,actor))return false;
@@ -148,7 +150,7 @@ function openRoll(actor,initialSkill,initialDrive,{requestId=null,reserveGrant=n
         ${transfer?'<div class="da-pool-settlement"></div>':""}</div>`;
       try{
         await createRollMessage(actor,roll?[roll]:[],content,esc(actor.name),{...rollMeta(actor,skill,drive,requestId?"demande":"atelier"),
-          difficulty:diff,successes,complications,outcome:outcome.success?"success":"failure",...(requestId?{requestId}: {})},latest,transfer);
+          difficulty:diff,successes,complications,outcome:outcome.success?"success":"failure",...(requestId?{requestId}: {})},latest,transfer,states);
         published=true;
         if(key)completedRequests.add(key);
       }catch(e){

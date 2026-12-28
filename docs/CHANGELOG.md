@@ -1,3 +1,11 @@
+# v0.7.0 alpha — États des PJ
+
+- Commande spécifique dans la colonne droite du HUD natif et effets illustrés, sans intercepter le clic droit.
+- Six états proposés et catalogue personnalisé par monde. Instantané des états sur chaque jet de PJ pris en charge.
+- Cases du MJ principal sur la carte existante, recalcul du verdict, des demandes, du surplus et des statistiques sans relancer les dés.
+- Verrouillage après traitement des réserves. Saisie initiale MJ pour les jets du lanceur natif.
+- 92 tests Node et scénario Chromium avec API simulée. Validation en session réelle Foundry v14 à effectuer.
+
 # v0.6.0 alpha — Impulsion et Menace natives
 
 - Financement des dés supplémentaires dans le dialogue de jet : coût cumulé, réserve personnelle, Impulsion commune, différence en Menace ou achat PNJ en Menace. Options de talents et dérogations manuelles.

@@ -1,4 +1,4 @@
-# DuneNexus — Atelier de jeu · v0.6.0 alpha
+# DuneNexus — Atelier de jeu · v0.7.0 alpha
 
 Module indépendant, non officiel, pour **Foundry VTT v14** et le système **Dune: Adventures in the Imperium 14.0.1**.
 Il ne remplace ni ne modifie les fichiers du système Dune et ne fournit aucun contenu de livre, aucun compendium ou visuel propriétaire.
@@ -65,6 +65,16 @@ Les styles sont limités au contenu des feuilles ; les dialogues, l’observatoi
 ### Jets
 
 Cliquer sur une compétence ou une motivation pour lancer le dialogue Atelier. Choisir compétence, motivation, dés, focus, détermination, plage de complication et difficulté annoncée par le MJ (D0–D10, D1 par défaut). Le nombre de dés (1 à 5 d20, 2 par défaut) et le seuil de complication (12 à 20, 20 par défaut) sont réglés par des curseurs gradués à valeur visible immédiatement. Le système déduit un point de détermination si utilisé ; la dépense de réserve personnelle est explicitement saisie. Il est possible de ne pas dépenser de point. Le dialogue Atelier calcule les succès et complications. Le même message de chat contient le résultat du dé, le seuil, la difficulté, le nombre de succès, la réussite ou l’échec, les succès excédentaires ou manquants et les complications. Une égalité entre succès et difficulté est une réussite ; D0 est valide. Les jets libres respectent le mode de message Foundry. Le jet enregistré est un événement, indépendamment du nombre de dés ou de son résultat.
+
+### États DuneNexus sur les PJ
+
+**MJ** — Clic droit sur le token d’un PJ, puis bouton doré aux trois cartes en bas de la colonne de droite du HUD. Un clic sur une ligne attribue ou retire l’état. Le nombre d’états actifs figure sur le bouton. Les états sont des effets Foundry sans changement mécanique de caractéristique, reconnaissables à leurs icônes. Les effets des autres modules ne sont pas supprimés. Pour un token non lié, utiliser sa fiche propre pour les jets.
+
+**Catalogue** — Les six exemples de la maquette (Blessé, Étourdi, Déshydraté, Intimidé, Repéré et Épuisé) proposent +1 à la difficulté. Ce sont des suggestions de table. « Créer un état » enregistre un nom, une indication de contexte et un malus de +1 à +10 dans le catalogue du monde et attribue immédiatement l’état. Le retrait est manuel.
+
+**Chat** — Au lancer, les états sont copiés dans la carte. Sans état, aucune section supplémentaire. Seul le MJ principal coche les malus pertinents. Chaque case modifie la difficulté de base du jet, son verdict, son surplus, le suivi et la ligne de statistiques existante. Les dés, la motivation, les complications, les destinataires et le coût initial restent inchangés. Le jet reste limité à D10. Retirer un état ne modifie aucun jet passé.
+
+**Réserves** — Décider des malus avant de valider le surplus. Une validation engagée ou terminée et les préparations de talent déjà créditées verrouillent les malus. Pour les jets natifs interceptés, le rappel apparaît aussi. Comme le lanceur natif ne fournit pas toujours un résultat structuré, le MJ renseigne une seule fois la difficulté et les succès dans « Évaluer ce jet natif » pour activer le recalcul. Les commandes /roll restent hors périmètre.
 
 ### Impulsion et Menace : financement et surplus
 
@@ -175,7 +185,7 @@ La v0.5.1 est une révision technique sans évolution fonctionnelle prévue. Con
 
 ## Validation et limites
 
-- Tests automatisés Node.js : `node --test tests/*.test.mjs` (86 tests à la livraison). Tests de logique et intégration sur API Foundry simulée.
+- Tests automatisés Node.js : `node --test tests/*.test.mjs` (92 tests à la livraison). Tests de logique et intégration sur API Foundry simulée.
 - Le module reprend le modèle de données et les signatures d’API de la v0.4.11 ; les nouveaux champs PNJ utilisent des flags Atelier indépendants. **Pas d'exécution dans un véritable monde Foundry** dans cet environnement. Compatibilité ciblée, non certifiée ; sauvegarder et tester.
 - Les fichiers HTML dans docs sont des aperçus statiques avec données fictives, non fonctionnels. Ils ne représentent pas les nouveaux popups ni la barre native de Foundry.
 - La difficulté, les verdicts et les demandes sont gérés par le lanceur Atelier ; le suivi natif reste expérimental et ne change pas l’interface de jets du système d’origine.

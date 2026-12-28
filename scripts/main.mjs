@@ -1,5 +1,7 @@
 // Composition root: Foundry registrations, event routing and backward-compatible
 // public exports. All game logic lives in named modules (see docs/ARCHITECTURE.md).
+import {initConditions} from "./conditions.mjs";
+import {renderConditions} from "./condition-chat.mjs";
 import {ID,PC,NPC,HOUSE} from "./model.mjs";
 import {apps,run,error} from "./foundry-ui.mjs";
 import {AtelierSheet,NPCSheet} from "./character-sheet.mjs";
@@ -40,9 +42,11 @@ function addGMControls(controls){
     }
   };
 }
+initConditions();
 Hooks.on("getSceneControlButtons",addGMControls);
 Hooks.once("init",()=>{
   if(game.system.id!=="dune")return;
+  game.settings.register(ID,"conditionCatalog",{scope:"world",config:false,type:Array,default:[]});
   game.settings.register(ID,"poolLedger",{scope:"world",config:false,type:Object,default:{}});
   game.settings.register(ID,"history",{scope:"world",config:false,type:Object,default:defaultState(),
     onChange:refreshDashboard});
@@ -64,7 +68,7 @@ Hooks.once("ready",async()=>{
   game.modules.get(ID).api={openStats,openRoll,openRequestDialog,refresh:syncHistory,get nativeTracked(){return nativeTracked;}};
   resumePoolOperations();
   await initializeNativeTracking();
-  if(game.user.isGM)syncHistory().catch(error);
+  if(game.user.isGM)syncHistory(null,true).catch(error);
   else {
     // At reconnect, recover the newest unanswered request. Older requests remain clickable in chat.
     const pending=[...game.messages.contents].reverse().find(m=>{
@@ -82,9 +86,11 @@ Hooks.on("createChatMessage",m=>{
 });
 Hooks.on("renderChatMessageHTML",(m,html)=>{
   if(game.system.id!=="dune")return;
-  if(!redactHiddenRequestResult(m,html)){renderRequestCard(m,html);renderPoolCard(m,html);}
+  if(!redactHiddenRequestResult(m,html)){renderRequestCard(m,html);renderConditions(m,html);renderPoolCard(m,html);}
 });
-Hooks.on("updateChatMessage",m=>{if(game.system.id==="dune"&&game.user.isGM&&(m.getFlag(ID,"rollRequest")||m.getFlag(ID,"driveUse"))){refreshRequestMonitors();refreshDashboard();}});
+Hooks.on("updateChatMessage",m=>{
+  if(game.system.id==="dune"&&isLeader()&&m.getFlag(ID,"rollConditions")?.revision)syncHistory(m).catch(error);
+  if(game.system.id==="dune"&&game.user.isGM&&(m.getFlag(ID,"rollRequest")||m.getFlag(ID,"driveUse"))){refreshRequestMonitors();refreshDashboard();}});
 Hooks.on("deleteChatMessage",m=>{
   if(game.system.id!=="dune"||!game.user.isGM)return;
   if(isLeader()&&m.getFlag(ID,"driveUse"))syncHistory(m).catch(error);
@@ -94,7 +100,7 @@ Hooks.on("updateUser",(user,changes,options,userId)=>{
   if(game.system.id!=="dune"||!isLeader())return;
   if(user?.getFlag)processPoolOperations(user,userId).catch(error);
   if(changes?.active!==undefined)resumePoolOperations();
-  syncHistory().catch(error);
+  if(!changes?.flags?.[ID]?.poolOperations)syncHistory(null,changes?.active!==undefined).catch(error);
 });
 
 export {AtelierSheet,NPCSheet,HouseSheet,Dashboard,StatsBackup,exportStatsBackup,importStatsBackup,integrateNativeRoller,openRoll,eventFromMessage,syncHistory,openRequestDialog,openRequestedRoll,openRequestMonitor,requestFromMessage,requestRoster,requestResult,activeRequests};

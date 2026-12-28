@@ -32,22 +32,32 @@ function eventFromMessage(m){
 // synchronously before entering the write queue; even an immediate chat clear
 // cannot remove a roll already observed by this client. Retain unsaved records
 // on a transient database failure and retry on the next sync.
-const pendingHistory=new Map();
+const pendingHistory=new Map(),pendingCorrections=new Map();
 function enqueueHistory(task){
   const job=queue.then(task);
   queue=job.catch(()=>{}); // a failed write must not poison later writes
   return job;
 }
-function syncHistory(message=null){
+function syncHistory(message=null,recover=false){
   if(!isLeader())return Promise.resolve();
   if(message){
     const event=eventFromMessage(message);
-    if(event)pendingHistory.set(event.id,event);
+    if(event){
+      pendingHistory.set(event.id,event);
+      if(message.getFlag(ID,"rollConditions")?.revision)pendingCorrections.set(event.id,event);
+    }
   }
   return enqueueHistory(async()=>{
     if(!isLeader())return;
     const before=state(),captured=[...pendingHistory.values()];
-    // Recorded IDs are immutable in the archive. Skip rebuilding their event
+    // A GM correction changes only the result fields of the archived entry.
+    // Recover a missed update after reconnect without re-projecting older rolls.
+    if(recover)for(const m of game.messages.contents){
+      if(!m.flags?.[ID]?.rollConditions?.revision||pendingCorrections.has(m.id))continue;
+      const event=eventFromMessage(m);if(event)pendingCorrections.set(m.id,event);
+    }
+    const corrections=new Map(pendingCorrections);
+    // Skip rebuilding previous event
     // projections (actor lookups, metadata and string normalization) during
     // every replay. The pending copy still wins over a duplicate live message.
     const knownIds=new Set(before.events.map(event=>event.id));
@@ -58,7 +68,16 @@ function syncHistory(message=null){
       if(event)live.push(event);
     }
     const after=normalizeSessions(mergeEvents(before,[...captured,...live]));
-    if(after.events.length!==before.events.length||Object.hasOwn(before,"sessionStarts"))await game.settings.set(ID,"history",after);
+    let changed=false;
+    if(corrections.size)after.events=after.events.map(e=>{
+      const c=corrections.get(e.id);
+      if(!c||c.actorId!==e.actorId||c.userId!==e.userId||c.difficulty===null||c.successes===null||
+        (c.difficulty===e.difficulty&&c.successes===e.successes&&c.outcome===e.outcome))return e;
+      changed=true;
+      return {...e,difficulty:c.difficulty,successes:c.successes,outcome:c.outcome};
+    });
+    if(changed||after.events.length!==before.events.length||Object.hasOwn(before,"sessionStarts"))await game.settings.set(ID,"history",after);
+    for(const [id,e] of corrections)if(pendingCorrections.get(id)===e)pendingCorrections.delete(id);
     // Only delete the entries included in this successful write. Any events
     // observed while awaiting the database stay pending for the next job.
     for(const e of captured)if(pendingHistory.get(e.id)===e)pendingHistory.delete(e.id);

@@ -1,4 +1,4 @@
-# Architecture — DuneNexus v0.6.0
+# Architecture — DuneNexus v0.7.0
 
 Le système Dune natif, le compendium et les autres modules restent indépendants ; l’adaptateur de réserves utilise uniquement les paramètres de monde natifs.
 
@@ -14,6 +14,8 @@ Le système Dune natif, le compendium et les autres modules restent indépendant
 | `house-sheet.mjs` | Feuille Maison et opérations propres aux domaines, rôles et ennemis. |
 | `reserves.mjs` | Détection et projection des réserves personnelles à partir des talents et flags existants. |
 | `rolls.mjs` | Jets libres, demandes du MJ et préparation via talent : dialogue, validation, dés, ressources et publication. |
+| `conditions.mjs` | Extension du HUD de token, effets natifs sans changes, catalogue de monde et instantané de jet. |
+| `condition-chat.mjs` | Cases du MJ principal, recalcul sur la carte initiale et synchronisation avec les réserves et les statistiques. |
 | `pools.mjs` | Calcul des coûts, financement, file d’opérations MJ, validation persistante et contrôles des cartes de chat. |
 | `chat.mjs` | Cartes de chat, texte public nettoyé, métadonnées et adaptation optionnelle du lanceur natif. |
 | `request-state.mjs` | Destinataires, validation de la demande, réponses et protections contre les doublons en cours. |
@@ -66,3 +68,5 @@ node --test tests/*.test.mjs
 Le jeu de tests couvre calculs, templates, API Foundry simulée, autorisations, jets, demandes, affichage, sauvegardes, réserves et compatibilité des données. Les tests ajoutés comparent notamment le calcul des sessions avec le comportement précédent, vérifient l'indexation des réponses et le rejeu de l'historique, ainsi que l'absence de cycles de dépendances.
 
 Le rapport `TESTS.txt` est inclus. Les tests automatisés ne remplacent pas la validation d'un monde réel Foundry v14 en multijoueur.
+
+Les révisions des états et la validation du surplus partagent la file du MJ principal. Une révision obsolète est refusée. Le message conserve la base et la sélection dans rollConditions. L’archive réconcilie les résultats modifiés à la reconnexion, par identifiant de message.

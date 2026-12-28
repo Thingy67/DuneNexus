@@ -63,6 +63,8 @@ let queue=Promise.resolve();
 function enqueue(fn){
   const next=queue.then(fn);queue=next.catch(()=>{});return next;
 }
+export const queuePoolChange=enqueue;
+export const settlementLocked=m=>Boolean(flag(m,"poolSettlement")||!blinded(m)&&receiptFor("settle-"+m.id));
 export async function applyPoolDelta(delta){
   const before=requirePools(),after={momentum:before.momentum+delta.momentum,threat:before.threat+delta.threat};
   if(!whole(after.momentum,0,MAX_MOMENTUM)||!whole(after.threat))throw Error("Solde insuffisant ou plafond dépassé.");
@@ -154,6 +156,7 @@ async function execute(user,id,req){
   const {p,d,surplus,complications}=info;
   if(req.kind==="settle"){
     if(!user.isGM&&(authorId(m)!==user.id||d.actorType!==PC))throw Error("Validation réservée à l’auteur ou au MJ.");
+    if(req.revision!==undefined&&req.revision!==(flag(m,"rollConditions")?.revision??0))throw Error("Le MJ a modifié la difficulté. Vérifie le nouveau surplus.");
     if(!p.bank||!surplus||flag(m,"poolSettlement"))throw Error("Ce surplus n’est pas à mettre en réserve ou a déjà été traité.");
     const plan=settlementPlan(surplus,req.spent,d.actorType,balances);
     // Persist a guard before crediting the native world setting. A crash
@@ -249,6 +252,7 @@ export function renderPoolCard(message,html){
   const info=rollInfo(message),root=html.querySelector?.(".da-pool-settlement");
   if(!root||!info||!canRead(message,game.user))return;
   const {p,d,surplus,complications}=info;
+  const revision=flag(message,"rollConditions")?.revision??0;
   const gm=game.user.isGM,npc=d.actorType===NPC,owner=gm?isLeader():authorId(message)===game.user.id&&!npc;
   const target=npc?"Menace":"Impulsion commune",settlement=flag(message,"poolSettlement"),comp=flag(message,"poolComplications")??{converted:0},converted=whole(comp.converted,0,complications)?comp.converted:0;
   const balances=nativePools(),available=poolAutomationAvailable(),interactive=owner&&available;
@@ -287,7 +291,7 @@ export function renderPoolCard(message,html){
     try{await submitPoolOperation({messageId:message.id,...request()});if(root.isConnected)renderPoolCard(getMessage(message.id)??message,html);}
     catch(e){warn(e.message);if(!(e instanceof PoolUncertainError))button.disabled=false;}
   });
-  click(settle,()=>({kind:"settle",spent:Number(spent.value)}));
+  click(settle,()=>({kind:"settle",revision,spent:Number(spent.value)}));
   click(convert,()=>({kind:"complication"}));
 }
 

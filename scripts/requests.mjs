@@ -84,8 +84,8 @@ function summarizeRequest(r,lookup=requestResult){
       // The response already stores both choices; use the actual roll, not the requested skill.
       const choices=result?[!r.skill&&meta?.skill?label(meta.skill):"",meta?.drive?label(meta.drive):""].filter(Boolean):[];
       return {actor:game.actors.get(t.actorId)?.name??meta?.actorName??"Personnage",
-        answered:!!result,success:meta?.outcome==="success",successes:Number.isInteger(meta?.successes)?meta.successes:null,complications:Number.isInteger(meta?.complications)?meta.complications:null,status,
-        resultLabel:[...choices,status].join(" — ")};
+        answered:!!result,effectiveDifficulty:meta?.difficulty??r.difficulty,success:meta?.outcome==="success",successes:Number.isInteger(meta?.successes)?meta.successes:null,complications:Number.isInteger(meta?.complications)?meta.complications:null,status,
+        resultLabel:[...choices,...(Number.isInteger(meta?.difficulty)&&meta.difficulty!==r.difficulty?["D"+meta.difficulty]:[]),status].join(" — ")};
     })
   };
 }
@@ -143,7 +143,7 @@ function refreshRequestMonitors(){
       <progress value="${answered}" max="${r.players.length}"></progress></div>
       <div class="da-monitor-list">${r.players.map(p=>`<div class="da-monitor-row"><div><strong>${esc(p.actor)}</strong></div>
         <div class="da-monitor-verdict ${p.answered?(p.success?"da-pass":"da-fail"):""}"><strong>${esc(p.resultLabel)}</strong>
-        ${p.answered?`<small>${p.successes??"—"} / ${r.difficulty} succès · ${p.complications??"—"} complication(s)</small>`:""}</div></div>`).join("")}</div>
+        ${p.answered?`<small>${p.successes??"—"} / ${esc(p.effectiveDifficulty)} succès · ${p.complications??"—"} complication(s)</small>`:""}</div></div>`).join("")}</div>
       ${!req.cancelled&&!finished?'<button type="button" class="da-monitor-cancel">Annuler les réponses restantes</button>':""}
       <p class="da-hint">Tu peux fermer cette fenêtre puis la rouvrir depuis le message de demande dans le chat.</p>`;
     root.querySelector?.(".da-monitor-cancel")?.addEventListener("click",run(async()=>{

@@ -499,3 +499,38 @@
 .da-pool-spend input{width:48px;min-width:0;color:inherit;background:rgba(145,115,75,.12);border:1px solid #9a8b73;border-radius:3px;text-align:center;}
 .da-pool-settlement button{width:100%;margin:1px 0;color:inherit;background:rgba(145,115,75,.13);border:1px solid #9a8b73;}
 .da-pool-comp{border-top:1px solid rgba(145,115,75,.3);padding-top:5px;}
+
+/* Gold stacked cards inside a standard TokenHUD control. */
+.control-icon.dn-hud-conditions{position:relative;display:grid;place-items:center;}
+.control-icon.dn-hud-conditions i{display:block;width:40%;height:51%;transform:translate(12%,9%) rotate(9deg);border:1.6px solid #efc583;border-radius:2px;box-shadow:-3px -2px 0 -1px #23201e,-3px -2px 0 0 #efc583,-6px -4px 0 -1px #23201e,-6px -4px 0 0 #efc583;}
+.control-icon.dn-hud-conditions i:after{content:"";position:absolute;inset:30% 23%;background:#efc583;transform:rotate(45deg);}
+.dn-hud-conditions span:not([hidden]){position:absolute;right:-4px;top:-4px;border:1px solid #ffe1a7;background:#8b3827;color:#fff4d9;border-radius:12px;padding:1px 3px;min-width:15px;font:bold 10px/12px sans-serif;pointer-events:none;}
+.dn-effect-panel{position:fixed;z-index:100000;pointer-events:auto;background:#1b1b1c;color:#f5ebd9;width:min(254px,calc(100vw - 12px));max-height:calc(100vh - 16px);overflow:auto;border:1px solid #896945;border-radius:5px;box-shadow:0 6px 25px #000b;font:13px/1.35 var(--font-primary,sans-serif);scrollbar-width:thin;}
+.dn-effect-panel header{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(115deg,#493522,#241f1d);color:#eac48e;padding:7px 10px;font:16px Georgia,serif;overflow-wrap:anywhere;}
+.dn-effect-panel button{height:auto;min-height:28px;display:flex;align-items:center;justify-content:space-between;gap:7px;border:0;border-radius:0;background:transparent;color:inherit;box-shadow:none;padding:7px 10px;text-align:left;width:100%;line-height:1.3;cursor:pointer;white-space:normal;}
+.dn-effect-panel header button{width:auto;font-size:19px;padding:0 6px;}
+.dn-effect-panel .dn-list button{border-bottom:1px solid #fff1;}
+.dn-effect-panel .dn-list span,.dn-state-row span{flex:1;overflow-wrap:anywhere;min-width:0;}
+.dn-effect-panel small,.dn-state-row small{display:block;font-size:11px;opacity:.78;font-weight:400;}
+.dn-effect-panel .dn-list b,.dn-effect-panel i{color:#d7b080;font-size:11px;}
+.dn-effect-panel button[aria-pressed=true]{background:#4b2b23;color:#ffddc6;}
+.dn-effect-panel button:hover,.dn-effect-panel summary:hover{background:#60432c;}
+.dn-effect-panel details,.dn-effect-panel .dn-clear{padding:9px 10px;color:#dfbe90;font-size:12px;cursor:pointer;}
+.dn-effect-panel form{display:grid;gap:6px;padding-top:6px;}
+.dn-effect-panel input{background:#100f0e;color:#ffe9cc;width:100%;border:1px solid #685237;}
+.dn-effect-panel form button{background:#735337;color:white;justify-content:center;}
+.dn-effect-panel[aria-busy=true]{opacity:.75;pointer-events:none;}
+.dn-conditions{display:grid;gap:5px;margin:9px 0 6px;border-top:1px solid #a68b655e;padding-top:7px;font-size:12px;color:inherit;}
+.dn-state-head,.dn-diff,.dn-state-row,.dn-conditions details label{display:flex;align-items:center;justify-content:space-between;gap:7px;}
+.dn-state-head{font-size:10px;font-weight:bold;letter-spacing:.07em;text-transform:uppercase;}
+.dn-state-head b{font-size:9px;letter-spacing:0;border-radius:3px;background:#644b2e;color:#ffe6bb;padding:2px 4px;}
+.dn-state-row{background:#a787551a;border:1px solid #ac925351;border-radius:4px;padding:6px 7px;font-weight:600;line-height:1.4;}
+.dn-conditions label.dn-state-row{cursor:pointer;}
+.dn-conditions .dn-state-row input{width:15px;height:15px;flex:none;margin:0;accent-color:#97442a;}
+.dn-state-row.dn-on{background:#b35f392b;border-color:#b67150;}
+.dn-state-row b{font-size:11px;white-space:nowrap;opacity:.6;}
+.dn-state-row.dn-on b{opacity:1;}
+.dn-diff{font-size:11px;}
+.dn-diff strong{font-size:13px;}
+.dn-conditions summary{cursor:pointer;}
+.dn-conditions details input{width:60px;color:inherit;}

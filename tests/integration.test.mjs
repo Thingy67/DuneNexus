@@ -1559,3 +1559,118 @@ test("talent preparation keeps its surplus personal, and GM-requested rolls use 
     assert.equal(messages.length,3);
   }finally{env.restore();}
 });
+
+const Conditions=await import("../scripts/conditions.mjs");
+const {reviseConditions}=await import("../scripts/condition-chat.mjs");
+function conditionActor(a){
+  a.effects=[{id:"other",getFlag:()=>null}];
+  a.createEmbeddedDocuments=async(type,[data])=>{
+    assert.equal(type,"ActiveEffect");assert.deepEqual(data.changes,[]);
+    a.effects.push({...data,id:data.name,getFlag:(s,k)=>data.flags[s][k]});
+  };
+  a.deleteEmbeddedDocuments=async(type,ids)=>{a.effects=a.effects.filter(e=>!ids.includes(e.id));};
+  return a;
+}
+function correctionMock(m){
+  const original=document.createElement;
+  document.createElement=tag=>{
+    if(tag!=="template")return original(tag);
+    const t={content:{querySelector:()=>({set outerHTML(value){t.innerHTML=t.innerHTML.replace(/<div class="da-chat-outcome [^>]+>.*?<\/div>/s,value);}})}};
+    return t;
+  };
+  m.update=async changes=>{
+    for(const [key,value] of Object.entries(changes)){
+      if(key==="content")m.content=value;
+      else m.flags[ID][key.split(".").at(-1)]=value;
+    }
+  };
+  return ()=>{document.createElement=original;};
+}
+test("GM effects are separate from existing effects, PC-only and snapshotted without an empty block",async()=>{
+  const {a}=setupRequests();conditionActor(a);
+  await click(openRoll(a),fields());
+  assert.equal(messages[0].getFlag(ID,"rollConditions"),undefined);
+  await Conditions.changeCondition(a,"hurt");await Conditions.changeCondition(a,"daze");
+  game.user=player;
+  await assert.rejects(Conditions.changeCondition(a,"seen"),/réservée/);
+  await click(openRoll(a),fields());
+  game.user=gm;await Conditions.changeCondition(a,"hurt");
+  assert.deepEqual(Conditions.readConditions(messages[1]).items.map(i=>i.id),["hurt","daze"]);
+  assert.deepEqual(Conditions.snapshotConditions(a).map(i=>i.id),["daze"]);
+  assert.equal(a.effects[0].id,"other");
+  a.type="Non-Player Character";await assert.rejects(Conditions.changeCondition(a,"hurt"),/réservée/);
+});
+test("request corrections update one message, one archive row, tracker and original D2 without rerolling",async()=>{
+  const {a}=setupRequests();conditionActor(a);await Conditions.changeCondition(a,"hurt");await Conditions.changeCondition(a,"daze");
+  await click(await openRequestDialog(),{difficulty:"2",skill:"Battle",players:["p"]});
+  game.user=player;await click(await openRequestedRoll(messages[0]),fields());
+  const m=messages[1],restore=correctionMock(m),rolls=m.rolls;
+  try{
+    await assert.rejects(reviseConditions(m.id,0,["hurt"]),/MJ principal/);
+    game.user=gm;await syncHistory(m);await reviseConditions(m.id,0,["hurt"]);
+    assert.equal(history.events[0].difficulty,3);assert.equal(history.events[0].outcome,"Échec");
+    assert.match(activeRequests()[0].players[0].resultLabel,/D3 — Échec/);
+    assert.match(m.content,/ÉCHEC/);
+    await assert.rejects(reviseConditions(m.id,0,[]),/actuel/);
+    await reviseConditions(m.id,1,["hurt","daze"]);assert.equal(history.events[0].difficulty,4);
+    await reviseConditions(m.id,2,[]);assert.match(m.content,/RÉUSSITE/);
+    assert.equal(history.events[0].difficulty,2);assert.equal(history.events.length,1);
+    assert.equal(messages.length,2);assert.equal(m.rolls,rolls);
+  }finally{restore();game.user=gm;}
+});
+test("surplus uses the new difficulty, refuses stale settlement and locks after credit",async()=>{
+  const {a}=setupRequests(),env=enablePools();conditionActor(a);await Conditions.changeCondition(a,"hurt");
+  await click(openRoll(a),fields({difficulty:"0"}));
+  const m=messages[0],restore=correctionMock(m);
+  try{
+    await reviseConditions(m.id,0,["hurt"]);
+    await assert.rejects(Pools.submitPoolOperation({kind:"settle",spent:0,revision:0,messageId:m.id}),/modifié/);
+    await Pools.submitPoolOperation({kind:"settle",spent:0,revision:1,messageId:m.id});
+    assert.deepEqual(m.getFlag(ID,"poolSettlement"),{spent:0,banked:1,lost:0,status:"done"});
+    assert.equal(env.balances.momentum,6);
+    await assert.rejects(reviseConditions(m.id,1,[]),/déjà/);
+    assert.equal(m.getFlag(ID,"driveUse").difficulty,1);
+  }finally{restore();env.restore();}
+});
+test("blind and preparation rolls preserve privacy and personal credit",async()=>{
+  const {a}=setupRequests();conditionActor(a);await Conditions.changeCondition(a,"hurt");
+  a.items=[{id:"battle",type:"talent",name:"Maître de bataille",system:{}}];
+  const sheet=new AtelierSheet({document:a}),id=(await sheet._prepareContext({})).reserves[0].id;
+  await click(await action(sheet,"daReserveGrant",{id}),fields());
+  assert.equal(a.flags.reserves[0].value,1);
+  await assert.rejects(reviseConditions(messages[0].id,0,["hurt"]),/déjà/);
+  await click(await openRequestDialog(),{difficulty:"2",visibility:"blind",skill:"Battle",players:["p"]});
+  game.user=player;await click(await openRequestedRoll(messages[1]),fields());
+  const m=messages[2],restore=correctionMock(m);
+  try{
+    assert.ok(m.blind);game.user=gm;const recipients=m.whisper;
+    await reviseConditions(m.id,0,["hurt"]);assert.equal(m.whisper,recipients);assert.ok(m.blind);
+    game.user=player;
+    const body={textContent:m.content};
+    calls.on.find(([name])=>name==="renderChatMessageHTML")[1](m,{querySelector:()=>body});
+    assert.equal(body.textContent,"Jet caché transmis au MJ.");
+  }finally{restore();game.user=gm;}
+});
+test("a missed GM edit is recovered on reconnect and survives clearing the chat",async()=>{
+  const {a}=setupRequests();conditionActor(a);await Conditions.changeCondition(a,"hurt");
+  await click(openRoll(a),fields({difficulty:"2"}));await syncHistory();
+  const m=messages[0];Object.assign(m.getFlag(ID,"driveUse"),{difficulty:3,outcome:"failure"});
+  Object.assign(m.getFlag(ID,"rollConditions"),{selected:["hurt"],revision:1});
+  await syncHistory(null,true);messages=[];await syncHistory();
+  assert.equal(history.events.length,1);assert.equal(history.events[0].difficulty,3);
+  assert.equal(history.events[0].outcome,"Échec");
+});
+test("native Dune card accepts a GM-specified baseline only once and keeps native dice",async()=>{
+  const {a}=setupRequests();conditionActor(a);await Conditions.changeCondition(a,"daze");
+  const {createRollMessage,rollMeta}=await import("../scripts/chat.mjs");
+  const m=await createRollMessage(a,[{dice:[]}],"<div>Native</div>","Combat",rollMeta(a,"Battle","Duty","natif"));
+  const restore=correctionMock(m),rolls=m.rolls;
+  try{
+    await assert.rejects(reviseConditions(m.id,0,[]),/Vérifie/);
+    await reviseConditions(m.id,0,[],{base:2,successes:2});
+    await reviseConditions(m.id,1,["daze"],{base:1,successes:9});
+    assert.equal(m.getFlag(ID,"driveUse").difficulty,3);
+    assert.equal(m.getFlag(ID,"driveUse").successes,2);
+    assert.equal(m.rolls,rolls);assert.equal(messages.length,1);
+  }finally{restore();}
+});
