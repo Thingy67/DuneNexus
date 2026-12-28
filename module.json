@@ -21,6 +21,16 @@
           "minimum": "14.0.1"
         }
       }
+    ],
+    "requires": [
+      {
+        "id": "lancer-initiative",
+        "type": "module"
+      },
+      {
+        "id": "dd-import",
+        "type": "module"
+      }
     ]
   },
   "esmodules": [
