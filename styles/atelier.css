@@ -500,11 +500,11 @@
 .da-pool-settlement button{width:100%;margin:1px 0;color:inherit;background:rgba(145,115,75,.13);border:1px solid #9a8b73;}
 .da-pool-comp{border-top:1px solid rgba(145,115,75,.3);padding-top:5px;}
 
-/* Gold stacked cards inside a standard TokenHUD control. */
-.control-icon.dn-hud-conditions{position:relative;display:grid;place-items:center;}
-.control-icon.dn-hud-conditions i{display:block;width:40%;height:51%;transform:translate(12%,9%) rotate(9deg);border:1.6px solid #efc583;border-radius:2px;box-shadow:-3px -2px 0 -1px #23201e,-3px -2px 0 0 #efc583,-6px -4px 0 -1px #23201e,-6px -4px 0 0 #efc583;}
-.control-icon.dn-hud-conditions i:after{content:"";position:absolute;inset:30% 23%;background:#efc583;transform:rotate(45deg);}
-.dn-hud-conditions span:not([hidden]){position:absolute;right:-4px;top:-4px;border:1px solid #ffe1a7;background:#8b3827;color:#fff4d9;border-radius:12px;padding:1px 3px;min-width:15px;font:bold 10px/12px sans-serif;pointer-events:none;}
+/* Anchor to the native button's border box, independently of its padding. */
+.control-icon.dn-hud-conditions{position:relative;}
+.control-icon.dn-hud-conditions > svg.dn-cards{position:absolute;inset:0;margin:auto;display:block;width:26px;height:26px;max-width:94%;max-height:94%;padding:0;border:0;pointer-events:none;filter:drop-shadow(0 1px 1px #0009);}
+.control-icon.dn-hud-conditions > span[hidden]{display:none;}
+.control-icon.dn-hud-conditions > span:not([hidden]){box-sizing:border-box;position:absolute;display:grid;place-items:center;right:-5px;top:-5px;width:auto;height:14px;border:1px solid #ffe1a7;background:#8b3827;color:#fff4d9;border-radius:12px;padding:0 2px;min-width:14px;font:bold 10px/12px sans-serif;pointer-events:none;}
 .dn-effect-panel{position:fixed;z-index:100000;pointer-events:auto;background:#1b1b1c;color:#f5ebd9;width:min(254px,calc(100vw - 12px));max-height:calc(100vh - 16px);overflow:auto;border:1px solid #896945;border-radius:5px;box-shadow:0 6px 25px #000b;font:13px/1.35 var(--font-primary,sans-serif);scrollbar-width:thin;}
 .dn-effect-panel header{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(115deg,#493522,#241f1d);color:#eac48e;padding:7px 10px;font:16px Georgia,serif;overflow-wrap:anywhere;}
 .dn-effect-panel button{height:auto;min-height:28px;display:flex;align-items:center;justify-content:space-between;gap:7px;border:0;border-radius:0;background:transparent;color:inherit;box-shadow:none;padding:7px 10px;text-align:left;width:100%;line-height:1.3;cursor:pointer;white-space:normal;}

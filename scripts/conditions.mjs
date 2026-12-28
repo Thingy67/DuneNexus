@@ -130,7 +130,15 @@ export function mountConditions(hud,html){
   const button=document.createElement("button");
   button.type="button";button.className="control-icon dn-hud-conditions";
   button.dataset.tooltip="DuneNexus — Gérer les états";button.setAttribute("aria-expanded","false");
-  button.innerHTML='<i aria-hidden="true"></i><span hidden></span>';
+  // Explicit geometry avoids inheriting Foundry's font-icon layout.
+  button.innerHTML=`<svg class="dn-cards" aria-hidden="true" focusable="false" width="26" height="26" viewBox="0 0 32 32">
+    <g fill="#f8d18b" stroke="#18151a" stroke-width="1.5" stroke-linejoin="round">
+      <rect x="3" y="7" width="14" height="21" rx="2.5" transform="rotate(-20 10 17.5)"/>
+      <rect x="15" y="7" width="14" height="21" rx="2.5" transform="rotate(20 22 17.5)"/>
+      <rect x="8" y="3" width="16" height="23" rx="2.5" fill="#ffe1a3"/>
+    </g>
+    <path d="M16 7.5 21 14.5 16 21.5 11 14.5Z" fill="#392516"/>
+  </svg><span hidden></span>`;
   refreshButton(button,actor);
   button.onclick=e=>{e.preventDefault();e.stopPropagation();openPanel(button,actor,hud);};
   right.append(button);

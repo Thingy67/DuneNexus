@@ -1,3 +1,8 @@
+# v0.7.1 alpha — Icône des états
+
+- Trois cartes dorées en éventail avec un losange central, centrées dans le bouton natif du HUD indépendamment de ses marges internes. Pastille compacte en haut à droite.
+- Dimensions du bouton et gestion des états inchangées. Vérification sous Chromium avec un HUD simulé de 24 à 36 px, avec et sans pastille.
+
 # v0.7.0 alpha — États des PJ
 
 - Commande spécifique dans la colonne droite du HUD natif et effets illustrés, sans intercepter le clic droit.
