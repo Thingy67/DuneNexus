@@ -62,7 +62,7 @@ const {AtelierSheet,NPCSheet,HouseSheet,Dashboard,StatsBackup,exportStatsBackup,
 const actor=()=> {
  const a={id:"char",name:"Finn",type:"Player Character",isOwner:true,flags:{},system:{Skills:{Battle:{max:7,value:4,focuses:"Lames"}},Drives:{Duty:{value:6},Faith:{value:6}},resources:{determination:{value:1,max:3},xp:{value:0}}},
   items:[],getFlag(scope,key){return this.flags[key]},async setFlag(scope,key,val){this.flags[key]=val;},async update(change){for(const [p,v] of Object.entries(change)){
-    if(p.startsWith("flags.dune-atelier.")){this.flags[p.split(".").at(-1)]=v;continue;}
+    if(p.startsWith("flags.dune-atelier.")){const keys=p.split(".").slice(2),leaf=keys.pop(),o=keys.reduce((x,k)=>x[k]??=({}),this.flags);o[leaf]=v;continue;}
     const keys=p.split("."),leaf=keys.pop(),o=keys.reduce((x,k)=>x[k]??=( {} ),this);o[leaf]=v;}}};
   lastActor=a;return a;
 };
@@ -638,7 +638,8 @@ test("House sheet native fields and roles, creation/editing of primary/secondary
  assert.equal(ctx.houseType,"Maison mineure");assert.equal(ctx.occupiedRoles,2);assert.equal(ctx.roles.length,13);
  await action(house,"daHouseEdit");
  await house.changeField({dataset:{path:"system.motto"},value:"Nouvelle devise"});
- await house.changeField({dataset:{path:"system.Roles.Chief Physician.name"},value:"Dr. U"});
+ await house.changeField({dataset:{houseRole:"Chief Physician",houseRoleField:"choice"},value:"npc"});
+ await house.changeField({dataset:{houseRole:"Chief Physician",houseRoleField:"name"},value:"Dr. U"});
  assert.equal(a.system.motto,"Nouvelle devise");assert.equal(a.system.Roles["Chief Physician"].name,"Dr. U");
  await house.changeField({dataset:{path:"system.invalid"},value:"bad"});assert.equal(a.system.invalid,undefined);
  let d=await action(house,"daHouseDomainAdd",{primary:"true"});

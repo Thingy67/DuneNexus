@@ -12,6 +12,8 @@ Le système Dune natif, le compendium et les autres modules restent indépendant
 | `actor-data.mjs` | Profil PNJ, champs et notes associés. |
 | `character-sheet.mjs` | Feuilles PJ et PNJ. Les personnages secondaires restent au système natif. |
 | `house-sheet.mjs` | Feuille Maison et opérations propres aux domaines, rôles et ennemis. |
+| `house-roles.mjs` | Projection des liens PJ / PNJ / postes vacants, repli sur le nom natif, validation des changements. |
+| `sheet-art.mjs` | Vignettes locales des items dépourvus de véritable illustration, sans mutation des documents. |
 | `reserves.mjs` | Détection et projection des réserves personnelles à partir des talents et flags existants. |
 | `rolls.mjs` | Jets libres, demandes du MJ et préparation via talent : dialogue, validation, dés, ressources et publication. |
 | `conditions.mjs` | Extension du HUD de token, effets natifs sans changes, catalogue de monde et instantané de jet. |
@@ -25,7 +27,7 @@ Le système Dune natif, le compendium et les autres modules restent indépendant
 | `backup-window.mjs` | Fenêtre d'export et d'import des sauvegardes. |
 | `dashboard.mjs` | Projection en lecture seule de l'observatoire et des demandes. |
 
-Le manifest continue à charger seulement `scripts/main.mjs`, qui importe les autres modules locaux. Aucun paquet npm, aucun cycle de dépendances, aucun service externe ajouté. Les templates et illustrations des fiches restent inchangés.
+Le manifest continue à charger seulement `scripts/main.mjs`, qui importe les autres modules locaux. Aucun paquet npm, aucun cycle de dépendances, aucun service externe ajouté. Dans la branche de refonte, les illustrations WebP originales et leur feuille de style séparée restent locales ; les autres fonctionnalités et l’identifiant du module sont inchangés.
 
 ## Invariants à préserver lors de futures contributions
 

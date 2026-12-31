@@ -5,6 +5,7 @@ import {NPC_CATEGORIES,npcProfile,npcNotes,changeNPCField} from "./actor-data.mj
 import {getReserves,reserveData} from "./reserves.mjs";
 import {itemChatCard} from "./chat.mjs";
 import {openRoll} from "./rolls.mjs";
+import {sheetItemImage} from "./sheet-art.mjs";
 const ITEM_GROUPS=[
   ["talent","Talents"],
   ["asset","Atouts / Assets"],
@@ -28,7 +29,7 @@ function characterItems(actor){
     if(!group)continue;
     const system=item.system;
     group.items.push({
-      id:item.id,name:item.name,img:item.img,
+      id:item.id,name:item.name,img:sheetItemImage(item),
       quality:item.type==="asset"?system.quality:null,asset:item.type==="asset",
       temporary:!!system.temporary,keywords:system.keywords??"",type:item.type,
       note:plain(system.note),rule:plain(system.rule),

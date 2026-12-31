@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Atelier Dune — Aperçu v0.5.1</title><style>body{background:#121416;color:#eee;font:14px system-ui;margin:0;padding:16px}*{box-sizing:border-box}.preview-nav{display:flex;flex-wrap:wrap;gap:7px;max-width:980px;margin:0 auto 15px}.preview-nav button{background:#252829;color:#eee;border:1px solid #6c6252;border-radius:4px;padding:8px}.preview-nav button[aria-pressed=true]{border-color:#dfb06e;color:#dfb06e}.preview-title{max-width:980px;margin:0 auto 12px}.preview-note{font-size:12px;color:#c3b9ab;max-width:980px;margin:8px auto 16px}.preview-window{max-width:980px;margin:auto}.preview-chrome{padding:9px 14px;background:#0d0e0e;color:#c7c1b6}.dune-atelier .window-content{font-size:13px}.dune-atelier .fa-dice-d20::before{content:"◇"}.dune-atelier .fa-comment-dots::before{content:"▣"}.dune-atelier .fa-plus::before{content:"+"}.dune-atelier .fa-lock::before{content:"▣"}.dune-atelier .fa-pen::before{content:"✎"}.dune-atelier .fa-arrow-rotate-left::before{content:"↻"}.dune-atelier .fa-shield-halved::before{content:"◆"}.dune-atelier.da-window {
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Atelier Dune — Aperçu v0.8.0</title><style>body{background:#121416;color:#eee;font:14px system-ui;margin:0;padding:16px}*{box-sizing:border-box}.preview-nav{display:flex;flex-wrap:wrap;gap:7px;max-width:980px;margin:0 auto 15px}.preview-nav button{background:#252829;color:#eee;border:1px solid #6c6252;border-radius:4px;padding:8px}.preview-nav button[aria-pressed=true]{border-color:#dfb06e;color:#dfb06e}.preview-title{max-width:980px;margin:0 auto 12px}.preview-note{font-size:12px;color:#c3b9ab;max-width:980px;margin:8px auto 16px}.preview-window{max-width:980px;margin:auto}.preview-chrome{padding:9px 14px;background:#0d0e0e;color:#c7c1b6}.dune-atelier .window-content{font-size:13px}.dune-atelier .fa-dice-d20::before{content:"◇"}.dune-atelier .fa-comment-dots::before{content:"▣"}.dune-atelier .fa-plus::before{content:"+"}.dune-atelier .fa-lock::before{content:"▣"}.dune-atelier .fa-pen::before{content:"✎"}.dune-atelier .fa-arrow-rotate-left::before{content:"↻"}.dune-atelier .fa-shield-halved::before{content:"◆"}.dune-atelier.da-window {
   --da-bg:#161c20; --da-panel:#20282d; --da-raised:#263138; --da-edge:#3c474c;
   --da-ink:#eff0e9; --da-muted:#aab8bf; --da-gold:#dbb477; --da-teal:#83c0b9; --da-danger:#e69a91;
   color:var(--da-ink); background:var(--da-bg); font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -193,6 +193,9 @@
   display:inline-block;
   vertical-align:-0.12em;
   width:1.28em;height:1.28em;
+  /* Scale only the painted icon; keep its layout box and native button size. */
+  transform:scale(1.35);
+  transform-origin:center;
   background:currentColor;
   -webkit-mask:url("../assets/sandworm.svg") center/contain no-repeat;
   mask:url("../assets/sandworm.svg") center/contain no-repeat;
@@ -273,7 +276,7 @@
 .dune-atelier .da-character .da-nav {gap:5px;margin-bottom:12px;}
 .dune-atelier .da-character .da-nav .da-nav-tab {letter-spacing:.035em;padding:11px 15px;}
 .dune-atelier .da-character .da-game-main {
-  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; align-items:start;
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; align-items:stretch;
 }
 .dune-atelier .da-game-main>.da-resources,
 .dune-atelier .da-game-main>.da-reserve-panel,
@@ -360,17 +363,24 @@
 .dune-atelier .da-npc .da-npc-notes textarea {resize:vertical;margin-top:8px;min-height:75px;}
 .dune-atelier .da-npc .da-restricted {padding:18px;text-align:center;color:var(--da-gold);}
 
-/* House — a warm paper folio, double rules and engraved heraldic framing. */
+/* House — a warm paper folio, double rules and engraved heraldic framing.
+   Paint the scrolling window as well as the sheet; flex children must grow
+   with their content instead of leaving enemies/RP below the paper. */
+.dune-atelier.da-house-window .window-content,
 .dune-atelier .da-house {
   --da-bg:#e5d7b8; --da-panel:#f4e8cc; --da-raised:#eadab9; --da-edge:#b09a75;
   --da-ink:#32281e; --da-muted:#6e5842; --da-gold:#825622; --da-teal:#46634e;
   --da-danger:#853f35; --da-input:#f6edd8; --da-portrait-edge:#947047;
-  min-height:100%;container-type:inline-size;color:var(--da-ink);background:var(--da-bg);
-  padding:8px;
+  color:var(--da-ink);background:var(--da-bg);
+}
+.dune-atelier .da-house {
+  box-sizing:border-box;display:flex;flex-direction:column;flex:1 0 auto;
+  height:auto;min-height:100%;container-type:inline-size;padding:8px;
 }
 .dune-atelier .da-house .da-house-folio {
   background:repeating-linear-gradient(0deg,#724b1608 0 1px,transparent 1px 5px);
-  border:3px double var(--da-edge);padding:13px;min-height:100%;
+  box-sizing:border-box;flex:1 0 auto;min-height:0;
+  border:3px double var(--da-edge);padding:13px;
 }
 .dune-atelier .da-house .da-house-header {
   position:relative;flex-direction:column;text-align:center;gap:7px;padding:7px 0 15px;
@@ -450,7 +460,81 @@
   .dune-atelier .da-house .da-house-identity {grid-template-columns:repeat(2,minmax(0,1fr));}
 }
 .dune-atelier .da-npc .da-game-main:not(:has(.da-inventory-talent))>.da-inventory-asset {grid-column:1/-1;}
-</style></head><body><h1 class="preview-title">Atelier Dune — Aperçu v0.5.1</h1><p class="preview-note">Données de démonstration ; les boutons des fiches ne sont opérationnels que dans Foundry. Sélectionnez une vue ci-dessous.</p><nav class="preview-nav"><button data-view="0" aria-pressed="true">PJ — Jeu</button><button data-view="1" aria-pressed="false">PJ — RP</button><button data-view="2" aria-pressed="false">PNJ notable</button><button data-view="3" aria-pressed="false">PNJ mineur</button><button data-view="4" aria-pressed="false">Maison</button><button data-view="5" aria-pressed="false">Maison — RP</button></nav><div class="dune-atelier da-window preview-window" data-screen="0" ><div class="preview-chrome">Atelier Dune · PJ — Jeu</div><div class="window-content"><div class="da-sheet da-character da-pc">
+
+
+/* GM-only quick score: use the space already available within the existing row. */
+.dune-atelier .da-character .da-quick-score-head {
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(42px,1.35fr) minmax(2ch,auto);
+  align-items:center;gap:8px;
+}
+.dune-atelier .da-character .da-quick-score-head .da-roll-button {
+  min-width:0;overflow-wrap:anywhere;justify-self:start;
+}
+.dune-atelier .da-character .da-quick-score-head input.da-quick-score[type="range"] {
+  width:100%;min-width:0;height:18px;margin:0;padding:0;border:0;
+  background:transparent;box-shadow:none;accent-color:var(--da-gold);cursor:pointer;
+}
+.dune-atelier .da-character .da-quick-score-head .da-score {text-align:right;white-space:nowrap;}
+
+/* Native details/summary is keyboard accessible; preserve the panel's styling. */
+.dune-atelier .da-recent-tests>summary {cursor:pointer;list-style:none;padding-bottom:0;border-bottom:0;}
+.dune-atelier .da-recent-tests>summary::-webkit-details-marker {display:none;}
+.dune-atelier .da-recent-tests[open]>summary {padding-bottom:9px;border-bottom:1px solid var(--da-edge);}
+.dune-atelier .da-recent-tests>summary .da-recent-heading {display:flex;align-items:center;gap:8px;}
+.dune-atelier .da-recent-tests>summary .da-recent-chevron {font-size:12px;color:var(--da-muted);}
+.dune-atelier .da-recent-tests[open]>summary .da-recent-chevron {transform:rotate(90deg);}
+.dune-atelier .da-recent-tests>summary:focus-visible {outline:2px solid var(--da-gold);outline-offset:3px;}
+
+/* Live calculations in the existing roll dialog and its single chat card. */
+.da-dialog .da-pool-funding{display:grid;gap:8px;margin:0;padding:10px 12px;border:1px solid var(--da-edge,#65513a);border-radius:5px;}
+.da-pool-funding legend,.da-pool-total{font-weight:600;color:var(--da-gold,#d9ba84);}
+.da-pool-total{font-size:12px;line-height:1.45;}
+.da-pool-funding label:not(.da-check){flex-direction:row;align-items:center;justify-content:space-between;}
+.da-pool-funding input[type=number]{width:64px;flex:none;}
+.da-pool-funding details[open]>*:not(summary){margin-top:7px;}
+.da-pool-funding summary{cursor:pointer;font-size:12px;}
+.da-chat .da-pool-settlement:not(:empty){display:flex;flex-direction:column;gap:5px;margin-top:8px;padding-top:7px;border-top:1px solid rgba(145,115,75,.45);font-size:12px;}
+.da-pool-title{font-weight:700;}
+.da-pool-spend{display:flex;align-items:center;justify-content:space-between;gap:6px;}
+.da-pool-spend input{width:48px;min-width:0;color:inherit;background:rgba(145,115,75,.12);border:1px solid #9a8b73;border-radius:3px;text-align:center;}
+.da-pool-settlement button{width:100%;margin:1px 0;color:inherit;background:rgba(145,115,75,.13);border:1px solid #9a8b73;}
+.da-pool-comp{border-top:1px solid rgba(145,115,75,.3);padding-top:5px;}
+
+/* Anchor to the native button's border box, independently of its padding. */
+.control-icon.dn-hud-conditions{position:relative;}
+.control-icon.dn-hud-conditions > svg.dn-cards{position:absolute;inset:0;margin:auto;display:block;width:26px;height:26px;max-width:94%;max-height:94%;padding:0;border:0;pointer-events:none;filter:drop-shadow(0 1px 1px #0009);}
+.control-icon.dn-hud-conditions > span[hidden]{display:none;}
+.control-icon.dn-hud-conditions > span:not([hidden]){box-sizing:border-box;position:absolute;display:grid;place-items:center;right:-5px;top:-5px;width:auto;height:14px;border:1px solid #ffe1a7;background:#8b3827;color:#fff4d9;border-radius:12px;padding:0 2px;min-width:14px;font:bold 10px/12px sans-serif;pointer-events:none;}
+.dn-effect-panel{position:fixed;z-index:100000;pointer-events:auto;background:#1b1b1c;color:#f5ebd9;width:min(254px,calc(100vw - 12px));max-height:calc(100vh - 16px);overflow:auto;border:1px solid #896945;border-radius:5px;box-shadow:0 6px 25px #000b;font:13px/1.35 var(--font-primary,sans-serif);scrollbar-width:thin;}
+.dn-effect-panel header{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(115deg,#493522,#241f1d);color:#eac48e;padding:7px 10px;font:16px Georgia,serif;overflow-wrap:anywhere;}
+.dn-effect-panel button{height:auto;min-height:28px;display:flex;align-items:center;justify-content:space-between;gap:7px;border:0;border-radius:0;background:transparent;color:inherit;box-shadow:none;padding:7px 10px;text-align:left;width:100%;line-height:1.3;cursor:pointer;white-space:normal;}
+.dn-effect-panel header button{width:auto;font-size:19px;padding:0 6px;}
+.dn-effect-panel .dn-list button{border-bottom:1px solid #fff1;}
+.dn-effect-panel .dn-list span,.dn-state-row span{flex:1;overflow-wrap:anywhere;min-width:0;}
+.dn-effect-panel small,.dn-state-row small{display:block;font-size:11px;opacity:.78;font-weight:400;}
+.dn-effect-panel .dn-list b,.dn-effect-panel i{color:#d7b080;font-size:11px;}
+.dn-effect-panel button[aria-pressed=true]{background:#4b2b23;color:#ffddc6;}
+.dn-effect-panel button:hover,.dn-effect-panel summary:hover{background:#60432c;}
+.dn-effect-panel details,.dn-effect-panel .dn-clear{padding:9px 10px;color:#dfbe90;font-size:12px;cursor:pointer;}
+.dn-effect-panel form{display:grid;gap:6px;padding-top:6px;}
+.dn-effect-panel input{background:#100f0e;color:#ffe9cc;width:100%;border:1px solid #685237;}
+.dn-effect-panel form button{background:#735337;color:white;justify-content:center;}
+.dn-effect-panel[aria-busy=true]{opacity:.75;pointer-events:none;}
+.dn-conditions{display:grid;gap:5px;margin:9px 0 6px;border-top:1px solid #a68b655e;padding-top:7px;font-size:12px;color:inherit;}
+.dn-state-head,.dn-diff,.dn-state-row,.dn-conditions details label{display:flex;align-items:center;justify-content:space-between;gap:7px;}
+.dn-state-head{font-size:10px;font-weight:bold;letter-spacing:.07em;text-transform:uppercase;}
+.dn-state-head b{font-size:9px;letter-spacing:0;border-radius:3px;background:#644b2e;color:#ffe6bb;padding:2px 4px;}
+.dn-state-row{background:#a787551a;border:1px solid #ac925351;border-radius:4px;padding:6px 7px;font-weight:600;line-height:1.4;}
+.dn-conditions label.dn-state-row{cursor:pointer;}
+.dn-conditions .dn-state-row input{width:15px;height:15px;flex:none;margin:0;accent-color:#97442a;}
+.dn-state-row.dn-on{background:#b35f392b;border-color:#b67150;}
+.dn-state-row b{font-size:11px;white-space:nowrap;opacity:.6;}
+.dn-state-row.dn-on b{opacity:1;}
+.dn-diff{font-size:11px;}
+.dn-diff strong{font-size:13px;}
+.dn-conditions summary{cursor:pointer;}
+.dn-conditions details input{width:60px;color:inherit;}
+</style><link rel="stylesheet" href="../styles/refonte.css"></head><body><h1 class="preview-title">Atelier Dune — Aperçu v0.8.0</h1><p class="preview-note">Données de démonstration ; les boutons des fiches ne sont opérationnels que dans Foundry. Sélectionnez une vue ci-dessous.</p><nav class="preview-nav"><button data-view="0" aria-pressed="true">PJ — Jeu</button><button data-view="1" aria-pressed="false">PJ — RP</button><button data-view="2" aria-pressed="false">PNJ notable</button><button data-view="3" aria-pressed="false">PNJ mineur</button><button data-view="4" aria-pressed="false">Maison</button><button data-view="5" aria-pressed="false">Maison — RP</button><button data-view="6" aria-pressed="false">Maison — Modification</button></nav><div class="dune-atelier da-window preview-window" data-screen="0" ><div class="preview-chrome">Atelier Dune · PJ — Jeu</div><div class="window-content"><div class="da-sheet da-character da-pc">
   
   <header class="da-header">
     <div class="da-portrait"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22100%22%20height%3D%22100%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23302b25%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2235%22%20r%3D%2216%22%20fill%3D%22%23b9a489%22%2F%3E%3Cpath%20d%3D%22M22%2092%20Q23%2058%2050%2058%20Q77%2058%2078%2092%22%20fill%3D%22%23b9a489%22%2F%3E%3C%2Fsvg%3E" alt="Finn’Ghi al-Rashan"></div>
@@ -501,9 +585,12 @@
         <div class="da-section-head"><h2>Compétences</h2></div>
         
         <div class="da-skill">
-          <div class="da-skill-head">
+          <div class="da-skill-head ">
             <button type="button" class="da-roll-button" data-action="daRoll" data-skill="Battle" title="Lancer un test"><i class="fa-solid fa-dice-d20"></i> Combat</button>
-            <strong class="da-score">8</strong>
+            
+              
+              <strong class="da-score" >8</strong>
+            
           </div>
           <div class="da-skill-body">
             <span class="da-focus">Lames · Duels</span>
@@ -511,9 +598,12 @@
         </div>
         
         <div class="da-skill">
-          <div class="da-skill-head">
+          <div class="da-skill-head ">
             <button type="button" class="da-roll-button" data-action="daRoll" data-skill="Communicate" title="Lancer un test"><i class="fa-solid fa-dice-d20"></i> Communication</button>
-            <strong class="da-score">4</strong>
+            
+              
+              <strong class="da-score" >4</strong>
+            
           </div>
           <div class="da-skill-body">
             
@@ -521,9 +611,12 @@
         </div>
         
         <div class="da-skill">
-          <div class="da-skill-head">
+          <div class="da-skill-head ">
             <button type="button" class="da-roll-button" data-action="daRoll" data-skill="Discipline" title="Lancer un test"><i class="fa-solid fa-dice-d20"></i> Discipline</button>
-            <strong class="da-score">6</strong>
+            
+              
+              <strong class="da-score" >6</strong>
+            
           </div>
           <div class="da-skill-body">
             <span class="da-focus">Vigilance</span>
@@ -531,9 +624,12 @@
         </div>
         
         <div class="da-skill">
-          <div class="da-skill-head">
+          <div class="da-skill-head ">
             <button type="button" class="da-roll-button" data-action="daRoll" data-skill="Move" title="Lancer un test"><i class="fa-solid fa-dice-d20"></i> Mouvement</button>
-            <strong class="da-score">6</strong>
+            
+              
+              <strong class="da-score" >6</strong>
+            
           </div>
           <div class="da-skill-body">
             <span class="da-focus">Athlétisme</span>
@@ -541,9 +637,12 @@
         </div>
         
         <div class="da-skill">
-          <div class="da-skill-head">
+          <div class="da-skill-head ">
             <button type="button" class="da-roll-button" data-action="daRoll" data-skill="Understand" title="Lancer un test"><i class="fa-solid fa-dice-d20"></i> Compréhension</button>
-            <strong class="da-score">4</strong>
+            
+              
+              <strong class="da-score" >4</strong>
+            
           </div>
           <div class="da-skill-body">
             
@@ -556,41 +655,56 @@
         <div class="da-section-head"><h2>Motivations</h2></div>
         
         <div class="da-drive">
-          <div class="da-skill-head">
+          <div class="da-skill-head ">
             <button type="button" class="da-roll-button" data-action="daRoll" data-drive="Duty" title="Lancer un test avec cette motivation"><i class="fa-solid fa-dice-d20"></i> Devoir</button>
-            <strong class="da-score">8</strong>
+            
+              
+              <strong class="da-score" >8</strong>
+            
           </div>
           <p>Je protège mon héritier.</p>
         </div>
         
         <div class="da-drive">
-          <div class="da-skill-head">
+          <div class="da-skill-head ">
             <button type="button" class="da-roll-button" data-action="daRoll" data-drive="Faith" title="Lancer un test avec cette motivation"><i class="fa-solid fa-dice-d20"></i> Foi</button>
-            <strong class="da-score">5</strong>
+            
+              
+              <strong class="da-score" >5</strong>
+            
           </div>
           
         </div>
         
         <div class="da-drive">
-          <div class="da-skill-head">
+          <div class="da-skill-head ">
             <button type="button" class="da-roll-button" data-action="daRoll" data-drive="Justice" title="Lancer un test avec cette motivation"><i class="fa-solid fa-dice-d20"></i> Justice</button>
-            <strong class="da-score">6</strong>
+            
+              
+              <strong class="da-score" >6</strong>
+            
           </div>
           
         </div>
         
         <div class="da-drive">
-          <div class="da-skill-head">
+          <div class="da-skill-head ">
             <button type="button" class="da-roll-button" data-action="daRoll" data-drive="Power" title="Lancer un test avec cette motivation"><i class="fa-solid fa-dice-d20"></i> Pouvoir</button>
-            <strong class="da-score">4</strong>
+            
+              
+              <strong class="da-score" >4</strong>
+            
           </div>
           
         </div>
         
         <div class="da-drive">
-          <div class="da-skill-head">
+          <div class="da-skill-head ">
             <button type="button" class="da-roll-button" data-action="daRoll" data-drive="Truth" title="Lancer un test avec cette motivation"><i class="fa-solid fa-dice-d20"></i> Vérité</button>
-            <strong class="da-score">7</strong>
+            
+              
+              <strong class="da-score" >7</strong>
+            
           </div>
           <p>La maîtrise naît des actes.</p>
         </div>
@@ -603,21 +717,21 @@
       <div class="da-section-head"><h2>Talents</h2><button type="button" class="da-button da-outline" data-action="daItemAdd" data-kind="talent"><i class="fa-solid fa-plus"></i> Ajouter</button></div>
       
       <div class="da-item-row">
-        <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22100%22%20height%3D%22100%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23302b25%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2235%22%20r%3D%2216%22%20fill%3D%22%23b9a489%22%2F%3E%3Cpath%20d%3D%22M22%2092%20Q23%2058%2050%2058%20Q77%2058%2078%2092%22%20fill%3D%22%23b9a489%22%2F%3E%3C%2Fsvg%3E" alt="">
+        <img class="da-item-art" src="../assets/refonte/talent-blade.webp" alt="" loading="lazy">
         <div class="da-item-main"><button class="da-item-name" type="button" data-action="daItemOpen" data-id="talent0" title="Ouvrir la fiche">Maître de la lame</button></div>
         
         <button type="button" class="da-icon da-send" data-action="daItemChat" data-id="talent0" title="Partager les informations dans le chat" aria-label="Partager les informations dans le chat"><i class="fa-solid fa-comment-dots"></i></button>
       </div>
       
       <div class="da-item-row">
-        <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22100%22%20height%3D%22100%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23302b25%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2235%22%20r%3D%2216%22%20fill%3D%22%23b9a489%22%2F%3E%3Cpath%20d%3D%22M22%2092%20Q23%2058%2050%2058%20Q77%2058%2078%2092%22%20fill%3D%22%23b9a489%22%2F%3E%3C%2Fsvg%3E" alt="">
+        <img class="da-item-art" src="../assets/refonte/talent-tactics.webp" alt="" loading="lazy">
         <div class="da-item-main"><button class="da-item-name" type="button" data-action="daItemOpen" data-id="talent1" title="Ouvrir la fiche">Méditation de combat</button></div>
         
         <button type="button" class="da-icon da-send" data-action="daItemChat" data-id="talent1" title="Partager les informations dans le chat" aria-label="Partager les informations dans le chat"><i class="fa-solid fa-comment-dots"></i></button>
       </div>
       
       <div class="da-item-row">
-        <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22100%22%20height%3D%22100%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23302b25%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2235%22%20r%3D%2216%22%20fill%3D%22%23b9a489%22%2F%3E%3Cpath%20d%3D%22M22%2092%20Q23%2058%2050%2058%20Q77%2058%2078%2092%22%20fill%3D%22%23b9a489%22%2F%3E%3C%2Fsvg%3E" alt="">
+        <img class="da-item-art" src="../assets/refonte/talent-tactics.webp" alt="" loading="lazy">
         <div class="da-item-main"><button class="da-item-name" type="button" data-action="daItemOpen" data-id="talent2" title="Ouvrir la fiche">Maître de bataille</button></div>
         
         <button type="button" class="da-icon da-send" data-action="daItemChat" data-id="talent2" title="Partager les informations dans le chat" aria-label="Partager les informations dans le chat"><i class="fa-solid fa-comment-dots"></i></button>
@@ -629,14 +743,14 @@
       <div class="da-section-head"><h2>Atouts / Assets</h2><button type="button" class="da-button da-outline" data-action="daItemAdd" data-kind="asset"><i class="fa-solid fa-plus"></i> Ajouter</button></div>
       
       <div class="da-item-row">
-        <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22100%22%20height%3D%22100%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23302b25%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2235%22%20r%3D%2216%22%20fill%3D%22%23b9a489%22%2F%3E%3Cpath%20d%3D%22M22%2092%20Q23%2058%2050%2058%20Q77%2058%2078%2092%22%20fill%3D%22%23b9a489%22%2F%3E%3C%2Fsvg%3E" alt="">
+        <img class="da-item-art" src="../assets/refonte/asset-knife.webp" alt="" loading="lazy">
         <div class="da-item-main"><button class="da-item-name" type="button" data-action="daItemOpen" data-id="asset0" title="Ouvrir la fiche">Kindjal</button></div>
         <span class="da-quality" title="Qualité">Q 1</span>
         <button type="button" class="da-icon da-send" data-action="daItemChat" data-id="asset0" title="Partager les informations dans le chat" aria-label="Partager les informations dans le chat"><i class="fa-solid fa-comment-dots"></i></button>
       </div>
       
       <div class="da-item-row">
-        <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22100%22%20height%3D%22100%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23302b25%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2235%22%20r%3D%2216%22%20fill%3D%22%23b9a489%22%2F%3E%3Cpath%20d%3D%22M22%2092%20Q23%2058%2050%2058%20Q77%2058%2078%2092%22%20fill%3D%22%23b9a489%22%2F%3E%3C%2Fsvg%3E" alt="">
+        <img class="da-item-art" src="../assets/refonte/asset-shield.webp" alt="" loading="lazy">
         <div class="da-item-main"><button class="da-item-name" type="button" data-action="daItemOpen" data-id="asset1" title="Ouvrir la fiche">Bouclier personnel</button></div>
         <span class="da-quality" title="Qualité">Q 1</span>
         <button type="button" class="da-icon da-send" data-action="daItemChat" data-id="asset1" title="Partager les informations dans le chat" aria-label="Partager les informations dans le chat"><i class="fa-solid fa-comment-dots"></i></button>
@@ -648,14 +762,14 @@
       <div class="da-section-head"><h2>Traits</h2><button type="button" class="da-button da-outline" data-action="daItemAdd" data-kind="trait"><i class="fa-solid fa-plus"></i> Ajouter</button></div>
       
       <div class="da-item-row">
-        <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22100%22%20height%3D%22100%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23302b25%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2235%22%20r%3D%2216%22%20fill%3D%22%23b9a489%22%2F%3E%3Cpath%20d%3D%22M22%2092%20Q23%2058%2050%2058%20Q77%2058%2078%2092%22%20fill%3D%22%23b9a489%22%2F%3E%3C%2Fsvg%3E" alt="">
+        <img class="da-item-art" src="icons/svg/item-bag.svg" alt="" loading="lazy">
         <div class="da-item-main"><button class="da-item-name" type="button" data-action="daItemOpen" data-id="trait0" title="Ouvrir la fiche">Maître d’armes</button></div>
         
         <button type="button" class="da-icon da-send" data-action="daItemChat" data-id="trait0" title="Partager les informations dans le chat" aria-label="Partager les informations dans le chat"><i class="fa-solid fa-comment-dots"></i></button>
       </div>
       
       <div class="da-item-row">
-        <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22100%22%20height%3D%22100%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23302b25%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2235%22%20r%3D%2216%22%20fill%3D%22%23b9a489%22%2F%3E%3Cpath%20d%3D%22M22%2092%20Q23%2058%2050%2058%20Q77%2058%2078%2092%22%20fill%3D%22%23b9a489%22%2F%3E%3C%2Fsvg%3E" alt="">
+        <img class="da-item-art" src="icons/svg/item-bag.svg" alt="" loading="lazy">
         <div class="da-item-main"><button class="da-item-name" type="button" data-action="daItemOpen" data-id="trait1" title="Ouvrir la fiche">Protecteur</button></div>
         
         <button type="button" class="da-icon da-send" data-action="daItemChat" data-id="trait1" title="Partager les informations dans le chat" aria-label="Partager les informations dans le chat"><i class="fa-solid fa-comment-dots"></i></button>
@@ -718,7 +832,7 @@
       <h1>Capitaine de la garde</h1>
       <p>Officier · Maison Al-Rashan</p>
     </div>
-    <div class="da-npc-designation"><span class="da-npc-private"><i class="fa-solid fa-lock" aria-hidden="true"></i> Réservé au MJ</span><label>Catégorie<select data-npc-field="category" aria-label="Catégorie du PNJ"><option value="" >Non classé</option><option value="minor" >Mineur</option><option value="notable" selected>Notable</option><option value="major" >Majeur</option></select></label></div>
+    <div class="da-npc-designation"><span class="da-npc-private"><i class="fa-solid fa-lock" aria-hidden="true"></i> Réservé au MJ</span></div>
     
     <button type="button" class="da-button da-outline" data-action="daEdit"><i class="fa-solid fa-pen"></i> Modifier</button>
   </header>
@@ -732,9 +846,12 @@
         <div class="da-section-head"><h2>Compétences</h2></div>
         
         <div class="da-skill">
-          <div class="da-skill-head">
+          <div class="da-skill-head da-quick-score-head">
             <button type="button" class="da-roll-button" data-action="daRoll" data-skill="Battle" title="Lancer un test"><i class="fa-solid fa-dice-d20"></i> Combat</button>
-            <strong class="da-score">8</strong>
+            
+              <input class="da-quick-score" type="range" min="4" max="8" step="1" value="8" data-da-quick-score data-path="system.Skills.Battle.max" aria-label="Score de compétence : Combat" aria-valuetext="8" title="Modifier le score">
+              <strong class="da-score" data-da-quick-value>8</strong>
+            
           </div>
           <div class="da-skill-body">
             <span class="da-focus">Lames · Duels</span>
@@ -742,9 +859,12 @@
         </div>
         
         <div class="da-skill">
-          <div class="da-skill-head">
+          <div class="da-skill-head da-quick-score-head">
             <button type="button" class="da-roll-button" data-action="daRoll" data-skill="Communicate" title="Lancer un test"><i class="fa-solid fa-dice-d20"></i> Communication</button>
-            <strong class="da-score">4</strong>
+            
+              <input class="da-quick-score" type="range" min="4" max="8" step="1" value="4" data-da-quick-score data-path="system.Skills.Communicate.max" aria-label="Score de compétence : Communication" aria-valuetext="4" title="Modifier le score">
+              <strong class="da-score" data-da-quick-value>4</strong>
+            
           </div>
           <div class="da-skill-body">
             
@@ -752,9 +872,12 @@
         </div>
         
         <div class="da-skill">
-          <div class="da-skill-head">
+          <div class="da-skill-head da-quick-score-head">
             <button type="button" class="da-roll-button" data-action="daRoll" data-skill="Discipline" title="Lancer un test"><i class="fa-solid fa-dice-d20"></i> Discipline</button>
-            <strong class="da-score">6</strong>
+            
+              <input class="da-quick-score" type="range" min="4" max="8" step="1" value="6" data-da-quick-score data-path="system.Skills.Discipline.max" aria-label="Score de compétence : Discipline" aria-valuetext="6" title="Modifier le score">
+              <strong class="da-score" data-da-quick-value>6</strong>
+            
           </div>
           <div class="da-skill-body">
             <span class="da-focus">Vigilance</span>
@@ -762,9 +885,12 @@
         </div>
         
         <div class="da-skill">
-          <div class="da-skill-head">
+          <div class="da-skill-head da-quick-score-head">
             <button type="button" class="da-roll-button" data-action="daRoll" data-skill="Move" title="Lancer un test"><i class="fa-solid fa-dice-d20"></i> Mouvement</button>
-            <strong class="da-score">6</strong>
+            
+              <input class="da-quick-score" type="range" min="4" max="8" step="1" value="6" data-da-quick-score data-path="system.Skills.Move.max" aria-label="Score de compétence : Mouvement" aria-valuetext="6" title="Modifier le score">
+              <strong class="da-score" data-da-quick-value>6</strong>
+            
           </div>
           <div class="da-skill-body">
             <span class="da-focus">Athlétisme</span>
@@ -772,9 +898,12 @@
         </div>
         
         <div class="da-skill">
-          <div class="da-skill-head">
+          <div class="da-skill-head da-quick-score-head">
             <button type="button" class="da-roll-button" data-action="daRoll" data-skill="Understand" title="Lancer un test"><i class="fa-solid fa-dice-d20"></i> Compréhension</button>
-            <strong class="da-score">4</strong>
+            
+              <input class="da-quick-score" type="range" min="4" max="8" step="1" value="4" data-da-quick-score data-path="system.Skills.Understand.max" aria-label="Score de compétence : Compréhension" aria-valuetext="4" title="Modifier le score">
+              <strong class="da-score" data-da-quick-value>4</strong>
+            
           </div>
           <div class="da-skill-body">
             
@@ -787,41 +916,56 @@
         <div class="da-section-head"><h2>Motivations</h2></div>
         
         <div class="da-drive">
-          <div class="da-skill-head">
+          <div class="da-skill-head da-quick-score-head">
             <button type="button" class="da-roll-button" data-action="daRoll" data-drive="Duty" title="Lancer un test avec cette motivation"><i class="fa-solid fa-dice-d20"></i> Devoir</button>
-            <strong class="da-score">8</strong>
+            
+              <input class="da-quick-score" type="range" min="4" max="8" step="1" value="8" data-da-quick-score data-path="system.Drives.Duty.value" aria-label="Score de motivation : Devoir" aria-valuetext="8" title="Modifier le score">
+              <strong class="da-score" data-da-quick-value>8</strong>
+            
           </div>
           <p>Je protège mon héritier.</p>
         </div>
         
         <div class="da-drive">
-          <div class="da-skill-head">
+          <div class="da-skill-head da-quick-score-head">
             <button type="button" class="da-roll-button" data-action="daRoll" data-drive="Faith" title="Lancer un test avec cette motivation"><i class="fa-solid fa-dice-d20"></i> Foi</button>
-            <strong class="da-score">5</strong>
+            
+              <input class="da-quick-score" type="range" min="4" max="8" step="1" value="5" data-da-quick-score data-path="system.Drives.Faith.value" aria-label="Score de motivation : Foi" aria-valuetext="5" title="Modifier le score">
+              <strong class="da-score" data-da-quick-value>5</strong>
+            
           </div>
           
         </div>
         
         <div class="da-drive">
-          <div class="da-skill-head">
+          <div class="da-skill-head da-quick-score-head">
             <button type="button" class="da-roll-button" data-action="daRoll" data-drive="Justice" title="Lancer un test avec cette motivation"><i class="fa-solid fa-dice-d20"></i> Justice</button>
-            <strong class="da-score">6</strong>
+            
+              <input class="da-quick-score" type="range" min="4" max="8" step="1" value="6" data-da-quick-score data-path="system.Drives.Justice.value" aria-label="Score de motivation : Justice" aria-valuetext="6" title="Modifier le score">
+              <strong class="da-score" data-da-quick-value>6</strong>
+            
           </div>
           
         </div>
         
         <div class="da-drive">
-          <div class="da-skill-head">
+          <div class="da-skill-head da-quick-score-head">
             <button type="button" class="da-roll-button" data-action="daRoll" data-drive="Power" title="Lancer un test avec cette motivation"><i class="fa-solid fa-dice-d20"></i> Pouvoir</button>
-            <strong class="da-score">4</strong>
+            
+              <input class="da-quick-score" type="range" min="4" max="8" step="1" value="4" data-da-quick-score data-path="system.Drives.Power.value" aria-label="Score de motivation : Pouvoir" aria-valuetext="4" title="Modifier le score">
+              <strong class="da-score" data-da-quick-value>4</strong>
+            
           </div>
           
         </div>
         
         <div class="da-drive">
-          <div class="da-skill-head">
+          <div class="da-skill-head da-quick-score-head">
             <button type="button" class="da-roll-button" data-action="daRoll" data-drive="Truth" title="Lancer un test avec cette motivation"><i class="fa-solid fa-dice-d20"></i> Vérité</button>
-            <strong class="da-score">7</strong>
+            
+              <input class="da-quick-score" type="range" min="4" max="8" step="1" value="7" data-da-quick-score data-path="system.Drives.Truth.value" aria-label="Score de motivation : Vérité" aria-valuetext="7" title="Modifier le score">
+              <strong class="da-score" data-da-quick-value>7</strong>
+            
           </div>
           <p>La maîtrise naît des actes.</p>
         </div>
@@ -834,21 +978,21 @@
       <div class="da-section-head"><h2>Talents</h2><button type="button" class="da-button da-outline" data-action="daItemAdd" data-kind="talent"><i class="fa-solid fa-plus"></i> Ajouter</button></div>
       
       <div class="da-item-row">
-        <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22100%22%20height%3D%22100%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23302b25%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2235%22%20r%3D%2216%22%20fill%3D%22%23b9a489%22%2F%3E%3Cpath%20d%3D%22M22%2092%20Q23%2058%2050%2058%20Q77%2058%2078%2092%22%20fill%3D%22%23b9a489%22%2F%3E%3C%2Fsvg%3E" alt="">
+        <img class="da-item-art" src="../assets/refonte/talent-blade.webp" alt="" loading="lazy">
         <div class="da-item-main"><button class="da-item-name" type="button" data-action="daItemOpen" data-id="talent0" title="Ouvrir la fiche">Maître de la lame</button></div>
         
         <button type="button" class="da-icon da-send" data-action="daItemChat" data-id="talent0" title="Partager les informations dans le chat" aria-label="Partager les informations dans le chat"><i class="fa-solid fa-comment-dots"></i></button>
       </div>
       
       <div class="da-item-row">
-        <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22100%22%20height%3D%22100%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23302b25%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2235%22%20r%3D%2216%22%20fill%3D%22%23b9a489%22%2F%3E%3Cpath%20d%3D%22M22%2092%20Q23%2058%2050%2058%20Q77%2058%2078%2092%22%20fill%3D%22%23b9a489%22%2F%3E%3C%2Fsvg%3E" alt="">
+        <img class="da-item-art" src="../assets/refonte/talent-tactics.webp" alt="" loading="lazy">
         <div class="da-item-main"><button class="da-item-name" type="button" data-action="daItemOpen" data-id="talent1" title="Ouvrir la fiche">Méditation de combat</button></div>
         
         <button type="button" class="da-icon da-send" data-action="daItemChat" data-id="talent1" title="Partager les informations dans le chat" aria-label="Partager les informations dans le chat"><i class="fa-solid fa-comment-dots"></i></button>
       </div>
       
       <div class="da-item-row">
-        <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22100%22%20height%3D%22100%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23302b25%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2235%22%20r%3D%2216%22%20fill%3D%22%23b9a489%22%2F%3E%3Cpath%20d%3D%22M22%2092%20Q23%2058%2050%2058%20Q77%2058%2078%2092%22%20fill%3D%22%23b9a489%22%2F%3E%3C%2Fsvg%3E" alt="">
+        <img class="da-item-art" src="../assets/refonte/talent-tactics.webp" alt="" loading="lazy">
         <div class="da-item-main"><button class="da-item-name" type="button" data-action="daItemOpen" data-id="talent2" title="Ouvrir la fiche">Maître de bataille</button></div>
         
         <button type="button" class="da-icon da-send" data-action="daItemChat" data-id="talent2" title="Partager les informations dans le chat" aria-label="Partager les informations dans le chat"><i class="fa-solid fa-comment-dots"></i></button>
@@ -860,14 +1004,14 @@
       <div class="da-section-head"><h2>Atouts / Assets</h2><button type="button" class="da-button da-outline" data-action="daItemAdd" data-kind="asset"><i class="fa-solid fa-plus"></i> Ajouter</button></div>
       
       <div class="da-item-row">
-        <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22100%22%20height%3D%22100%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23302b25%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2235%22%20r%3D%2216%22%20fill%3D%22%23b9a489%22%2F%3E%3Cpath%20d%3D%22M22%2092%20Q23%2058%2050%2058%20Q77%2058%2078%2092%22%20fill%3D%22%23b9a489%22%2F%3E%3C%2Fsvg%3E" alt="">
+        <img class="da-item-art" src="../assets/refonte/asset-knife.webp" alt="" loading="lazy">
         <div class="da-item-main"><button class="da-item-name" type="button" data-action="daItemOpen" data-id="asset0" title="Ouvrir la fiche">Kindjal</button></div>
         <span class="da-quality" title="Qualité">Q 1</span>
         <button type="button" class="da-icon da-send" data-action="daItemChat" data-id="asset0" title="Partager les informations dans le chat" aria-label="Partager les informations dans le chat"><i class="fa-solid fa-comment-dots"></i></button>
       </div>
       
       <div class="da-item-row">
-        <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22100%22%20height%3D%22100%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23302b25%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2235%22%20r%3D%2216%22%20fill%3D%22%23b9a489%22%2F%3E%3Cpath%20d%3D%22M22%2092%20Q23%2058%2050%2058%20Q77%2058%2078%2092%22%20fill%3D%22%23b9a489%22%2F%3E%3C%2Fsvg%3E" alt="">
+        <img class="da-item-art" src="../assets/refonte/asset-shield.webp" alt="" loading="lazy">
         <div class="da-item-main"><button class="da-item-name" type="button" data-action="daItemOpen" data-id="asset1" title="Ouvrir la fiche">Bouclier personnel</button></div>
         <span class="da-quality" title="Qualité">Q 1</span>
         <button type="button" class="da-icon da-send" data-action="daItemChat" data-id="asset1" title="Partager les informations dans le chat" aria-label="Partager les informations dans le chat"><i class="fa-solid fa-comment-dots"></i></button>
@@ -879,14 +1023,14 @@
       <div class="da-section-head"><h2>Traits</h2><button type="button" class="da-button da-outline" data-action="daItemAdd" data-kind="trait"><i class="fa-solid fa-plus"></i> Ajouter</button></div>
       
       <div class="da-item-row">
-        <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22100%22%20height%3D%22100%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23302b25%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2235%22%20r%3D%2216%22%20fill%3D%22%23b9a489%22%2F%3E%3Cpath%20d%3D%22M22%2092%20Q23%2058%2050%2058%20Q77%2058%2078%2092%22%20fill%3D%22%23b9a489%22%2F%3E%3C%2Fsvg%3E" alt="">
+        <img class="da-item-art" src="icons/svg/item-bag.svg" alt="" loading="lazy">
         <div class="da-item-main"><button class="da-item-name" type="button" data-action="daItemOpen" data-id="trait0" title="Ouvrir la fiche">Maître d’armes</button></div>
         
         <button type="button" class="da-icon da-send" data-action="daItemChat" data-id="trait0" title="Partager les informations dans le chat" aria-label="Partager les informations dans le chat"><i class="fa-solid fa-comment-dots"></i></button>
       </div>
       
       <div class="da-item-row">
-        <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22100%22%20height%3D%22100%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23302b25%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2235%22%20r%3D%2216%22%20fill%3D%22%23b9a489%22%2F%3E%3Cpath%20d%3D%22M22%2092%20Q23%2058%2050%2058%20Q77%2058%2078%2092%22%20fill%3D%22%23b9a489%22%2F%3E%3C%2Fsvg%3E" alt="">
+        <img class="da-item-art" src="icons/svg/item-bag.svg" alt="" loading="lazy">
         <div class="da-item-main"><button class="da-item-name" type="button" data-action="daItemOpen" data-id="trait1" title="Ouvrir la fiche">Protecteur</button></div>
         
         <button type="button" class="da-icon da-send" data-action="daItemChat" data-id="trait1" title="Partager les informations dans le chat" aria-label="Partager les informations dans le chat"><i class="fa-solid fa-comment-dots"></i></button>
@@ -913,7 +1057,7 @@
       <h1>Capitaine de la garde</h1>
       <p>Officier · Maison Al-Rashan</p>
     </div>
-    <div class="da-npc-designation"><span class="da-npc-private"><i class="fa-solid fa-lock" aria-hidden="true"></i> Réservé au MJ</span><label>Catégorie<select data-npc-field="category" aria-label="Catégorie du PNJ"><option value="" >Non classé</option><option value="minor" selected>Mineur</option><option value="notable" >Notable</option><option value="major" >Majeur</option></select></label></div>
+    <div class="da-npc-designation"><span class="da-npc-private"><i class="fa-solid fa-lock" aria-hidden="true"></i> Réservé au MJ</span></div>
     
     <button type="button" class="da-button da-outline" data-action="daEdit"><i class="fa-solid fa-pen"></i> Modifier</button>
   </header>
@@ -927,9 +1071,12 @@
         <div class="da-section-head"><h2>Compétences</h2></div>
         
         <div class="da-skill">
-          <div class="da-skill-head">
+          <div class="da-skill-head da-quick-score-head">
             <button type="button" class="da-roll-button" data-action="daRoll" data-skill="Battle" title="Lancer un test"><i class="fa-solid fa-dice-d20"></i> Combat</button>
-            <strong class="da-score">8</strong>
+            
+              <input class="da-quick-score" type="range" min="4" max="8" step="1" value="8" data-da-quick-score data-path="system.Skills.Battle.max" aria-label="Score de compétence : Combat" aria-valuetext="8" title="Modifier le score">
+              <strong class="da-score" data-da-quick-value>8</strong>
+            
           </div>
           <div class="da-skill-body">
             <span class="da-focus">Lames · Duels</span>
@@ -937,9 +1084,12 @@
         </div>
         
         <div class="da-skill">
-          <div class="da-skill-head">
+          <div class="da-skill-head da-quick-score-head">
             <button type="button" class="da-roll-button" data-action="daRoll" data-skill="Communicate" title="Lancer un test"><i class="fa-solid fa-dice-d20"></i> Communication</button>
-            <strong class="da-score">4</strong>
+            
+              <input class="da-quick-score" type="range" min="4" max="8" step="1" value="4" data-da-quick-score data-path="system.Skills.Communicate.max" aria-label="Score de compétence : Communication" aria-valuetext="4" title="Modifier le score">
+              <strong class="da-score" data-da-quick-value>4</strong>
+            
           </div>
           <div class="da-skill-body">
             
@@ -947,9 +1097,12 @@
         </div>
         
         <div class="da-skill">
-          <div class="da-skill-head">
+          <div class="da-skill-head da-quick-score-head">
             <button type="button" class="da-roll-button" data-action="daRoll" data-skill="Discipline" title="Lancer un test"><i class="fa-solid fa-dice-d20"></i> Discipline</button>
-            <strong class="da-score">6</strong>
+            
+              <input class="da-quick-score" type="range" min="4" max="8" step="1" value="6" data-da-quick-score data-path="system.Skills.Discipline.max" aria-label="Score de compétence : Discipline" aria-valuetext="6" title="Modifier le score">
+              <strong class="da-score" data-da-quick-value>6</strong>
+            
           </div>
           <div class="da-skill-body">
             <span class="da-focus">Vigilance</span>
@@ -957,9 +1110,12 @@
         </div>
         
         <div class="da-skill">
-          <div class="da-skill-head">
+          <div class="da-skill-head da-quick-score-head">
             <button type="button" class="da-roll-button" data-action="daRoll" data-skill="Move" title="Lancer un test"><i class="fa-solid fa-dice-d20"></i> Mouvement</button>
-            <strong class="da-score">6</strong>
+            
+              <input class="da-quick-score" type="range" min="4" max="8" step="1" value="6" data-da-quick-score data-path="system.Skills.Move.max" aria-label="Score de compétence : Mouvement" aria-valuetext="6" title="Modifier le score">
+              <strong class="da-score" data-da-quick-value>6</strong>
+            
           </div>
           <div class="da-skill-body">
             <span class="da-focus">Athlétisme</span>
@@ -967,9 +1123,12 @@
         </div>
         
         <div class="da-skill">
-          <div class="da-skill-head">
+          <div class="da-skill-head da-quick-score-head">
             <button type="button" class="da-roll-button" data-action="daRoll" data-skill="Understand" title="Lancer un test"><i class="fa-solid fa-dice-d20"></i> Compréhension</button>
-            <strong class="da-score">4</strong>
+            
+              <input class="da-quick-score" type="range" min="4" max="8" step="1" value="4" data-da-quick-score data-path="system.Skills.Understand.max" aria-label="Score de compétence : Compréhension" aria-valuetext="4" title="Modifier le score">
+              <strong class="da-score" data-da-quick-value>4</strong>
+            
           </div>
           <div class="da-skill-body">
             
@@ -981,8 +1140,7 @@
         
         <div class="da-section-head"><h2>Principe général</h2></div>
         <div class="da-minor-principle">
-          <span>Valeur commune à tous les tests</span>
-          <input type="number" min="4" max="8" step="1" value="6" data-npc-field="principle" aria-label="Valeur du principe général">
+          <div class="da-quick-score-head da-principle-score"><span>Valeur commune à tous les tests</span><input class="da-quick-score" type="range" min="4" max="8" step="1" value="6" data-da-quick-score data-npc-field="principle" aria-label="Valeur du principe général" aria-valuetext="6"><strong class="da-score" data-da-quick-value>6</strong></div>
         </div>
         
       </section>
@@ -992,14 +1150,14 @@
       <div class="da-section-head"><h2>Atouts / Assets</h2><button type="button" class="da-button da-outline" data-action="daItemAdd" data-kind="asset"><i class="fa-solid fa-plus"></i> Ajouter</button></div>
       
       <div class="da-item-row">
-        <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22100%22%20height%3D%22100%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23302b25%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2235%22%20r%3D%2216%22%20fill%3D%22%23b9a489%22%2F%3E%3Cpath%20d%3D%22M22%2092%20Q23%2058%2050%2058%20Q77%2058%2078%2092%22%20fill%3D%22%23b9a489%22%2F%3E%3C%2Fsvg%3E" alt="">
+        <img class="da-item-art" src="../assets/refonte/asset-knife.webp" alt="" loading="lazy">
         <div class="da-item-main"><button class="da-item-name" type="button" data-action="daItemOpen" data-id="asset0" title="Ouvrir la fiche">Kindjal</button></div>
         <span class="da-quality" title="Qualité">Q 1</span>
         <button type="button" class="da-icon da-send" data-action="daItemChat" data-id="asset0" title="Partager les informations dans le chat" aria-label="Partager les informations dans le chat"><i class="fa-solid fa-comment-dots"></i></button>
       </div>
       
       <div class="da-item-row">
-        <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22100%22%20height%3D%22100%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23302b25%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2235%22%20r%3D%2216%22%20fill%3D%22%23b9a489%22%2F%3E%3Cpath%20d%3D%22M22%2092%20Q23%2058%2050%2058%20Q77%2058%2078%2092%22%20fill%3D%22%23b9a489%22%2F%3E%3C%2Fsvg%3E" alt="">
+        <img class="da-item-art" src="../assets/refonte/asset-shield.webp" alt="" loading="lazy">
         <div class="da-item-main"><button class="da-item-name" type="button" data-action="daItemOpen" data-id="asset1" title="Ouvrir la fiche">Bouclier personnel</button></div>
         <span class="da-quality" title="Qualité">Q 1</span>
         <button type="button" class="da-icon da-send" data-action="daItemChat" data-id="asset1" title="Partager les informations dans le chat" aria-label="Partager les informations dans le chat"><i class="fa-solid fa-comment-dots"></i></button>
@@ -1011,14 +1169,14 @@
       <div class="da-section-head"><h2>Traits</h2><button type="button" class="da-button da-outline" data-action="daItemAdd" data-kind="trait"><i class="fa-solid fa-plus"></i> Ajouter</button></div>
       
       <div class="da-item-row">
-        <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22100%22%20height%3D%22100%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23302b25%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2235%22%20r%3D%2216%22%20fill%3D%22%23b9a489%22%2F%3E%3Cpath%20d%3D%22M22%2092%20Q23%2058%2050%2058%20Q77%2058%2078%2092%22%20fill%3D%22%23b9a489%22%2F%3E%3C%2Fsvg%3E" alt="">
+        <img class="da-item-art" src="icons/svg/item-bag.svg" alt="" loading="lazy">
         <div class="da-item-main"><button class="da-item-name" type="button" data-action="daItemOpen" data-id="trait0" title="Ouvrir la fiche">Maître d’armes</button></div>
         
         <button type="button" class="da-icon da-send" data-action="daItemChat" data-id="trait0" title="Partager les informations dans le chat" aria-label="Partager les informations dans le chat"><i class="fa-solid fa-comment-dots"></i></button>
       </div>
       
       <div class="da-item-row">
-        <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22100%22%20height%3D%22100%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23302b25%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2235%22%20r%3D%2216%22%20fill%3D%22%23b9a489%22%2F%3E%3Cpath%20d%3D%22M22%2092%20Q23%2058%2050%2058%20Q77%2058%2078%2092%22%20fill%3D%22%23b9a489%22%2F%3E%3C%2Fsvg%3E" alt="">
+        <img class="da-item-art" src="icons/svg/item-bag.svg" alt="" loading="lazy">
         <div class="da-item-main"><button class="da-item-name" type="button" data-action="daItemOpen" data-id="trait1" title="Ouvrir la fiche">Protecteur</button></div>
         
         <button type="button" class="da-icon da-send" data-action="daItemChat" data-id="trait1" title="Partager les informations dans le chat" aria-label="Partager les informations dans le chat"><i class="fa-solid fa-comment-dots"></i></button>
@@ -1037,6 +1195,7 @@
   
 </div>
 </div></div><div class="dune-atelier da-window preview-window" data-screen="4" hidden><div class="preview-chrome">Atelier Dune · Maison</div><div class="window-content"><div class="da-sheet da-house"><div class="da-house-folio">
+  <div class="da-archives-title">Archives du Landsraad</div>
   <header class="da-header da-house-header">
     <div class="da-portrait da-house-crest"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cpath%20d%3D%22M14%2010H86V67L50%2090%2014%2067Z%22%20fill%3D%22%23d2b988%22%20stroke%3D%22%23825622%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20d%3D%22M25%2045%20Q50%2018%2075%2045%20Q50%2072%2025%2045Z%22%20fill%3D%22none%22%20stroke%3D%22%23825622%22%20stroke-width%3D%224%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2245%22%20r%3D%229%22%20fill%3D%22%23825622%22%2F%3E%3C%2Fsvg%3E" alt="Maison Al-Rashan"></div>
     <div class="da-identity">
@@ -1059,16 +1218,19 @@
         
           <div><small>Monde d’origine</small><p>À définir</p></div>
           <div><small>Type de Maison</small><p>Maison mineure</p></div>
+          <div class="da-house-wide"><small>Devise</small><p>Intellegere ut regnemus</p></div>
           <div class="da-house-wide"><small>Traits</small><p>Stratégie, discipline, pragmatisme</p></div>
         
       </div>
+      <div class="da-house-world-art" aria-hidden="true"></div>
     </section>
     <div class="da-columns da-house-domains">
       <section class="da-panel">
         <div class="da-section-head"><h2>Domaines principaux</h2><button type="button" class="da-button da-outline" data-action="daHouseDomainAdd" data-primary="true"><i class="fa-solid fa-plus"></i> Ajouter</button></div>
         
           <div class="da-house-domain">
-            <div class="da-house-row-head"><strong>Militaire · Formation</strong><button type="button" class="da-icon" data-action="daHouseDomainEdit" data-id="a" title="Modifier"><i class="fa-solid fa-pen"></i></button></div>
+            <div class="da-domain-art da-domain-art-industry" aria-hidden="true"></div>
+            <div class="da-house-row-head"><strong>Industrie · Fabrication</strong><button type="button" class="da-icon" data-action="daHouseDomainEdit" data-id="a" title="Modifier"><i class="fa-solid fa-pen"></i></button></div>
             <p>Protection de la Maison</p>
           </div>
         
@@ -1077,79 +1239,184 @@
         <div class="da-section-head"><h2>Domaines secondaires</h2><button type="button" class="da-button da-outline" data-action="daHouseDomainAdd" data-primary="false"><i class="fa-solid fa-plus"></i> Ajouter</button></div>
         
           <div class="da-house-domain">
-            <div class="da-house-row-head"><strong>Politique · Influence</strong><button type="button" class="da-icon" data-action="daHouseDomainEdit" data-id="b" title="Modifier"><i class="fa-solid fa-pen"></i></button></div>
+            <div class="da-domain-art da-domain-art-commerce" aria-hidden="true"></div>
+            <div class="da-house-row-head"><strong>Commerce · Influence</strong><button type="button" class="da-icon" data-action="daHouseDomainEdit" data-id="b" title="Modifier"><i class="fa-solid fa-pen"></i></button></div>
             
           </div>
         
       </section>
     </div>
     <section class="da-panel da-house-roles-panel">
-      <div class="da-section-head"><h2>Rôles de la Maison</h2><span>2 attribué(s)</span></div>
+      <div class="da-section-head"><h2>Rôles de la Maison</h2><span>3 attribué(s)</span></div>
       <div class="da-house-roles">
         
           <div class="da-house-role">
-            <label>Seigneur</label>
-            <strong>Seigneur Al-Rashan</strong>
+            
+              <span class="da-role-portrait da-role-npc" aria-hidden="true"></span>
+            
+            <div class="da-role-info">
+              <span class="da-role-label">Seigneur</span>
+              
+                <strong>Idris al-Rashan</strong>
+              
+              
+            </div>
           </div>
         
           <div class="da-house-role">
-            <label>Héritier</label>
-            <strong><span class="da-unassigned">Non attribué</span></strong>
+            
+              <span class="da-role-portrait da-role-vacant" aria-hidden="true"></span>
+            
+            <div class="da-role-info">
+              <span class="da-role-label">Consort</span>
+              
+                <strong><span class="da-unassigned">Non attribué</span></strong>
+              
+              
+            </div>
           </div>
         
           <div class="da-house-role">
-            <label>Maître d’armes</label>
-            <strong>Finn’Ghi al-Rashan</strong>
+            
+              <span class="da-role-portrait da-role-vacant" aria-hidden="true"></span>
+            
+            <div class="da-role-info">
+              <span class="da-role-label">Héritier</span>
+              
+                <strong><span class="da-unassigned">Non attribué</span></strong>
+              
+              
+            </div>
           </div>
         
           <div class="da-house-role">
-            <label>Mentat</label>
-            <strong><span class="da-unassigned">Non attribué</span></strong>
+            
+              <span class="da-role-portrait da-role-npc" aria-hidden="true"></span>
+            
+            <div class="da-role-info">
+              <span class="da-role-label">Conseiller</span>
+              
+                <strong>Personnage non joueur</strong>
+              
+              
+            </div>
           </div>
         
           <div class="da-house-role">
-            <label>Consort</label>
-            <strong><span class="da-unassigned">Non attribué</span></strong>
+            
+              <span class="da-role-portrait da-role-vacant" aria-hidden="true"></span>
+            
+            <div class="da-role-info">
+              <span class="da-role-label">Premier médecin</span>
+              
+                <strong><span class="da-unassigned">Non attribué</span></strong>
+              
+              
+            </div>
           </div>
         
           <div class="da-house-role">
-            <label>Chambellan</label>
-            <strong><span class="da-unassigned">Non attribué</span></strong>
+            
+              <span class="da-role-portrait da-role-vacant" aria-hidden="true"></span>
+            
+            <div class="da-role-info">
+              <span class="da-role-label">Chambellan</span>
+              
+                <strong><span class="da-unassigned">Non attribué</span></strong>
+              
+              
+            </div>
           </div>
         
           <div class="da-house-role">
-            <label>Conseiller</label>
-            <strong><span class="da-unassigned">Non attribué</span></strong>
+            
+              <span class="da-role-portrait da-role-vacant" aria-hidden="true"></span>
+            
+            <div class="da-role-info">
+              <span class="da-role-label">Émissaire</span>
+              
+                <strong><span class="da-unassigned">Non attribué</span></strong>
+              
+              
+            </div>
           </div>
         
           <div class="da-house-role">
-            <label>Émissaire</label>
-            <strong><span class="da-unassigned">Non attribué</span></strong>
+            
+              <span class="da-role-portrait da-role-vacant" aria-hidden="true"></span>
+            
+            <div class="da-role-info">
+              <span class="da-role-label">Connétable</span>
+              
+                <strong><span class="da-unassigned">Non attribué</span></strong>
+              
+              
+            </div>
           </div>
         
           <div class="da-house-role">
-            <label>Premier médecin</label>
-            <strong><span class="da-unassigned">Non attribué</span></strong>
+            
+              <span class="da-role-portrait da-role-vacant" aria-hidden="true"></span>
+            
+            <div class="da-role-info">
+              <span class="da-role-label">Érudit</span>
+              
+                <strong><span class="da-unassigned">Non attribué</span></strong>
+              
+              
+            </div>
           </div>
         
           <div class="da-house-role">
-            <label>Connétable</label>
-            <strong><span class="da-unassigned">Non attribué</span></strong>
+            
+              <span class="da-role-portrait da-role-vacant" aria-hidden="true"></span>
+            
+            <div class="da-role-info">
+              <span class="da-role-label">Maître-espion</span>
+              
+                <strong><span class="da-unassigned">Non attribué</span></strong>
+              
+              
+            </div>
           </div>
         
           <div class="da-house-role">
-            <label>Maître-espion</label>
-            <strong><span class="da-unassigned">Non attribué</span></strong>
+            
+              <button type="button" class="da-role-portrait" data-action="daHouseRoleOpen" data-house-role="Swordmaster" title="Ouvrir la fiche de Finn’Ghi al-Rashan" aria-label="Ouvrir la fiche de Finn’Ghi al-Rashan"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22100%22%20height%3D%22100%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23302b25%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2235%22%20r%3D%2216%22%20fill%3D%22%23b9a489%22%2F%3E%3Cpath%20d%3D%22M22%2092%20Q23%2058%2050%2058%20Q77%2058%2078%2092%22%20fill%3D%22%23b9a489%22%2F%3E%3C%2Fsvg%3E" alt=""></button>
+            
+            <div class="da-role-info">
+              <span class="da-role-label">Maître d’armes</span>
+              
+                <strong>Finn’Ghi al-Rashan</strong>
+              
+              
+            </div>
           </div>
         
           <div class="da-house-role">
-            <label>Trésorier</label>
-            <strong><span class="da-unassigned">Non attribué</span></strong>
+            
+              <span class="da-role-portrait da-role-vacant" aria-hidden="true"></span>
+            
+            <div class="da-role-info">
+              <span class="da-role-label">Argentier</span>
+              
+                <strong><span class="da-unassigned">Non attribué</span></strong>
+              
+              
+            </div>
           </div>
         
           <div class="da-house-role">
-            <label>Maître de guerre</label>
-            <strong><span class="da-unassigned">Non attribué</span></strong>
+            
+              <span class="da-role-portrait da-role-vacant" aria-hidden="true"></span>
+            
+            <div class="da-role-info">
+              <span class="da-role-label">Maître de guerre</span>
+              
+                <strong><span class="da-unassigned">Non attribué</span></strong>
+              
+              
+            </div>
           </div>
         
       </div>
@@ -1171,6 +1438,7 @@
 </div>
 </div>
 </div></div><div class="dune-atelier da-window preview-window" data-screen="5" hidden><div class="preview-chrome">Atelier Dune · Maison — RP</div><div class="window-content"><div class="da-sheet da-house"><div class="da-house-folio">
+  <div class="da-archives-title">Archives du Landsraad</div>
   <header class="da-header da-house-header">
     <div class="da-portrait da-house-crest"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cpath%20d%3D%22M14%2010H86V67L50%2090%2014%2067Z%22%20fill%3D%22%23d2b988%22%20stroke%3D%22%23825622%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20d%3D%22M25%2045%20Q50%2018%2075%2045%20Q50%2072%2025%2045Z%22%20fill%3D%22none%22%20stroke%3D%22%23825622%22%20stroke-width%3D%224%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2245%22%20r%3D%229%22%20fill%3D%22%23825622%22%2F%3E%3C%2Fsvg%3E" alt="Maison Al-Rashan"></div>
     <div class="da-identity">
@@ -1190,6 +1458,288 @@
     <section class="da-panel">
       <div class="da-section-head"><h2>Histoire & détails de la Maison</h2><button type="button" class="da-button da-outline" data-action="daHouseBiography"><i class="fa-solid fa-pen"></i> Modifier</button></div>
       <div class="da-biography">Les origines de la Maison.</div>
+    </section>
+  </main>
+  
+</div>
+</div>
+</div></div><div class="dune-atelier da-window preview-window" data-screen="6" hidden><div class="preview-chrome">Atelier Dune · Maison — Modification</div><div class="window-content"><div class="da-sheet da-house"><div class="da-house-folio">
+  <div class="da-archives-title">Archives du Landsraad</div>
+  <header class="da-header da-house-header">
+    <button class="da-portrait da-house-crest" type="button" data-action="daHouseCrest" title="Armoiries"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cpath%20d%3D%22M14%2010H86V67L50%2090%2014%2067Z%22%20fill%3D%22%23d2b988%22%20stroke%3D%22%23825622%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20d%3D%22M25%2045%20Q50%2018%2075%2045%20Q50%2072%2025%2045Z%22%20fill%3D%22none%22%20stroke%3D%22%23825622%22%20stroke-width%3D%224%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2245%22%20r%3D%229%22%20fill%3D%22%23825622%22%2F%3E%3C%2Fsvg%3E" alt="Maison Al-Rashan"></button>
+    <div class="da-identity">
+      <div class="da-identity-kicker">Maison impériale</div>
+      <input class="da-name-input" type="text" data-path="name" value="Maison Al-Rashan">
+        <p>Maison mineure · À définir</p>
+        <div class="da-house-motto">Intellegere ut regnemus</div>
+    </div>
+    <button type="button" class="da-button da-outline" data-action="daHouseEdit"><i class="fa-solid fa-pen"></i> Terminer</button>
+  </header>
+  <nav class="da-nav" aria-label="Onglets de la Maison">
+    <span role="button" tabindex="0" data-action="daHouseTab" data-da-tab="main" class="da-nav-tab active" aria-pressed="true"><i class="fa-solid fa-house-chimney"></i> Maison</span>
+    <span role="button" tabindex="0" data-action="daHouseTab" data-da-tab="rp" class="da-nav-tab " aria-pressed="false"><i class="fa-solid fa-book-open"></i> Histoire & RP</span>
+  </nav>
+  
+  <main class="da-main da-house-main">
+    <section class="da-panel da-house-facts-panel">
+      <div class="da-section-head"><h2>Identité</h2></div>
+      <div class="da-house-identity">
+        
+          <label>Monde d’origine<input type="text" data-path="system.homeworld" value="À définir"></label>
+          <label>Type de Maison<input type="text" data-path="system.house_type" value="Maison mineure"></label>
+          <label class="da-house-wide">Devise<input type="text" data-path="system.motto" value="Intellegere ut regnemus"></label>
+          <label class="da-house-wide">Traits<textarea rows="2" data-path="system.traits">Stratégie, discipline, pragmatisme</textarea></label>
+        
+      </div>
+      <div class="da-house-world-art" aria-hidden="true"></div>
+    </section>
+    <div class="da-columns da-house-domains">
+      <section class="da-panel">
+        <div class="da-section-head"><h2>Domaines principaux</h2><button type="button" class="da-button da-outline" data-action="daHouseDomainAdd" data-primary="true"><i class="fa-solid fa-plus"></i> Ajouter</button></div>
+        
+          <div class="da-house-domain">
+            <div class="da-domain-art da-domain-art-industry" aria-hidden="true"></div>
+            <div class="da-house-row-head"><strong>Industrie · Fabrication</strong><button type="button" class="da-icon" data-action="daHouseDomainEdit" data-id="a" title="Modifier"><i class="fa-solid fa-pen"></i></button><button type="button" class="da-icon da-danger" data-action="daHouseRemove" data-id="a" title="Supprimer"><i class="fa-solid fa-trash"></i></button></div>
+            <p>Protection de la Maison</p>
+          </div>
+        
+      </section>
+      <section class="da-panel">
+        <div class="da-section-head"><h2>Domaines secondaires</h2><button type="button" class="da-button da-outline" data-action="daHouseDomainAdd" data-primary="false"><i class="fa-solid fa-plus"></i> Ajouter</button></div>
+        
+          <div class="da-house-domain">
+            <div class="da-domain-art da-domain-art-commerce" aria-hidden="true"></div>
+            <div class="da-house-row-head"><strong>Commerce · Influence</strong><button type="button" class="da-icon" data-action="daHouseDomainEdit" data-id="b" title="Modifier"><i class="fa-solid fa-pen"></i></button><button type="button" class="da-icon da-danger" data-action="daHouseRemove" data-id="b" title="Supprimer"><i class="fa-solid fa-trash"></i></button></div>
+            
+          </div>
+        
+      </section>
+    </div>
+    <section class="da-panel da-house-roles-panel">
+      <div class="da-section-head"><h2>Rôles de la Maison</h2><span>3 attribué(s)</span></div>
+      <div class="da-house-roles">
+        
+          <div class="da-house-role">
+            
+              <span class="da-role-portrait da-role-npc" aria-hidden="true"></span>
+            
+            <div class="da-role-info">
+              <span class="da-role-label">Seigneur</span>
+              
+                <select data-house-role="Ruler" data-house-role-field="choice" aria-label="Personnage affecté : Seigneur">
+                  <option value="vacant" >Non attribué</option><option value="npc" selected>Personnage non joueur</option><option value="pc:finn" >Finn’Ghi al-Rashan</option>
+                </select>
+                <input type="text" data-house-role="Ruler" data-house-role-field="name" value="Idris al-Rashan" placeholder="Nom du PNJ (facultatif)" aria-label="Nom du PNJ : Seigneur">
+              
+              
+            </div>
+          </div>
+        
+          <div class="da-house-role">
+            
+              <span class="da-role-portrait da-role-vacant" aria-hidden="true"></span>
+            
+            <div class="da-role-info">
+              <span class="da-role-label">Consort</span>
+              
+                <select data-house-role="Consort" data-house-role-field="choice" aria-label="Personnage affecté : Consort">
+                  <option value="vacant" selected>Non attribué</option><option value="npc" >Personnage non joueur</option><option value="pc:finn" >Finn’Ghi al-Rashan</option>
+                </select>
+                
+              
+              
+            </div>
+          </div>
+        
+          <div class="da-house-role">
+            
+              <span class="da-role-portrait da-role-vacant" aria-hidden="true"></span>
+            
+            <div class="da-role-info">
+              <span class="da-role-label">Héritier</span>
+              
+                <select data-house-role="Heir" data-house-role-field="choice" aria-label="Personnage affecté : Héritier">
+                  <option value="vacant" selected>Non attribué</option><option value="npc" >Personnage non joueur</option><option value="pc:finn" >Finn’Ghi al-Rashan</option>
+                </select>
+                
+              
+              
+            </div>
+          </div>
+        
+          <div class="da-house-role">
+            
+              <span class="da-role-portrait da-role-npc" aria-hidden="true"></span>
+            
+            <div class="da-role-info">
+              <span class="da-role-label">Conseiller</span>
+              
+                <select data-house-role="Advisor" data-house-role-field="choice" aria-label="Personnage affecté : Conseiller">
+                  <option value="vacant" >Non attribué</option><option value="npc" selected>Personnage non joueur</option><option value="pc:finn" >Finn’Ghi al-Rashan</option>
+                </select>
+                <input type="text" data-house-role="Advisor" data-house-role-field="name" value="" placeholder="Nom du PNJ (facultatif)" aria-label="Nom du PNJ : Conseiller">
+              
+              
+            </div>
+          </div>
+        
+          <div class="da-house-role">
+            
+              <span class="da-role-portrait da-role-vacant" aria-hidden="true"></span>
+            
+            <div class="da-role-info">
+              <span class="da-role-label">Premier médecin</span>
+              
+                <select data-house-role="Chief Physician" data-house-role-field="choice" aria-label="Personnage affecté : Premier médecin">
+                  <option value="vacant" selected>Non attribué</option><option value="npc" >Personnage non joueur</option><option value="pc:finn" >Finn’Ghi al-Rashan</option>
+                </select>
+                
+              
+              
+            </div>
+          </div>
+        
+          <div class="da-house-role">
+            
+              <span class="da-role-portrait da-role-vacant" aria-hidden="true"></span>
+            
+            <div class="da-role-info">
+              <span class="da-role-label">Chambellan</span>
+              
+                <select data-house-role="Councillor" data-house-role-field="choice" aria-label="Personnage affecté : Chambellan">
+                  <option value="vacant" selected>Non attribué</option><option value="npc" >Personnage non joueur</option><option value="pc:finn" >Finn’Ghi al-Rashan</option>
+                </select>
+                
+              
+              
+            </div>
+          </div>
+        
+          <div class="da-house-role">
+            
+              <span class="da-role-portrait da-role-vacant" aria-hidden="true"></span>
+            
+            <div class="da-role-info">
+              <span class="da-role-label">Émissaire</span>
+              
+                <select data-house-role="Envoy" data-house-role-field="choice" aria-label="Personnage affecté : Émissaire">
+                  <option value="vacant" selected>Non attribué</option><option value="npc" >Personnage non joueur</option><option value="pc:finn" >Finn’Ghi al-Rashan</option>
+                </select>
+                
+              
+              
+            </div>
+          </div>
+        
+          <div class="da-house-role">
+            
+              <span class="da-role-portrait da-role-vacant" aria-hidden="true"></span>
+            
+            <div class="da-role-info">
+              <span class="da-role-label">Connétable</span>
+              
+                <select data-house-role="Marshall" data-house-role-field="choice" aria-label="Personnage affecté : Connétable">
+                  <option value="vacant" selected>Non attribué</option><option value="npc" >Personnage non joueur</option><option value="pc:finn" >Finn’Ghi al-Rashan</option>
+                </select>
+                
+              
+              
+            </div>
+          </div>
+        
+          <div class="da-house-role">
+            
+              <span class="da-role-portrait da-role-vacant" aria-hidden="true"></span>
+            
+            <div class="da-role-info">
+              <span class="da-role-label">Érudit</span>
+              
+                <select data-house-role="Scholar" data-house-role-field="choice" aria-label="Personnage affecté : Érudit">
+                  <option value="vacant" selected>Non attribué</option><option value="npc" >Personnage non joueur</option><option value="pc:finn" >Finn’Ghi al-Rashan</option>
+                </select>
+                
+              
+              
+            </div>
+          </div>
+        
+          <div class="da-house-role">
+            
+              <span class="da-role-portrait da-role-vacant" aria-hidden="true"></span>
+            
+            <div class="da-role-info">
+              <span class="da-role-label">Maître-espion</span>
+              
+                <select data-house-role="Spymaster" data-house-role-field="choice" aria-label="Personnage affecté : Maître-espion">
+                  <option value="vacant" selected>Non attribué</option><option value="npc" >Personnage non joueur</option><option value="pc:finn" >Finn’Ghi al-Rashan</option>
+                </select>
+                
+              
+              
+            </div>
+          </div>
+        
+          <div class="da-house-role">
+            
+              <button type="button" class="da-role-portrait" data-action="daHouseRoleOpen" data-house-role="Swordmaster" title="Ouvrir la fiche de Finn’Ghi al-Rashan" aria-label="Ouvrir la fiche de Finn’Ghi al-Rashan"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22100%22%20height%3D%22100%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23302b25%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2235%22%20r%3D%2216%22%20fill%3D%22%23b9a489%22%2F%3E%3Cpath%20d%3D%22M22%2092%20Q23%2058%2050%2058%20Q77%2058%2078%2092%22%20fill%3D%22%23b9a489%22%2F%3E%3C%2Fsvg%3E" alt=""></button>
+            
+            <div class="da-role-info">
+              <span class="da-role-label">Maître d’armes</span>
+              
+                <select data-house-role="Swordmaster" data-house-role-field="choice" aria-label="Personnage affecté : Maître d’armes">
+                  <option value="vacant" >Non attribué</option><option value="npc" >Personnage non joueur</option><option value="pc:finn" selected>Finn’Ghi al-Rashan</option>
+                </select>
+                
+              
+              
+            </div>
+          </div>
+        
+          <div class="da-house-role">
+            
+              <span class="da-role-portrait da-role-vacant" aria-hidden="true"></span>
+            
+            <div class="da-role-info">
+              <span class="da-role-label">Argentier</span>
+              
+                <select data-house-role="Treasurer" data-house-role-field="choice" aria-label="Personnage affecté : Argentier">
+                  <option value="vacant" selected>Non attribué</option><option value="npc" >Personnage non joueur</option><option value="pc:finn" >Finn’Ghi al-Rashan</option>
+                </select>
+                
+              
+              
+            </div>
+          </div>
+        
+          <div class="da-house-role">
+            
+              <span class="da-role-portrait da-role-vacant" aria-hidden="true"></span>
+            
+            <div class="da-role-info">
+              <span class="da-role-label">Maître de guerre</span>
+              
+                <select data-house-role="Warmaster" data-house-role-field="choice" aria-label="Personnage affecté : Maître de guerre">
+                  <option value="vacant" selected>Non attribué</option><option value="npc" >Personnage non joueur</option><option value="pc:finn" >Finn’Ghi al-Rashan</option>
+                </select>
+                
+              
+              
+            </div>
+          </div>
+        
+      </div>
+    </section>
+    <section class="da-panel da-house-enemies-panel">
+      <div class="da-section-head"><h2>Ennemis</h2><button type="button" class="da-button da-outline" data-action="daHouseEnemyAdd"><i class="fa-solid fa-plus"></i> Ajouter</button></div>
+      
+        <div class="da-house-enemy">
+          <div class="da-house-row-head"><strong>Maison rivale</strong><span class="da-house-enemy-type">Maison</span><span class="da-house-hatred" title="Haine">Haine 2</span>
+            <button type="button" class="da-icon" data-action="daHouseEnemyEdit" data-id="e" title="Modifier"><i class="fa-solid fa-pen"></i></button><button type="button" class="da-icon da-danger" data-action="daHouseRemove" data-id="e" title="Supprimer"><i class="fa-solid fa-trash"></i></button>
+          </div>
+          <p><b>Raison :</b> Rivalité politique</p>
+          
+        </div>
+      
     </section>
   </main>
   

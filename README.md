@@ -3,6 +3,24 @@
 Module indépendant, non officiel, pour **Foundry VTT v14** et le système **Dune: Adventures in the Imperium 14.0.1**.
 Il ne remplace ni ne modifie les fichiers du système Dune et ne fournit aucun contenu de livre, aucun compendium ou visuel propriétaire.
 
+## Branche expérimentale — refonte des feuilles (0.8.0)
+
+Cette branche `refonte-feuilles` est indépendante de `main` (0.7.2 à sa création). Pour tester dans Foundry v14, sauvegarder le monde puis installer le manifeste de cette branche :
+
+```
+https://raw.githubusercontent.com/Thingy67/DuneNexus/refonte-feuilles/module.json
+```
+
+Le module conserve son identifiant `dune-atelier`. Ne pas installer les deux variantes simultanément. Pour revenir à la version stable, fermer le monde et réinstaller manuellement le manifeste de `main` si Foundry refuse une mise à jour vers une version inférieure. Les noms natifs des rôles et les données de jeu restent utilisables par l'ancienne version, mais celle-ci n'affiche pas les liens PJ et leurs portraits. Faire une sauvegarde du monde avant tout changement de version.
+
+- PJ : Soleil d’Arrakis, bannière et textures illustrées, onglets Jeu/RP préservés.
+- PNJ : ambiance cuivre et rouge, curseurs uniquement MJ, catégorie de règles en mode Modifier, notes privées.
+- Maison : Archives du Landsraad, armoiries existantes, portraits des PJ et illustration des domaines. En mode Modifier, chaque rôle propose Non attribué / Personnage non joueur (nom facultatif) / PJ accessible. Les liens reposent sur l'identifiant d'acteur ; le nom natif est maintenu comme repli. Les noms historiques sont conservés sans écriture au rendu. Un PJ unique portant le même nom peut être résolu à l'affichage ; un nom ambigu reste un PNJ libre. Une modification native après retour à la branche stable a priorité sur un ancien lien.
+- Talents et atouts : illustration existante prioritaire ; en l'absence de véritable image, une vignette thématique est sélectionnée parmi les illustrations IA locales (nom et mots-clés). Ces vignettes sont mutualisées, pas des illustrations uniques de tout le compendium.
+- Le manifeste, le ZIP d'installation et les éléments graphiques de cette branche sont autonomes ; aucune évolution de DuneArchives. Le workflow de publication stable reste sur `main`. Avant une éventuelle fusion, adapter les URL du manifeste à `main` et republier.
+
+Les mises en page sont illustratives : les contenus affichés proviennent des véritables documents et ne sont jamais intégrés aux images. Les tests Node simulant Foundry sont disponibles ; vérification visuelle et multijoueur à effectuer dans un monde de test réel.
+
 ## Projet personnel et maintenance
 
 **Ce module a été créé pour mon usage personnel**, dans le cadre de mes propres parties de jeu de rôle. Il ne s'agit pas d'un projet communautaire ni d'un module bénéficiant d'un support officiel.

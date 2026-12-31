@@ -1,0 +1,118 @@
+/* Refonte illustrée — sheet-local overrides. All raster art is bundled
+   locally. Nothing here changes the appearance of chat, tracker, or dialogs. */
+.dune-atelier .da-character {
+  --da-bg:#151a1d;--da-panel:#20262a;--da-raised:#272d2e;
+  --da-edge:#776044;--da-gold:#e5b977;--da-ink:#f2e7d2;--da-muted:#c6baaa;
+  --da-input:#161b1f;--da-portrait-edge:#c99553;
+  padding:12px 15px 20px;
+  background:linear-gradient(135deg,#35291b55,transparent 58%),var(--da-bg);
+}
+.dune-atelier .da-character.da-npc {
+  --da-bg:#191515;--da-panel:#251e1d;--da-raised:#312723;--da-edge:#815747;
+  --da-gold:#edb396;--da-ink:#f2e3d4;--da-muted:#c8b3a5;--da-input:#201a18;
+  --da-portrait-edge:#ae735a;
+  background:linear-gradient(130deg,#8b43252c,transparent 55%),var(--da-bg);
+}
+.dune-atelier .da-character .da-header {
+  align-items:center;gap:15px;min-height:144px;padding:12px;
+  border:1px solid var(--da-edge);border-bottom-color:var(--da-gold);
+  background:linear-gradient(90deg,#121416e8 0%,#171a1cc2 40%,#20170139 100%),url("../assets/refonte/arrakis.webp") center/cover no-repeat;
+}
+.dune-atelier .da-npc .da-header {
+  background:linear-gradient(90deg,#1d1313e8 0%,#251715b3 48%,#26140a30 100%),url("../assets/refonte/spaceport.webp") center/cover no-repeat;
+}
+.dune-atelier .da-character .da-portrait {
+  width:108px;min-width:108px;height:118px;
+  padding:3px;border-radius:3px;border:2px solid var(--da-portrait-edge);
+}
+.dune-atelier .da-character .da-portrait img {border-radius:1px;object-fit:cover;}
+.dune-atelier .da-character .da-identity h1 {font-size:clamp(24px,3.8cqi,38px);text-shadow:0 2px 6px #000;}
+.dune-atelier .da-character .da-identity p {font:italic 15px/1.35 Georgia,serif;color:#f2ddc2;text-shadow:0 1px 5px #000;}
+.dune-atelier .da-npc .da-identity-kicker {display:inline-block;background:#7d3029;color:#ffe1cb;padding:4px 8px;letter-spacing:.13em;}
+.dune-atelier .da-character .da-header button:not(.da-portrait) {background:#171715e8;color:var(--da-ink);border-color:var(--da-portrait-edge);}
+.dune-atelier .da-character .da-nav {gap:3px;border-bottom-color:var(--da-portrait-edge);}
+.dune-atelier .da-character .da-nav .da-nav-tab.active {color:#261b10;background:linear-gradient(#e9c78ee8,#c9914ee3),url("../assets/refonte/bronze.webp") center/cover;border-radius:2px 2px 0 0;}
+.dune-atelier .da-character .da-panel {background:linear-gradient(145deg,#ffffff04,#00000017),var(--da-panel);}
+.dune-atelier .da-character .da-section-head {
+  min-height:34px;padding:6px 9px;margin:-10px -12px 4px;
+  background:linear-gradient(90deg,#c59b5ed9,#815d2b88 50%,#493921b0),url("../assets/refonte/bronze.webp") center/cover;
+  border-bottom:1px solid var(--da-edge);
+}
+.dune-atelier .da-npc .da-section-head {background:linear-gradient(90deg,#6e3228df,#64372aaa 60%,#38231fdb),url("../assets/refonte/bronze.webp") center/cover;margin:-9px -10px 4px;}
+.dune-atelier .da-character .da-section-head h2 {font:700 15px/1.2 Georgia,serif;letter-spacing:.07em;color:#fff4dc;text-shadow:0 1px 3px #1e150b;}
+.dune-atelier .da-character .da-section-head h2::before {display:none;}
+.dune-atelier .da-character .da-section-head .da-button {background:#161b1be8;border-color:var(--da-gold);color:var(--da-ink);}
+.dune-atelier .da-character .da-resource {border-color:var(--da-edge);display:grid;grid-template-columns:1fr auto;align-items:center;}
+.dune-atelier .da-character .da-resource h3 {text-transform:none;letter-spacing:0;font:500 14px/1.3 Georgia,serif;color:var(--da-ink);}
+.dune-atelier .da-character .da-counter strong {font-family:Georgia,serif;font-size:21px;}
+.dune-atelier .da-character .da-score {font:700 23px/1 Georgia,serif;}
+.dune-atelier .da-character .da-roll-button {font:600 14px/1.3 Georgia,serif;}
+.dune-atelier .da-character .da-focus {font-style:italic;}
+.dune-atelier .da-character .da-drive p {font-style:italic;}
+.dune-atelier .da-character .da-item-row {align-items:center;}
+.dune-atelier .da-character .da-item-row img.da-item-art {width:86px;height:50px;border-radius:4px;object-fit:cover;}
+.dune-atelier .da-character .da-item-name {font:600 15px/1.3 Georgia,serif;}
+.dune-atelier .da-character .da-npc-notes textarea {background:#1b1715;}
+
+/* Landsraad — paper throughout the scrolling region; only the header has
+   the panorama. Existing crest is used instead of inventing a house emblem. */
+.dune-atelier.da-house-window .window-content,.dune-atelier .da-house {
+  --da-bg:#e9d8b8;--da-panel:#f4e7cc;--da-raised:#dfcfac;
+  --da-ink:#30251a;--da-muted:#6b563b;--da-gold:#7d5929;--da-teal:#174c49;
+  --da-edge:#ab946b;--da-input:#f5ead1;--da-portrait-edge:#a27736;
+  background:var(--da-bg);color:var(--da-ink);
+}
+.dune-atelier .da-house {height:auto;min-height:100%;flex:1 0 auto;overflow:visible;}
+.dune-atelier .da-house .da-house-folio {background:repeating-linear-gradient(5deg,#916e2c05 0 1px,transparent 1px 6px),var(--da-bg);padding:10px;}
+.dune-atelier .da-archives-title {font:600 14px/1.3 Georgia,serif;letter-spacing:.17em;text-transform:uppercase;text-align:center;padding:8px 10px;color:#edca89;background:#163b3b;border-block:1px solid #a87c40;}
+.dune-atelier .da-house .da-house-header {
+  flex-direction:row;align-items:center;flex-wrap:wrap;gap:12px;text-align:left;
+  min-height:148px;padding:15px 10px;border-bottom:1px solid var(--da-edge);
+  background:linear-gradient(90deg,#f3e5c7e8 0%,#f1e4c4bd 46%,#f4e7c743 100%),url("../assets/refonte/palace.webp") center/cover no-repeat;
+}
+.dune-atelier .da-house .da-house-header::before,.dune-atelier .da-house .da-house-header::after {display:none;}
+.dune-atelier .da-house .da-house-crest {width:95px;min-width:95px;height:112px;background:linear-gradient(140deg,#1f5451,#113830);border:3px double #d6aa59;border-radius:2px 2px 22px 22px;}
+.dune-atelier .da-house .da-house-crest img {padding:8px;object-fit:contain;}
+.dune-atelier .da-house .da-identity {flex:1 1 190px;width:auto;padding:0;text-shadow:0 1px 2px #f7e9c5;}
+.dune-atelier .da-house .da-identity h1 {font:500 clamp(25px,4.2cqi,40px)/1.13 Georgia,serif;font-variant:normal;}
+.dune-atelier .da-house .da-name-input {text-align:left;}
+.dune-atelier .da-house .da-button,.dune-atelier .da-house .da-icon {color:var(--da-ink);border-color:var(--da-edge);background:#f1e3c9;}
+.dune-atelier .da-house .da-nav {justify-content:flex-start;}
+.dune-atelier .da-house .da-nav .da-nav-tab.active {background:#214644;color:#f5dfb2;border-radius:3px 3px 0 0;border-bottom-color:#b58d50;}
+.dune-atelier .da-house .da-section-head h2 {font:700 15px/1.2 Georgia,serif;font-variant:small-caps;color:#23413d;letter-spacing:.045em;}
+.dune-atelier .da-house .da-house-main {grid-template-columns:minmax(0,.84fr) minmax(0,1.18fr) minmax(0,1.25fr);gap:13px;}
+.dune-atelier .da-house .da-house-identity>div {text-align:left;background:transparent;border:0;border-bottom:1px solid #aa956a66;padding:6px 3px;}
+.dune-atelier .da-house-world-art {margin:14px auto 0;height:auto;aspect-ratio:1.55;background:url("../assets/refonte/planet.webp") center/cover no-repeat;border-radius:8px;max-width:250px;}
+.dune-atelier .da-house .da-house-roles {display:grid;grid-template-columns:1fr;gap:0;padding-top:3px;}
+.dune-atelier .da-house .da-house-role {display:grid;grid-template-columns:48px minmax(0,1fr);align-items:center;gap:9px;min-height:57px;padding:6px 0;}
+.dune-atelier .da-house .da-role-portrait {display:block;width:48px;height:48px;padding:0;min-height:48px;border-radius:50%;border:2px solid #a67b3d;overflow:hidden;background:#e1cca0;box-shadow:0 0 0 1px #f0dfb8 inset;flex:none;}
+.dune-atelier .da-house button.da-role-portrait:hover,.dune-atelier .da-house button.da-role-portrait:focus-visible {border-color:#26655b;outline:2px solid #26655b;outline-offset:2px;}
+.dune-atelier .da-house .da-role-portrait img {width:100%;height:100%;object-fit:cover;border:0;display:block;}
+.dune-atelier .da-house .da-role-npc {background:#e8c98f url("../assets/refonte/npc.webp") center/cover no-repeat;}
+.dune-atelier .da-house .da-role-vacant {background:#eadab9;position:relative;}
+.dune-atelier .da-house .da-role-vacant::after {content:"✧";font-size:22px;position:absolute;inset:0;display:grid;place-items:center;color:#8f6934;}
+.dune-atelier .da-house .da-role-info {min-width:0;}
+.dune-atelier .da-house .da-role-label {font:700 14px/1.25 Georgia,serif;color:#25443f;overflow-wrap:anywhere;display:block;}
+.dune-atelier .da-house .da-house-role strong {font:500 14px/1.25 Georgia,serif;margin:3px 0 0;}
+.dune-atelier .da-house .da-role-info select,.dune-atelier .da-house .da-role-info input {margin-top:5px;width:100%;font-size:12px;}
+.dune-atelier .da-house .da-role-unavailable {display:block;color:var(--da-muted);font-style:italic;font-size:11px;}
+.dune-atelier .da-house .da-domain-art {height:76px;margin-bottom:6px;border:1px solid #a99068;border-radius:4px;background-position:center;background-size:cover;background-repeat:no-repeat;}
+.dune-atelier .da-house .da-domain-art-industry {background-image:url("../assets/refonte/industry.webp");}
+.dune-atelier .da-house .da-domain-art-espionage {background-image:url("../assets/refonte/espionage.webp");}
+.dune-atelier .da-house .da-domain-art-commerce {background-image:url("../assets/refonte/commerce.webp");}
+.dune-atelier .da-house .da-domain-art-generic {background-image:url("../assets/refonte/palace.webp");}
+.dune-atelier .da-house .da-unassigned {color:var(--da-muted);font-style:italic;}
+@container(max-width:700px){
+  .dune-atelier .da-house .da-house-main {grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"facts domains" "roles roles" "enemies enemies";}
+  .dune-atelier .da-house .da-house-roles {grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px;}
+  .dune-atelier .da-character .da-portrait {width:80px;min-width:80px;height:88px;}
+}
+@container(max-width:560px){
+  .dune-atelier .da-character .da-resource {grid-template-columns:1fr;}
+  .dune-atelier .da-character .da-portrait {width:67px;min-width:67px;height:75px;}
+  .dune-atelier .da-character .da-item-row img.da-item-art {width:64px;height:44px;}
+  .dune-atelier .da-house .da-house-main {grid-template-columns:1fr;grid-template-areas:"facts" "roles" "domains" "enemies";}
+  .dune-atelier .da-house .da-house-roles {grid-template-columns:1fr;}
+  .dune-atelier .da-house .da-house-header {min-height:120px;}
+  .dune-atelier .da-house .da-house-crest {width:65px;min-width:65px;height:85px;}
+}

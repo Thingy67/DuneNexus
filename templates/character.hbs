@@ -9,7 +9,7 @@
       {{#if edit}}<input class="da-name-input" type="text" data-path="name" value="{{name}}">{{else}}<h1>{{name}}</h1>{{/if}}
       {{#if isNPC}}{{#if edit}}<div class="da-header-fields"><input type="text" data-path="system.Role" value="{{role}}" aria-label="Rôle du PNJ" placeholder="Rôle"><input type="text" data-path="system.House" value="{{house}}" aria-label="Maison du PNJ" placeholder="Maison"></div>{{else}}<p>{{role}}{{#if houseName}}{{#if role}} · {{/if}}{{houseName}}{{/if}}</p>{{/if}}{{else}}<p>{{role}}</p>{{/if}}
     </div>
-    {{#if isNPC}}<div class="da-npc-designation"><span class="da-npc-private"><i class="fa-solid fa-lock" aria-hidden="true"></i> Réservé au MJ</span><label>Catégorie<select data-npc-field="category" aria-label="Catégorie du PNJ">{{#each npcCategoryOptions}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{text}}</option>{{/each}}</select></label></div>{{/if}}
+    {{#if isNPC}}<div class="da-npc-designation"><span class="da-npc-private"><i class="fa-solid fa-lock" aria-hidden="true"></i> Réservé au MJ</span>{{#if edit}}<label>Catégorie<select data-npc-field="category" aria-label="Catégorie du PNJ">{{#each npcCategoryOptions}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{text}}</option>{{/each}}</select></label>{{/if}}</div>{{/if}}
     {{#if canAddReserve}}<button type="button" class="da-button da-outline" data-action="daReserveNew"><i class="fa-solid fa-plus"></i> Réserve</button>{{/if}}
     {{#if owner}}<button type="button" class="da-button da-outline" data-action="daEdit"><i class="fa-solid fa-pen"></i> {{#if edit}}Terminer{{else}}Modifier{{/if}}</button>{{/if}}
   </header>
@@ -94,7 +94,7 @@
       <div class="da-section-head"><h2>{{title}}</h2>{{#if ../owner}}<button type="button" class="da-button da-outline" data-action="daItemAdd" data-kind="{{key}}"><i class="fa-solid fa-plus"></i> Ajouter</button>{{/if}}</div>
       {{#each items}}
       <div class="da-item-row">
-        <img src="{{img}}" alt="">
+        <img class="da-item-art" src="{{img}}" alt="" loading="lazy">
         <div class="da-item-main"><button class="da-item-name" type="button" data-action="daItemOpen" data-id="{{id}}" title="Ouvrir la fiche">{{name}}</button>{{#if keywords}}<small>{{keywords}}</small>{{/if}}{{#if rule}}<details><summary>Effet</summary><p>{{rule}}</p></details>{{/if}}{{#if description}}<details><summary>Description</summary><p>{{description}}</p></details>{{/if}}{{#if usage}}<small>{{usage}}</small>{{/if}}{{#if note}}<small>Note : {{note}}</small>{{/if}}</div>
         {{#if asset}}<span class="da-quality" title="Qualité">Q {{quality}}</span>{{/if}}{{#if temporary}}<span class="da-temporary">Temp.</span>{{/if}}
         {{#if ../../owner}}<button type="button" class="da-icon da-send" data-action="daItemChat" data-id="{{id}}" title="Partager les informations dans le chat" aria-label="Partager les informations dans le chat"><i class="fa-solid fa-comment-dots"></i></button>{{#if ../../edit}}<button type="button" class="da-icon da-danger" data-action="daItemDelete" data-id="{{id}}" title="Supprimer"><i class="fa-solid fa-trash"></i></button>{{/if}}{{/if}}

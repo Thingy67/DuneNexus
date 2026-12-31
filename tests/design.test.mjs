@@ -28,8 +28,10 @@ test("NPC minor markup is compact, with one editable principle and notes but no 
   const output=renderTemplate(char,{...context,isNPC:true,npcMinor:true,npcPrinciple:6,npcNotes:"Secret <note>",
     hasNativeResources:false,hasDetermination:false,hasXP:false,gameItems:context.gameItems.slice(1),hasReserves:false,
     npcCategoryOptions:[{key:"minor",text:"Mineur",selected:true}]});
-  assert.match(output,/da-character da-npc/);assert.match(output,/data-npc-field="category"/);
-  assert.match(output,/value="minor" selected/);assert.match(output,/data-npc-field="principle"/);
+  assert.match(output,/da-character da-npc/);assert.doesNotMatch(output,/data-npc-field="category"/);
+  assert.match(output,/data-npc-field="principle"/);
+  const edit=renderTemplate(char,{...context,isNPC:true,edit:true,npcCategoryOptions:[{key:"minor",text:"Mineur",selected:true}]});
+  assert.match(edit,/data-npc-field="category"/);assert.match(edit,/value="minor" selected/);
   assert.match(output,/data-npc-field="notes"[^>]*>Secret &lt;note&gt;/);
   assert.doesNotMatch(output,/data-da-tab=|>Motivations<|>Expérience<|>Détermination<|Portrait narratif|>Talents</);
   const blocked=renderTemplate(char,{isNPC:true,npcRestricted:true,owner:false});
@@ -58,4 +60,17 @@ test("House parchment covers both the scroll viewport and full intrinsic folio h
   assert.match(css,/\.da-house-window \.window-content,\s*\.dune-atelier \.da-house\s*\{[^}]*--da-bg:#e5d7b8[^}]*background:var\(--da-bg\)/);
   assert.match(css,/\.da-house\s*\{[^}]*display:flex;flex-direction:column;flex:1 0 auto;[^}]*height:auto;min-height:100%/);
   assert.match(css,/\.da-house \.da-house-folio\s*\{[^}]*flex:1 0 auto;min-height:0/);
+});
+
+test("House role controls are editable only in edit mode; linked portraits and generic states are independent",()=>{
+  const base={name:"Maison",img:"crest.png",mainTab:true,owner:true,
+    roles:[{key:"Ruler",label:"Seigneur",isPC:true,occupied:true,name:"Finn",portrait:"finn.webp",options:[{value:"pc:f",label:"Finn",selected:true}]},
+      {key:"Advisor",label:"Conseiller",isNPC:true,occupied:true,name:"Idris",npcName:"Idris",options:[{value:"npc",label:"Personnage non joueur",selected:true}]},
+      {key:"Heir",label:"Héritier",isVacant:true,occupied:false,options:[{value:"vacant",label:"Non attribué",selected:true}]}]};
+  const read=renderTemplate(house,base);
+  assert.match(read,/data-action="daHouseRoleOpen"/);assert.match(read,/finn\.webp/);
+  assert.match(read,/da-role-npc/);assert.match(read,/da-role-vacant/);
+  assert.doesNotMatch(read,/data-house-role-field/);
+  const edit=renderTemplate(house,{...base,edit:true});
+  assert.match(edit,/data-house-role-field="choice"/);assert.match(edit,/data-house-role-field="name" value="Idris"/);
 });

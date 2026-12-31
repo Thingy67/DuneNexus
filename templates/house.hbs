@@ -1,4 +1,5 @@
 <div class="da-sheet da-house"><div class="da-house-folio">
+  <div class="da-archives-title">Archives du Landsraad</div>
   <header class="da-header da-house-header">
     {{#if edit}}<button class="da-portrait da-house-crest" type="button" data-action="daHouseCrest" title="Armoiries"><img src="{{img}}" alt="{{name}}"></button>{{else}}<div class="da-portrait da-house-crest"><img src="{{img}}" alt="{{name}}"></div>{{/if}}
     <div class="da-identity">
@@ -26,15 +27,18 @@
         {{else}}
           <div><small>Monde d’origine</small><p>{{#if homeworld}}{{homeworld}}{{else}}—{{/if}}</p></div>
           <div><small>Type de Maison</small><p>{{#if houseType}}{{houseType}}{{else}}—{{/if}}</p></div>
+          <div class="da-house-wide"><small>Devise</small><p>{{#if motto}}{{motto}}{{else}}—{{/if}}</p></div>
           <div class="da-house-wide"><small>Traits</small><p>{{#if traits}}{{traits}}{{else}}—{{/if}}</p></div>
         {{/if}}
       </div>
+      <div class="da-house-world-art" aria-hidden="true"></div>
     </section>
     <div class="da-columns da-house-domains">
       <section class="da-panel">
         <div class="da-section-head"><h2>Domaines principaux</h2>{{#if owner}}<button type="button" class="da-button da-outline" data-action="daHouseDomainAdd" data-primary="true"><i class="fa-solid fa-plus"></i> Ajouter</button>{{/if}}</div>
         {{#each primary}}
           <div class="da-house-domain">
+            <div class="da-domain-art da-domain-art-{{art}}" aria-hidden="true"></div>
             <div class="da-house-row-head"><strong>{{title}}</strong>{{#if ../owner}}<button type="button" class="da-icon" data-action="daHouseDomainEdit" data-id="{{id}}" title="Modifier"><i class="fa-solid fa-pen"></i></button>{{#if ../edit}}<button type="button" class="da-icon da-danger" data-action="daHouseRemove" data-id="{{id}}" title="Supprimer"><i class="fa-solid fa-trash"></i></button>{{/if}}{{/if}}</div>
             {{#if details}}<p>{{details}}</p>{{/if}}
           </div>
@@ -44,6 +48,7 @@
         <div class="da-section-head"><h2>Domaines secondaires</h2>{{#if owner}}<button type="button" class="da-button da-outline" data-action="daHouseDomainAdd" data-primary="false"><i class="fa-solid fa-plus"></i> Ajouter</button>{{/if}}</div>
         {{#each secondary}}
           <div class="da-house-domain">
+            <div class="da-domain-art da-domain-art-{{art}}" aria-hidden="true"></div>
             <div class="da-house-row-head"><strong>{{title}}</strong>{{#if ../owner}}<button type="button" class="da-icon" data-action="daHouseDomainEdit" data-id="{{id}}" title="Modifier"><i class="fa-solid fa-pen"></i></button>{{#if ../edit}}<button type="button" class="da-icon da-danger" data-action="daHouseRemove" data-id="{{id}}" title="Supprimer"><i class="fa-solid fa-trash"></i></button>{{/if}}{{/if}}</div>
             {{#if details}}<p>{{details}}</p>{{/if}}
           </div>
@@ -55,8 +60,23 @@
       <div class="da-house-roles">
         {{#each roles}}
           <div class="da-house-role">
-            <label>{{label}}</label>
-            {{#if ../edit}}<input type="text" data-path="{{path}}" value="{{name}}" placeholder="Non attribué">{{else}}<strong>{{#if name}}{{name}}{{else}}<span class="da-unassigned">Non attribué</span>{{/if}}</strong>{{/if}}
+            {{#if isPC}}
+              <button type="button" class="da-role-portrait" data-action="daHouseRoleOpen" data-house-role="{{key}}" title="Ouvrir la fiche de {{name}}" aria-label="Ouvrir la fiche de {{name}}"><img src="{{portrait}}" alt=""></button>
+            {{else}}
+              <span class="da-role-portrait {{#if isNPC}}da-role-npc{{else}}da-role-vacant{{/if}}" aria-hidden="true"></span>
+            {{/if}}
+            <div class="da-role-info">
+              <span class="da-role-label">{{label}}</span>
+              {{#if ../edit}}
+                <select data-house-role="{{key}}" data-house-role-field="choice" aria-label="Personnage affecté : {{label}}">
+                  {{#each options}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+                </select>
+                {{#if isNPC}}<input type="text" data-house-role="{{key}}" data-house-role-field="name" value="{{npcName}}" placeholder="Nom du PNJ (facultatif)" aria-label="Nom du PNJ : {{label}}">{{/if}}
+              {{else}}
+                <strong>{{#if occupied}}{{name}}{{else}}<span class="da-unassigned">Non attribué</span>{{/if}}</strong>
+              {{/if}}
+              {{#if unavailable}}<small class="da-role-unavailable">Fiche PJ indisponible</small>{{/if}}
+            </div>
           </div>
         {{/each}}
       </div>

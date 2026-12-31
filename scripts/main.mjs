@@ -5,7 +5,7 @@ import {renderConditions} from "./condition-chat.mjs";
 import {ID,PC,NPC,HOUSE} from "./model.mjs";
 import {apps,run,error} from "./foundry-ui.mjs";
 import {AtelierSheet,NPCSheet} from "./character-sheet.mjs";
-import {HouseSheet} from "./house-sheet.mjs";
+import {HouseSheet,refreshHouseRosters} from "./house-sheet.mjs";
 import {StatsBackup} from "./backup-window.mjs";
 import {Dashboard,openStats,refreshDashboard} from "./dashboard.mjs";
 import {openRoll} from "./rolls.mjs";
@@ -44,6 +44,9 @@ function addGMControls(controls){
 }
 initConditions();
 Hooks.on("getSceneControlButtons",addGMControls);
+Hooks.on("createActor",actor=>{if(game.system.id==="dune")refreshHouseRosters(actor);});
+Hooks.on("updateActor",(actor,changes)=>{if(game.system.id==="dune")refreshHouseRosters(actor,changes);});
+Hooks.on("deleteActor",actor=>{if(game.system.id==="dune")refreshHouseRosters(actor);});
 Hooks.once("init",()=>{
   if(game.system.id!=="dune")return;
   game.settings.register(ID,"conditionCatalog",{scope:"world",config:false,type:Array,default:[]});

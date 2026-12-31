@@ -2,7 +2,7 @@
   "id": "dune-atelier",
   "title": "DuneNexus — Atelier de jeu",
   "description": "Feuilles alternatives PJ, PNJ et Maison, observatoire des motivations, demandes de jets et gestion native de l’Impulsion et de la Menace pour Dune 2d20.",
-  "version": "0.7.2",
+  "version": "0.8.0",
   "authors": [
     {
       "name": "Atelier de jeu"
@@ -43,9 +43,10 @@
     "scripts/main.mjs"
   ],
   "styles": [
-    "styles/atelier.css"
+    "styles/atelier.css",
+    "styles/refonte.css"
   ],
   "url": "https://github.com/Thingy67/DuneNexus",
-  "manifest": "https://raw.githubusercontent.com/Thingy67/DuneNexus/main/module.json",
-  "download": "https://raw.githubusercontent.com/Thingy67/DuneNexus/main/dist/DuneNexus-0.7.2.zip"
+  "manifest": "https://raw.githubusercontent.com/Thingy67/DuneNexus/refonte-feuilles/module.json",
+  "download": "https://raw.githubusercontent.com/Thingy67/DuneNexus/refonte-feuilles/dist/DuneNexus-0.8.0.zip"
 }

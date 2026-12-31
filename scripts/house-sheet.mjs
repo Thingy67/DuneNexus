@@ -1,18 +1,40 @@
 // The House sheet writes native Dune fields/items directly, as before.
-import {HOUSE_ROLES,integer,esc} from "./model.mjs";
+import {PC,integer,esc} from "./model.mjs";
+import {houseRoles,readablePCs,roleUpdate} from "./house-roles.mjs";
 import {PATH,Base,plain,limitedAccess,owns,run,bindSheetControls,dialog,confirm,HTMLinput,option} from "./foundry-ui.mjs";
-// House is a different native document type: its fields, roles and embedded items
-// are written directly to the system schema, not duplicated in module flags.
-const roleSafe=k=>typeof k==="string"&&k!==""&&!k.includes(".")&&!["__proto__","prototype","constructor"].includes(k);
-const houseRoles=a=>[...new Set([...Object.keys(HOUSE_ROLES),...Object.keys(a.system.Roles??{})])]
-  .filter(roleSafe).map(key=>({key,label:HOUSE_ROLES[key]??key,name:a.system.Roles?.[key]?.name??"",path:"system.Roles."+key+".name"}));
+// A house role uses a native name and, optionally, a stable actor link.
+const roster=()=>readablePCs(game.actors?.contents??[],game.user);
+const openHouses=new Set();
+export function refreshHouseRosters(actor,changes){
+  if(actor?.type!==PC)return;
+  if(changes&&!Object.keys(changes).some(k=>k==="name"||k==="img"||k==="ownership"||k.startsWith("ownership.")))return;
+  for(const sheet of openHouses){
+    if(!sheet.rendered){openHouses.delete(sheet);continue;}
+    // A live edit is intentionally not interrupted. Its next render resolves
+    // the currently available roster and latest portrait.
+    if(!sheet.editing&&!limitedAccess(sheet.actor))sheet.render();
+  }
+}
+function domainArt(area,field){
+  const text=(area+" "+field).normalize("NFD").replace(/\p{Diacritic}/gu,"").toLowerCase();
+  if(/industrie|industry|industrial|manufactur/.test(text))return "industry";
+  if(/espionnage|espion|espionage|intelligence|spy/.test(text))return "espionage";
+  if(/commerce|trade|merchant|marchand/.test(text))return "commerce";
+  return "generic";
+}
 class HouseSheet extends Base {
   static DEFAULT_OPTIONS={
-    classes:["dune-atelier","da-window","da-house-window"],position:{width:900,height:760},window:{resizable:true},
+    classes:["dune-atelier","da-window","da-house-window"],position:{width:1080,height:800},window:{resizable:true},
     tag:"form",form:{closeOnSubmit:false,submitOnChange:false,handler:async()=>{}},
     actions:{
       daHouseTab:run(function(e,t){e?.preventDefault?.();const tab=t.dataset.daTab;if(tab!=="main"&&tab!=="rp"||tab==="main"&&limitedAccess(this.actor))return;this.activeTab=tab;return this.render();}),
       daHouseEdit:run(function(){if(!owns(this.actor))return;this.editing=!this.editing;return this.render();}),
+      daHouseRoleOpen:run(function(e,t){
+        if(limitedAccess(this.actor))return;
+        const role=houseRoles(this.actor,roster()).find(r=>r.key===t.dataset.houseRole);
+        if(!role?.isPC)return;
+        return roster().find(a=>a.id===role.actorId)?.sheet?.render(true);
+      }),
       daHouseCrest:run(function(){
         if(!owns(this.actor)||!this.editing)return;
         const Picker=foundry.applications.apps.FilePicker.implementation;
@@ -43,17 +65,23 @@ class HouseSheet extends Base {
       homeworld:s.homeworld??"",houseType:s.house_type??"",traits:s.traits??"",motto:s.motto??"",bio};
     if(limited)return narrative;
     const domains=a.items.filter(i=>i.type==="domain").map(i=>({id:i.id,name:i.name,primary:!!i.system.primary,
-      area:i.system.area??"",field:i.system.field??"",details:plain(i.system.details),title:[i.system.area,i.system.field].filter(Boolean).join(" · ")||i.name}));
+      area:i.system.area??"",field:i.system.field??"",art:domainArt(i.system.area??"",i.system.field??""),details:plain(i.system.details),title:[i.system.area,i.system.field].filter(Boolean).join(" · ")||i.name}));
     const enemies=a.items.filter(i=>i.type==="enemy").map(i=>({id:i.id,name:i.name,type:i.system.type??"",hatred:integer(i.system.hatred,1,0,20),
       reason:plain(i.system.reason),notes:owner?plain(i.system.notes):""}));
-    const roles=houseRoles(a);
+    const roles=houseRoles(a,roster());
     return {...narrative,roles,primary:domains.filter(i=>i.primary),secondary:domains.filter(i=>!i.primary),enemies,
-      domainCount:domains.length,enemyCount:enemies.length,occupiedRoles:roles.filter(r=>String(r.name??"").trim()).length};
+      domainCount:domains.length,enemyCount:enemies.length,occupiedRoles:roles.filter(r=>r.occupied).length};
   }
   async changeField(el){
     const actor=this.actor,path=el.dataset.path;
-    if(!owns(actor)||!this.editing||!path)return;
-    const allowed=["name","system.homeworld","system.house_type","system.traits","system.motto",...houseRoles(actor).map(r=>r.path)];
+    if(!owns(actor)||!this.editing)return;
+    if(el.dataset.houseRole!==undefined){
+      const update=roleUpdate(actor,el.dataset.houseRole,el.dataset.houseRoleField,el.value,roster());
+      if(update)await actor.update(update);
+      return;
+    }
+    if(!path)return;
+    const allowed=["name","system.homeworld","system.house_type","system.traits","system.motto"];
     if(!allowed.includes(path))return;
     if(path==="name"&&!String(el.value).trim())return;
     await actor.update({[path]:String(el.value??"")});
@@ -62,10 +90,15 @@ class HouseSheet extends Base {
     super._onRender(context,options);
     const root=this.element.querySelector(".da-house");
     if(!root)return;
+    openHouses.add(this);
     bindSheetControls(this,root,{
       changeField:el=>this.changeField(el),
       itemTypes:["domain","enemy"]
     });
+  }
+  async close(options){
+    openHouses.delete(this);
+    return super.close(options);
   }
   domainDialog(id,primary=false){
     const a=this.actor;if(!owns(a))return;
